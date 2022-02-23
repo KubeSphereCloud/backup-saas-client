@@ -25,8 +25,13 @@ func (a *BackupJobTagApiService) WatchBackupJobs(ctx context.Context, tenant str
 	)
 
 	// create path and map variables
-	localVarPath := a.client.cfg.BasePath + "/jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs"
-	localVarPath = strings.Replace(localVarPath, "{"+"tenant"+"}", fmt.Sprintf("%v", tenant), -1)
+	var localVarPath string
+	if len(tenant) > 0 {
+		localVarPath = a.client.cfg.BasePath + "/jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs"
+		localVarPath = strings.Replace(localVarPath, "{"+"tenant"+"}", fmt.Sprintf("%v", tenant), -1)
+	} else {
+		localVarPath = a.client.cfg.BasePath + "/jibuapis/ys.jibudata.com/v1alpha1/backupjobs"
+	}
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

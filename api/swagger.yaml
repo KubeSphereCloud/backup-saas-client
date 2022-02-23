@@ -12,6 +12,58 @@ info:
     name: "Apache 2.0"
     url: "https://www.apache.org/licenses/LICENSE-2.0.html"
 paths:
+  /jibuapis/ys.jibudata.com/v1alpha1/backupjobs:
+    get:
+      tags:
+      - "BackupJobTag"
+      summary: "List all backupjobs."
+      operationId: "ListAllBackupJobs"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "watch"
+        in: "query"
+        description: "watch"
+        required: false
+        type: "string"
+        x-exportParamName: "Watch"
+        x-optionalDataType: "String"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "string"
+        default: "page=1"
+        format: "page=%d"
+        x-exportParamName: "Page"
+        x-optionalDataType: "String"
+      - name: "limit"
+        in: "query"
+        description: "limit"
+        required: false
+        type: "string"
+        x-exportParamName: "Limit"
+        x-optionalDataType: "String"
+      - name: "ascending"
+        in: "query"
+        description: "sort parameters, e.g. reverse=true"
+        required: false
+        type: "string"
+        default: "ascending=false"
+        x-exportParamName: "Ascending"
+        x-optionalDataType: "String"
+      - name: "sortBy"
+        in: "query"
+        description: "sort parameters, e.g. orderBy=createTime"
+        required: false
+        type: "string"
+        x-exportParamName: "SortBy"
+        x-optionalDataType: "String"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/v1alpha1.BackupJobList"
   /jibuapis/ys.jibudata.com/v1alpha1/backupplans:
     get:
       tags:
@@ -109,6 +161,58 @@ paths:
           description: "ok"
           schema:
             $ref: "#/definitions/v1alpha1.ClusterList"
+  /jibuapis/ys.jibudata.com/v1alpha1/restorejobs:
+    get:
+      tags:
+      - "RestoreJobTag"
+      summary: "List all restorejobs."
+      operationId: "ListAllRestoreJobs"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "watch"
+        in: "query"
+        description: "watch"
+        required: false
+        type: "string"
+        x-exportParamName: "Watch"
+        x-optionalDataType: "String"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "string"
+        default: "page=1"
+        format: "page=%d"
+        x-exportParamName: "Page"
+        x-optionalDataType: "String"
+      - name: "limit"
+        in: "query"
+        description: "limit"
+        required: false
+        type: "string"
+        x-exportParamName: "Limit"
+        x-optionalDataType: "String"
+      - name: "ascending"
+        in: "query"
+        description: "sort parameters, e.g. reverse=true"
+        required: false
+        type: "string"
+        default: "ascending=false"
+        x-exportParamName: "Ascending"
+        x-optionalDataType: "String"
+      - name: "sortBy"
+        in: "query"
+        description: "sort parameters, e.g. orderBy=createTime"
+        required: false
+        type: "string"
+        x-exportParamName: "SortBy"
+        x-optionalDataType: "String"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/v1alpha1.RestoreJobList"
   /jibuapis/ys.jibudata.com/v1alpha1/restoreplans:
     get:
       tags:
@@ -1482,7 +1586,7 @@ definitions:
       \ including lists and various status objects. A resource may have only one of\
       \ {ObjectMeta, ListMeta}."
     example:
-      remainingItemCount: 5
+      remainingItemCount: 3
       continue: "continue"
       resourceVersion: "resourceVersion"
       selfLink: "selfLink"
@@ -1661,7 +1765,7 @@ definitions:
     description: "NamespaceList is a list of Namespaces."
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -2227,8 +2331,8 @@ definitions:
       status:
         phase: "phase"
         report:
-          totalItems: 5
-          backedUpItems: 1
+          totalItems: 7
+          backedUpItems: 2
           submitTime: "submitTime"
           details:
             key:
@@ -2237,10 +2341,10 @@ definitions:
           startTime: "startTime"
           endTime: "endTime"
           expiredTime: "expiredTime"
-          totalPVC: 5
+          totalPVC: 9
         progress:
-          stepsCompleted: 0
-          totalSteps: 6
+          stepsCompleted: 5
+          totalSteps: 5
         conditions:
         - reason: "reason"
           lastHeartbeatTime: "lastHeartbeatTime"
@@ -2292,7 +2396,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -2399,8 +2503,8 @@ definitions:
         status:
           phase: "phase"
           report:
-            totalItems: 5
-            backedUpItems: 1
+            totalItems: 7
+            backedUpItems: 2
             submitTime: "submitTime"
             details:
               key:
@@ -2409,10 +2513,10 @@ definitions:
             startTime: "startTime"
             endTime: "endTime"
             expiredTime: "expiredTime"
-            totalPVC: 5
+            totalPVC: 9
           progress:
-            stepsCompleted: 0
-            totalSteps: 6
+            stepsCompleted: 5
+            totalSteps: 5
           conditions:
           - reason: "reason"
             lastHeartbeatTime: "lastHeartbeatTime"
@@ -2538,8 +2642,8 @@ definitions:
         status:
           phase: "phase"
           report:
-            totalItems: 5
-            backedUpItems: 1
+            totalItems: 7
+            backedUpItems: 2
             submitTime: "submitTime"
             details:
               key:
@@ -2548,10 +2652,10 @@ definitions:
             startTime: "startTime"
             endTime: "endTime"
             expiredTime: "expiredTime"
-            totalPVC: 5
+            totalPVC: 9
           progress:
-            stepsCompleted: 0
-            totalSteps: 6
+            stepsCompleted: 5
+            totalSteps: 5
           conditions:
           - reason: "reason"
             lastHeartbeatTime: "lastHeartbeatTime"
@@ -2587,8 +2691,8 @@ definitions:
         type: "integer"
         format: "integer"
     example:
-      stepsCompleted: 0
-      totalSteps: 6
+      stepsCompleted: 5
+      totalSteps: 5
   v1alpha1.BackupJobReport:
     properties:
       backedUpItems:
@@ -2615,8 +2719,8 @@ definitions:
         type: "integer"
         format: "integer"
     example:
-      totalItems: 5
-      backedUpItems: 1
+      totalItems: 7
+      backedUpItems: 2
       submitTime: "submitTime"
       details:
         key:
@@ -2625,7 +2729,7 @@ definitions:
       startTime: "startTime"
       endTime: "endTime"
       expiredTime: "expiredTime"
-      totalPVC: 5
+      totalPVC: 9
   v1alpha1.BackupJobSpec:
     required:
     - "backupName"
@@ -2712,8 +2816,8 @@ definitions:
     example:
       phase: "phase"
       report:
-        totalItems: 5
-        backedUpItems: 1
+        totalItems: 7
+        backedUpItems: 2
         submitTime: "submitTime"
         details:
           key:
@@ -2722,10 +2826,10 @@ definitions:
         startTime: "startTime"
         endTime: "endTime"
         expiredTime: "expiredTime"
-        totalPVC: 5
+        totalPVC: 9
       progress:
-        stepsCompleted: 0
-        totalSteps: 6
+        stepsCompleted: 5
+        totalSteps: 5
       conditions:
       - reason: "reason"
         lastHeartbeatTime: "lastHeartbeatTime"
@@ -2918,13 +3022,13 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
       apiVersion: "apiVersion"
       kind: "kind"
-      totalCount: 5
+      totalCount: 0
       items:
       - metadata:
           generation: 6
@@ -3513,7 +3617,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -4182,7 +4286,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -5058,7 +5162,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -5655,7 +5759,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -6070,7 +6174,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 5
+        remainingItemCount: 3
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"

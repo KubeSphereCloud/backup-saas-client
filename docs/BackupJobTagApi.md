@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**CreateBackupJob**](BackupJobTagApi.md#CreateBackupJob) | **Post** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs | Create a backupjob for a tenant.
 [**DeleteBackupJob**](BackupJobTagApi.md#DeleteBackupJob) | **Delete** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs/{backupjob} | Delete a backupjob for a tenant.
 [**GetBackupJob**](BackupJobTagApi.md#GetBackupJob) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs/{backupjob} | Retrieve backupjob details.
+[**ListAllBackupJobs**](BackupJobTagApi.md#ListAllBackupJobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/backupjobs | List all backupjobs.
 [**ListBackupJobs**](BackupJobTagApi.md#ListBackupJobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs | List backupjobs of a tenant, or under a backup plan
 [**UpdateBackupJob**](BackupJobTagApi.md#UpdateBackupJob) | **Put** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs/{backupjob} | Update a backupjob for a tenant.
 
@@ -80,6 +81,43 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**V1alpha1BackupJob**](v1alpha1.BackupJob.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **ListAllBackupJobs**
+> V1alpha1BackupJobList ListAllBackupJobs(ctx, optional)
+List all backupjobs.
+
+### Required Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+ **optional** | ***BackupJobTagApiListAllBackupJobsOpts** | optional parameters | nil if no parameters
+
+### Optional Parameters
+Optional parameters are passed through a pointer to a BackupJobTagApiListAllBackupJobsOpts struct
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **watch** | **optional.String**| watch | 
+ **page** | **optional.String**| page | [default to page&#x3D;1]
+ **limit** | **optional.String**| limit | 
+ **ascending** | **optional.String**| sort parameters, e.g. reverse&#x3D;true | [default to ascending&#x3D;false]
+ **sortBy** | **optional.String**| sort parameters, e.g. orderBy&#x3D;createTime | 
+
+### Return type
+
+[**V1alpha1BackupJobList**](v1alpha1.BackupJobList.md)
 
 ### Authorization
 

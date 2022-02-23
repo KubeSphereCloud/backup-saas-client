@@ -172,7 +172,7 @@ func watchRestorejob(cli *yscli.APIClient, t *testing.T, name string, watchDone 
 	}()
 	defer close(watchDone)
 
-	watcher, err := cli.RestoreJobTagApi.WatchRestoreJobs(context.TODO(), tenantID)
+	watcher, err := cli.RestoreJobTagApi.WatchRestoreJobs(context.TODO(), "")
 	if err != nil {
 		if errors.As(err, &ye) {
 			t.Log(ye.StatusCode())
@@ -194,7 +194,7 @@ func watchRestorejob(cli *yscli.APIClient, t *testing.T, name string, watchDone 
 					if job, ok := e.Object.(yscli.V1alpha1RestoreJob); ok {
 						t.Log("Tenant name: ", job.Spec.Tenant)
 						t.Log("Job name: ", job.Metadata.Name)
-						if job.Metadata.Name == name {
+						if job.Spec.Tenant == tenantID && job.Metadata.Name == name {
 							switch e.Type {
 							case yscli.WatchEventTypes.Added:
 								addEventGot = true

@@ -25,6 +25,7 @@ Class | Method | HTTP request | Description
 *BackupJobTagApi* | [**CreateBackupJob**](docs/BackupJobTagApi.md#createbackupjob) | **Post** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs | Create a backupjob for a tenant.
 *BackupJobTagApi* | [**DeleteBackupJob**](docs/BackupJobTagApi.md#deletebackupjob) | **Delete** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs/{backupjob} | Delete a backupjob for a tenant.
 *BackupJobTagApi* | [**GetBackupJob**](docs/BackupJobTagApi.md#getbackupjob) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs/{backupjob} | Retrieve backupjob details.
+*BackupJobTagApi* | [**ListAllBackupJobs**](docs/BackupJobTagApi.md#listallbackupjobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/backupjobs | List all backupjobs.
 *BackupJobTagApi* | [**ListBackupJobs**](docs/BackupJobTagApi.md#listbackupjobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs | List backupjobs of a tenant, or under a backup plan
 *BackupJobTagApi* | [**UpdateBackupJob**](docs/BackupJobTagApi.md#updatebackupjob) | **Put** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupjobs/{backupjob} | Update a backupjob for a tenant.
 *BackupPlanTagApi* | [**CreateBackupPlan**](docs/BackupPlanTagApi.md#createbackupplan) | **Post** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/backupplans | Create a backupplan.
@@ -43,6 +44,7 @@ Class | Method | HTTP request | Description
 *RestoreJobTagApi* | [**CreateRestoreJob**](docs/RestoreJobTagApi.md#createrestorejob) | **Post** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs | Create a restorejob for a tenant.
 *RestoreJobTagApi* | [**DeleteRestoreJob**](docs/RestoreJobTagApi.md#deleterestorejob) | **Delete** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs/{restorejob} | Delete a restorejob for a tenant.
 *RestoreJobTagApi* | [**GetRestoreJob**](docs/RestoreJobTagApi.md#getrestorejob) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs/{restorejob} | Retrieve restorejob details.
+*RestoreJobTagApi* | [**ListAllRestoreJobs**](docs/RestoreJobTagApi.md#listallrestorejobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/restorejobs | List all restorejobs.
 *RestoreJobTagApi* | [**ListRestoreJobs**](docs/RestoreJobTagApi.md#listrestorejobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs | List all restorejobs of a tenant
 *RestoreJobTagApi* | [**UpdateRestoreJob**](docs/RestoreJobTagApi.md#updaterestorejob) | **Put** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs/{restorejob} | Update a restorejob for a tenant.
 *RestorePlanTagApi* | [**CreateRestorePlan**](docs/RestorePlanTagApi.md#createrestoreplan) | **Post** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restoreplans | Create a restoreplan.

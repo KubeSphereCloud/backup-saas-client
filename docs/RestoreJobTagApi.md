@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**CreateRestoreJob**](RestoreJobTagApi.md#CreateRestoreJob) | **Post** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs | Create a restorejob for a tenant.
 [**DeleteRestoreJob**](RestoreJobTagApi.md#DeleteRestoreJob) | **Delete** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs/{restorejob} | Delete a restorejob for a tenant.
 [**GetRestoreJob**](RestoreJobTagApi.md#GetRestoreJob) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs/{restorejob} | Retrieve restorejob details.
+[**ListAllRestoreJobs**](RestoreJobTagApi.md#ListAllRestoreJobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/restorejobs | List all restorejobs.
 [**ListRestoreJobs**](RestoreJobTagApi.md#ListRestoreJobs) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs | List all restorejobs of a tenant
 [**UpdateRestoreJob**](RestoreJobTagApi.md#UpdateRestoreJob) | **Put** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/restorejobs/{restorejob} | Update a restorejob for a tenant.
 
@@ -80,6 +81,43 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**V1alpha1RestoreJob**](v1alpha1.RestoreJob.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **ListAllRestoreJobs**
+> V1alpha1RestoreJobList ListAllRestoreJobs(ctx, optional)
+List all restorejobs.
+
+### Required Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+ **optional** | ***RestoreJobTagApiListAllRestoreJobsOpts** | optional parameters | nil if no parameters
+
+### Optional Parameters
+Optional parameters are passed through a pointer to a RestoreJobTagApiListAllRestoreJobsOpts struct
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **watch** | **optional.String**| watch | 
+ **page** | **optional.String**| page | [default to page&#x3D;1]
+ **limit** | **optional.String**| limit | 
+ **ascending** | **optional.String**| sort parameters, e.g. reverse&#x3D;true | [default to ascending&#x3D;false]
+ **sortBy** | **optional.String**| sort parameters, e.g. orderBy&#x3D;createTime | 
+
+### Return type
+
+[**V1alpha1RestoreJobList**](v1alpha1.RestoreJobList.md)
 
 ### Authorization
 
