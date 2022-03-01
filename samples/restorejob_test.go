@@ -183,13 +183,17 @@ func watchRestorejob(cli *yscli.APIClient, t *testing.T, name string, watchDone 
 	} else {
 		defer watcher.Stop()
 		var e yscli.WatchEvent
+		var ok bool
 		for {
 			select {
 			case <-time.After(60 * time.Second):
 				t.Log("Timeout watching restore jobs")
 				return
-			case e = <-watcher.ResultChan():
-				{
+			case e, ok = <-watcher.ResultChan():
+				if !ok {
+					t.Log("watcher closed")
+					return
+				} else {
 					t.Log("Event type: ", e.Type)
 					if job, ok := e.Object.(yscli.V1alpha1RestoreJob); ok {
 						t.Log("Tenant name: ", job.Spec.Tenant)
