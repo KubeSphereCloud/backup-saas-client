@@ -528,10 +528,11 @@ BackupPlanTagApiService Update backupplan details.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param tenant tenant id
  * @param backupplan backupplan name
+ * @param body
 
 @return V1alpha1BackupPlan
 */
-func (a *BackupPlanTagApiService) UpdateBackupPlan(ctx context.Context, tenant string, backupplan string) (V1alpha1BackupPlan, *http.Response, error) {
+func (a *BackupPlanTagApiService) UpdateBackupPlan(ctx context.Context, tenant string, backupplan string, body V1alpha1BackupPlan) (V1alpha1BackupPlan, *http.Response, error) {
 	var (
 		localVarHttpMethod = strings.ToUpper("Put")
 		localVarPostBody   interface{}
@@ -566,6 +567,8 @@ func (a *BackupPlanTagApiService) UpdateBackupPlan(ctx context.Context, tenant s
 	if localVarHttpHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHttpHeaderAccept
 	}
+	// body params
+	localVarPostBody = &body
 	r, err := a.client.prepareRequest(ctx, localVarPath, localVarHttpMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, localVarFileName, localVarFileBytes)
 	if err != nil {
 		return localVarReturnValue, nil, err

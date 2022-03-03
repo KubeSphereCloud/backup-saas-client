@@ -170,7 +170,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **UpdateBackupPlan**
-> V1alpha1BackupPlan UpdateBackupPlan(ctx, tenant, backupplan)
+> V1alpha1BackupPlan UpdateBackupPlan(ctx, tenant, backupplan, body)
 Update backupplan details.
 
 ### Required Parameters
@@ -180,6 +180,7 @@ Name | Type | Description  | Notes
  **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
   **tenant** | **string**| tenant id | 
   **backupplan** | **string**| backupplan name | 
+  **body** | [**V1alpha1BackupPlan**](V1alpha1BackupPlan.md)|  | 
 
 ### Return type
 

@@ -34,6 +34,7 @@ func createRestorePlan(cli *yscli.APIClient, t *testing.T, name string) {
 			BackupName:        backupPlanName,
 			DestClusterName:   clusterName,
 			Tenant:            tenantID,
+			Desc:              fmt.Sprintf("restore plan %s desc", restorePlanName),
 			NamespaceMappings: []string{fmt.Sprintf("%s:%s", backupNamespace, restoreDestNamespace)},
 		},
 	}
@@ -93,8 +94,39 @@ func listRestorePlans(cli *yscli.APIClient, t *testing.T) {
 	log.Println("list of restorePlans:")
 	for _, t := range bpList.Items {
 		fmt.Println(t.Metadata.Name)
+		fmt.Println(t.Spec.Desc)
 		fmt.Println(t.Status.CurrentJobName)
 		fmt.Println(t.Status.CurrentJobPhase)
 		fmt.Printf("%v\n", t.Status.JobDetail)
 	}
+}
+
+func TestUpdateRestoreplan(t *testing.T) {
+	var err error
+	var ye yscli.Error
+
+	cfg := yscli.NewConfiguration()
+	cli := yscli.NewAPIClient(cfg)
+	cli.ChangeBasePath(apiEndpoint)
+
+	testRestorePlan, _, err := cli.RestorePlanTagApi.GetRestorePlan(context.TODO(), tenantID, restorePlanName)
+	if err != nil {
+		t.Error("failed to get restoreplan", err)
+		if errors.As(err, &ye) {
+			fmt.Println(ye.Code())
+			fmt.Println(ye.Message())
+			fmt.Println(ye.OrigError())
+		}
+	}
+	testRestorePlan.Spec.Desc = testRestorePlan.Spec.Desc + " updated"
+	testRestorePlan, _, err = cli.RestorePlanTagApi.UpdateRestorePlan(context.TODO(), tenantID, testRestorePlan.Metadata.Name, testRestorePlan)
+	if err != nil {
+		t.Error("failed to update restoreplan", err)
+		if errors.As(err, &ye) {
+			fmt.Println(ye.Code())
+			fmt.Println(ye.Message())
+			fmt.Println(ye.OrigError())
+		}
+	}
+	listRestorePlans(cli, t)
 }

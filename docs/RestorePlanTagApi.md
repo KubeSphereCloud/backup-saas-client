@@ -170,7 +170,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **UpdateRestorePlan**
-> V1alpha1RestorePlan UpdateRestorePlan(ctx, tenant, restoreplan)
+> V1alpha1RestorePlan UpdateRestorePlan(ctx, tenant, restoreplan, body)
 Update restoreplan details.
 
 ### Required Parameters
@@ -180,6 +180,7 @@ Name | Type | Description  | Notes
  **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
   **tenant** | **string**| tenant id | 
   **restoreplan** | **string**| restoreplan name | 
+  **body** | [**V1alpha1RestorePlan**](V1alpha1RestorePlan.md)|  | 
 
 ### Return type
 

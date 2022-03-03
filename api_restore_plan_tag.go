@@ -528,10 +528,11 @@ RestorePlanTagApiService Update restoreplan details.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param tenant tenant id
  * @param restoreplan restoreplan name
+ * @param body
 
 @return V1alpha1RestorePlan
 */
-func (a *RestorePlanTagApiService) UpdateRestorePlan(ctx context.Context, tenant string, restoreplan string) (V1alpha1RestorePlan, *http.Response, error) {
+func (a *RestorePlanTagApiService) UpdateRestorePlan(ctx context.Context, tenant string, restoreplan string, body V1alpha1RestorePlan) (V1alpha1RestorePlan, *http.Response, error) {
 	var (
 		localVarHttpMethod = strings.ToUpper("Put")
 		localVarPostBody   interface{}
@@ -566,6 +567,8 @@ func (a *RestorePlanTagApiService) UpdateRestorePlan(ctx context.Context, tenant
 	if localVarHttpHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHttpHeaderAccept
 	}
+	// body params
+	localVarPostBody = &body
 	r, err := a.client.prepareRequest(ctx, localVarPath, localVarHttpMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, localVarFileName, localVarFileBytes)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -760,6 +760,12 @@ paths:
         required: true
         type: "string"
         x-exportParamName: "Backupplan"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "#/definitions/v1alpha1.BackupPlan"
+        x-exportParamName: "Body"
       responses:
         "200":
           description: "ok"
@@ -1310,6 +1316,12 @@ paths:
         required: true
         type: "string"
         x-exportParamName: "Restoreplan"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "#/definitions/v1alpha1.RestorePlan"
+        x-exportParamName: "Body"
       responses:
         "200":
           description: "ok"

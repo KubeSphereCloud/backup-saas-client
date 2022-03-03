@@ -51,6 +51,36 @@ func TestBackupplan(t *testing.T) {
 	listBackupPlans(cli, t)
 }
 
+func TestUpdateBackupplan(t *testing.T) {
+	var err error
+	var ye yscli.Error
+
+	cfg := yscli.NewConfiguration()
+	cli := yscli.NewAPIClient(cfg)
+	cli.ChangeBasePath(apiEndpoint)
+
+	testBackupPlan, _, err := cli.BackupPlanTagApi.GetBackupPlan(context.TODO(), tenantID, backupPlanName)
+	if err != nil {
+		t.Error("failed to get backupplan", err)
+		if errors.As(err, &ye) {
+			fmt.Println(ye.Code())
+			fmt.Println(ye.Message())
+			fmt.Println(ye.OrigError())
+		}
+	}
+	testBackupPlan.Spec.Desc = testBackupPlan.Spec.Desc + " updated"
+	testBackupPlan, _, err = cli.BackupPlanTagApi.UpdateBackupPlan(context.TODO(), tenantID, testBackupPlan.Metadata.Name, testBackupPlan)
+	if err != nil {
+		t.Error("failed to update backupplan", err)
+		if errors.As(err, &ye) {
+			fmt.Println(ye.Code())
+			fmt.Println(ye.Message())
+			fmt.Println(ye.OrigError())
+		}
+	}
+	listBackupPlans(cli, t)
+}
+
 func TestCreateRepeatBackupplan(t *testing.T) {
 	var err error
 	var ye yscli.Error
