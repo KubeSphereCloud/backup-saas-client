@@ -172,7 +172,9 @@ func watchRestorejob(cli *yscli.APIClient, t *testing.T, name string, watchDone 
 	}()
 	defer close(watchDone)
 
-	watcher, err := cli.RestoreJobTagApi.WatchRestoreJobs(context.TODO(), "")
+	watcher, err := cli.RestoreJobTagApi.WatchRestoreJobs(context.TODO(), "", &yscli.WatchOpts{
+		TimeoutSeconds: optional.NewInt64(20),
+	})
 	if err != nil {
 		if errors.As(err, &ye) {
 			t.Log(ye.StatusCode())
@@ -185,35 +187,97 @@ func watchRestorejob(cli *yscli.APIClient, t *testing.T, name string, watchDone 
 		var e yscli.WatchEvent
 		var ok bool
 		for {
-			select {
-			case <-time.After(60 * time.Second):
-				t.Log("Timeout watching restore jobs")
+			e, ok = <-watcher.ResultChan()
+			if !ok {
+				t.Log("watcher closed")
 				return
-			case e, ok = <-watcher.ResultChan():
-				if !ok {
-					t.Log("watcher closed")
+			} else {
+				t.Log("Event type: ", e.Type)
+				if e.Type == yscli.WatchEventTypes.Error {
+					t.Error("Error event object:", e.Object)
 					return
-				} else {
-					t.Log("Event type: ", e.Type)
-					if job, ok := e.Object.(yscli.V1alpha1RestoreJob); ok {
-						t.Log("Tenant name: ", job.Spec.Tenant)
-						t.Log("Job name: ", job.Metadata.Name)
-						if job.Spec.Tenant == tenantID && job.Metadata.Name == name {
-							switch e.Type {
-							case yscli.WatchEventTypes.Added:
-								addEventGot = true
-							case yscli.WatchEventTypes.Modified:
-								modifyEventGot = true
-							case yscli.WatchEventTypes.Deleted:
-								deleteEventGot = true
-								return
-							}
+				} else if job, ok := e.Object.(yscli.V1alpha1RestoreJob); ok {
+					t.Log("Tenant name: ", job.Spec.Tenant)
+					t.Log("Job name: ", job.Metadata.Name)
+					if job.Spec.Tenant == tenantID && job.Metadata.Name == name {
+						switch e.Type {
+						case yscli.WatchEventTypes.Added:
+							addEventGot = true
+						case yscli.WatchEventTypes.Modified:
+							modifyEventGot = true
+						case yscli.WatchEventTypes.Deleted:
+							deleteEventGot = true
 						}
-					} else {
-						t.Error("Invalid event object received")
 					}
+				} else {
+					t.Error("Invalid event object received")
 				}
 			}
+		}
+	}
+}
+
+func TestWatchAllRestorejob(t *testing.T) {
+	var ye yscli.Error
+
+	cfg := yscli.NewConfiguration()
+	cli := yscli.NewAPIClient(cfg)
+	cli.ChangeBasePath(apiEndpoint)
+
+	var resourceVersion string
+	for {
+		t.Log("-------start new watcher")
+		opts := &yscli.WatchOpts{
+			TimeoutSeconds:      optional.NewInt64(60 * 60 * 24),
+			AllowWatchBookmarks: optional.NewBool(true),
+		}
+		if resourceVersion != "" {
+			opts.ResourceVersion = optional.NewString(resourceVersion)
+		}
+		watcher, err := cli.RestoreJobTagApi.WatchRestoreJobs(context.TODO(), "", opts)
+		if err != nil {
+			if errors.As(err, &ye) {
+				t.Log(ye.StatusCode())
+				t.Log(ye.Code())
+				t.Log(ye.Message())
+			}
+			t.Error("failed to start watching restoreJobs", err)
+			time.Sleep(time.Second)
+			continue
+		}
+
+		loopFlag := true
+		for loopFlag {
+			e, ok := <-watcher.ResultChan()
+			if !ok {
+				t.Log("watcher closed")
+				loopFlag = false
+				break
+			}
+			t.Log("Event type: ", e.Type)
+			if e.Type == yscli.WatchEventTypes.Error {
+				t.Error("Error event object:", e.Object)
+				if err, ok := e.Object.(error); ok {
+					if yscli.IsInvalidResourceVersionError(err) {
+						t.Log("hit invalid resourceVersion error")
+						resourceVersion = ""
+						t.Log("resourceVersion set to ", resourceVersion)
+					}
+				}
+			} else if job, ok := e.Object.(yscli.V1alpha1RestoreJob); ok {
+				if e.Type == yscli.WatchEventTypes.Bookmark {
+					t.Log("BOOKMARK event")
+				} else {
+					t.Log("Tenant name: ", job.Spec.Tenant)
+					t.Log("Job name: ", job.Metadata.Name)
+				}
+				t.Log("ResourceVersion:", job.Metadata.ResourceVersion)
+				resourceVersion = job.Metadata.ResourceVersion
+				t.Log("resourceVersion set to ", resourceVersion)
+			} else {
+				t.Error("Invalid event object received")
+			}
+
 		}
 	}
 }

@@ -16,7 +16,7 @@ BackupJobTagApiService Watch backupjobs of a tenant
 @return V1alpha1BackupJobList
 */
 
-func (a *BackupJobTagApiService) WatchBackupJobs(ctx context.Context, tenant string) (WatchInterface, error) {
+func (a *BackupJobTagApiService) WatchBackupJobs(ctx context.Context, tenant string, opts *WatchOpts) (WatchInterface, error) {
 	var (
 		localVarHttpMethod = strings.ToUpper("Get")
 		localVarPostBody   interface{}
@@ -38,6 +38,15 @@ func (a *BackupJobTagApiService) WatchBackupJobs(ctx context.Context, tenant str
 	localVarFormParams := url.Values{}
 
 	localVarQueryParams.Add("watch", "true")
+	if opts != nil && opts.TimeoutSeconds.IsSet() {
+		localVarQueryParams.Add("timeoutSeconds", parameterToString(opts.TimeoutSeconds.Value(), ""))
+	}
+	if opts != nil && opts.ResourceVersion.IsSet() {
+		localVarQueryParams.Add("resourceVersion", parameterToString(opts.ResourceVersion.Value(), ""))
+	}
+	if opts != nil && opts.AllowWatchBookmarks.IsSet() {
+		localVarQueryParams.Add("allowWatchBookmarks", parameterToString(opts.AllowWatchBookmarks.Value(), ""))
+	}
 
 	// set Accept header
 	localVarHeaderParams["Accept"] = "application/json"
@@ -52,6 +61,9 @@ func (a *BackupJobTagApiService) WatchBackupJobs(ctx context.Context, tenant str
 	}
 	if localVarHttpResponse == nil {
 		return nil, fmt.Errorf("response is nil")
+	}
+	if localVarHttpResponse.StatusCode >= 400 {
+		return nil, fmt.Errorf("error response from server: %v", localVarHttpResponse.Status)
 	}
 
 	return NewStreamWatcher(localVarHttpResponse.Body, WatchDecoder(BackupJobWatchDecoder)), nil
