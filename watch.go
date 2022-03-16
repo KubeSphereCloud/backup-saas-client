@@ -6,8 +6,16 @@ import (
 	"io"
 	"sync"
 
+	"github.com/antihax/optional"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
+
+type WatchOpts struct {
+	TimeoutSeconds      optional.Int64
+	ResourceVersion     optional.String
+	AllowWatchBookmarks optional.Bool
+}
 
 type WatchInterface interface {
 	Stop()
@@ -67,6 +75,37 @@ func (sw *StreamWatcher) Stop() {
 	}
 }
 
+// this is a copy of isExpiredError and isTooLargeResourceVersionError from
+// https://github.com/kubernetes/client-go/blob/master/tools/cache/reflector.go#L585
+func IsInvalidResourceVersionError(err error) bool {
+	if apierrors.IsResourceExpired(err) || apierrors.IsGone(err) {
+		return true
+	}
+
+	if apierrors.HasStatusCause(err, metav1.CauseTypeResourceVersionTooLarge) {
+		return true
+	}
+	// In Kubernetes 1.17.0-1.18.5, the api server doesn't set the error status cause to
+	// metav1.CauseTypeResourceVersionTooLarge to indicate that the requested minimum resource
+	// version is larger than the largest currently available resource version. To ensure backward
+	// compatibility with these server versions we also need to detect the error based on the content
+	// of the error message field.
+	if !apierrors.IsTimeout(err) {
+		return false
+	}
+	apierr, ok := err.(apierrors.APIStatus)
+	if !ok || apierr == nil || apierr.Status().Details == nil {
+		return false
+	}
+	for _, cause := range apierr.Status().Details.Causes {
+		// Matches the message returned by api server 1.17.0-1.18.5 for this error condition
+		if cause.Message == "Too large resource version" {
+			return true
+		}
+	}
+	return false
+}
+
 // receive reads result from the decoder in a loop and sends down the result channel.
 func (sw *StreamWatcher) receive() {
 	var err error
@@ -78,14 +117,37 @@ func (sw *StreamWatcher) receive() {
 	jsonDecoder := json.NewDecoder(sw.reader)
 	for {
 		if err = jsonDecoder.Decode(&got); err != nil {
-			sw.result <- WatchEvent{
-				Type:   WatchEventTypes.Error,
-				Object: fmt.Errorf("unable to decode an event from the watch stream: %v", err),
+			switch err {
+			case io.EOF:
+			// watch closed normally
+			default:
+				sw.result <- WatchEvent{
+					Type:   WatchEventTypes.Error,
+					Object: fmt.Errorf("unable to decode an event from the watch stream: %v", err),
+				}
 			}
 			return
 		}
+		var obj interface{}
 		switch got.Type {
-		case string(WatchEventTypes.Added), string(WatchEventTypes.Modified), string(WatchEventTypes.Deleted), string(WatchEventTypes.Error), string(WatchEventTypes.Bookmark):
+		case string(WatchEventTypes.Added), string(WatchEventTypes.Modified), string(WatchEventTypes.Deleted), string(WatchEventTypes.Bookmark):
+			if obj, err = sw.decoder(got.Object.Raw); err != nil {
+				sw.result <- WatchEvent{
+					Type:   WatchEventTypes.Error,
+					Object: fmt.Errorf("unable to decode an object from the watch stream: %v", err),
+				}
+				return
+			}
+		case string(WatchEventTypes.Error):
+			if status, err := errorDecoder(got.Object.Raw); err != nil {
+				sw.result <- WatchEvent{
+					Type:   WatchEventTypes.Error,
+					Object: fmt.Errorf("unable to decode an status from the watch stream: %v", err),
+				}
+				return
+			} else {
+				obj = apierrors.FromObject(status)
+			}
 		default:
 			sw.result <- WatchEvent{
 				Type:   WatchEventTypes.Error,
@@ -94,14 +156,6 @@ func (sw *StreamWatcher) receive() {
 			return
 		}
 
-		var obj interface{}
-		if obj, err = sw.decoder(got.Object.Raw); err != nil {
-			sw.result <- WatchEvent{
-				Type:   WatchEventTypes.Error,
-				Object: fmt.Errorf("unable to decode an object from the watch stream: %v", err),
-			}
-			return
-		}
 		select {
 		case <-sw.done:
 			return
@@ -111,4 +165,12 @@ func (sw *StreamWatcher) receive() {
 		}:
 		}
 	}
+}
+
+func errorDecoder(b []byte) (*metav1.Status, error) {
+	status := &metav1.Status{}
+	if err := json.Unmarshal(b, status); err != nil {
+		return nil, err
+	}
+	return status, nil
 }
