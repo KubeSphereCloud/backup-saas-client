@@ -17,65 +17,65 @@ metadata:
   name: jibu-tenant-operator-leader-election-role
   namespace: backup-saas-system
 rules:
-- apiGroups:
-  - ""
-  resources:
-  - configmaps
-  verbs:
-  - get
-  - list
-  - watch
-  - create
-  - update
-  - patch
-  - delete
-- apiGroups:
-  - coordination.k8s.io
-  resources:
-  - leases
-  verbs:
-  - get
-  - list
-  - watch
-  - create
-  - update
-  - patch
-  - delete
-- apiGroups:
-  - ""
-  resources:
-  - events
-  verbs:
-  - create
-  - patch
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - coordination.k8s.io
+    resources:
+      - leases
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - create
+      - patch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: jibu-metrics-reader
 rules:
-- nonResourceURLs:
-  - /metrics
-  verbs:
-  - get
+  - nonResourceURLs:
+      - /metrics
+    verbs:
+      - get
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: jibu-tenant-operator-proxy-role
 rules:
-- apiGroups:
-  - authentication.k8s.io
-  resources:
-  - tokenreviews
-  verbs:
-  - create
-- apiGroups:
-  - authorization.k8s.io
-  resources:
-  - subjectaccessreviews
-  verbs:
-  - create
+  - apiGroups:
+      - authentication.k8s.io
+    resources:
+      - tokenreviews
+    verbs:
+      - create
+  - apiGroups:
+      - authorization.k8s.io
+    resources:
+      - subjectaccessreviews
+    verbs:
+      - create
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -83,409 +83,409 @@ metadata:
   creationTimestamp: null
   name: jibu-tenant-operator-role
 rules:
-- apiGroups:
-  - apps
-  resources:
-  - deployments
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - apps
-  resources:
-  - deployments/status
-  verbs:
-  - get
-- apiGroups:
-  - ""
-  resources:
-  - configmaps
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ""
-  resources:
-  - namespaces
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ""
-  resources:
-  - serviceaccounts
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - backupjobs
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - backupjobs/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - backups
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - backups/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - migclusters
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - migclusters/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - migconfigs
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - migconfigs/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - migconfigs/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - migstorages
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - migstorages/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - restorejobs
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - restorejobs/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - restores
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - migration.yinhestor.com
-  resources:
-  - restores/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - rbac.authorization.k8s.io
-  resources:
-  - clusterrolebindings
-  - clusterroles
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - watch
-- apiGroups:
-  - rbac.authorization.k8s.io
-  resources:
-  - rolebindings
-  - roles
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - backupjobs
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - backupjobs/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - backupjobs/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - backupplans
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - backupplans/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - backupplans/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - clusters
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - clusters/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - clusters/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - restorejobs
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - restorejobs/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - restorejobs/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - restoreplans
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - restoreplans/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - restoreplans/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - storages
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - storages/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - storages/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - tenants
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - tenants/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - ys.jibudata.com
-  resources:
-  - tenants/status
-  verbs:
-  - get
-  - patch
-  - update
+  - apiGroups:
+      - apps
+    resources:
+      - deployments
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - apps
+    resources:
+      - deployments/status
+    verbs:
+      - get
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - namespaces
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - serviceaccounts
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - backupjobs
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - backupjobs/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - backups
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - backups/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - migclusters
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - migclusters/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - migconfigs
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - migconfigs/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - migconfigs/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - migstorages
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - migstorages/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - restorejobs
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - restorejobs/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - restores
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - migration.yinhestor.com
+    resources:
+      - restores/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - rbac.authorization.k8s.io
+    resources:
+      - clusterrolebindings
+      - clusterroles
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - rbac.authorization.k8s.io
+    resources:
+      - rolebindings
+      - roles
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - backupjobs
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - backupjobs/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - backupjobs/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - backupplans
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - backupplans/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - backupplans/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - clusters
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - clusters/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - clusters/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - restorejobs
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - restorejobs/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - restorejobs/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - restoreplans
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - restoreplans/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - restoreplans/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - storages
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - storages/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - storages/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - tenants
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - tenants/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ys.jibudata.com
+    resources:
+      - tenants/status
+    verbs:
+      - get
+      - patch
+      - update
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -497,9 +497,9 @@ roleRef:
   kind: Role
   name: jibu-tenant-operator-leader-election-role
 subjects:
-- kind: ServiceAccount
-  name: jibu-tenant-operator
-  namespace: backup-saas-system
+  - kind: ServiceAccount
+    name: jibu-tenant-operator
+    namespace: backup-saas-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -510,9 +510,9 @@ roleRef:
   kind: ClusterRole
   name: cluster-admin
 subjects:
-- kind: ServiceAccount
-  name: jibu-tenant-operator
-  namespace: backup-saas-system
+  - kind: ServiceAccount
+    name: jibu-tenant-operator
+    namespace: backup-saas-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -523,9 +523,9 @@ roleRef:
   kind: ClusterRole
   name: jibu-tenant-operator-proxy-role
 subjects:
-- kind: ServiceAccount
-  name: jibu-tenant-operator
-  namespace: backup-saas-system
+  - kind: ServiceAccount
+    name: jibu-tenant-operator
+    namespace: backup-saas-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -536,9 +536,9 @@ roleRef:
   kind: ClusterRole
   name: jibu-tenant-operator-role
 subjects:
-- kind: ServiceAccount
-  name: jibu-tenant-operator
-  namespace: backup-saas-system
+  - kind: ServiceAccount
+    name: jibu-tenant-operator
+    namespace: backup-saas-system
 ---
 apiVersion: v1
 data:
@@ -569,9 +569,9 @@ metadata:
   namespace: backup-saas-system
 spec:
   ports:
-  - name: http
-    port: 8080
-    targetPort: 8080
+    - name: http
+      port: 8080
+      targetPort: 8080
   selector:
     app.kubernetes.io/part-of: jibudata-backup-saas
 ---
@@ -593,35 +593,37 @@ spec:
         app.kubernetes.io/part-of: jibudata-backup-saas
     spec:
       containers:
-      - args:
-        - --leader-elect
-        env:
-        - name: QIMING_OPERATOR_REGISTRY
-          value: registry.cn-shanghai.aliyuncs.com/jibudata
-        - name: QIMING_OPERATOR_VERSION
-          value: kubeshpere-cloud-release.a872ee2
-        - name: QIMING_CONTROLLER_VERSION
-          value: kubesphere-cloud-release.2968bd7
-        - name: TENANT_PROCESSOR_VERSION
-          value: 20220120202512-main-939d876
-        - name: VELERO_VERSION
-          value: v1.7.0
-        - name: VELERO_INSTALLER_VERSION
-          value: kubeshpere-cloud-release.a872ee2
-        - name: VELERO_PLUGINS
-          value: registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0
-        image: registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220120202512-main-939d876
-        imagePullPolicy: Always
-        name: manager
-        resources:
-          limits:
-            cpu: 100m
-            memory: 300Mi
-          requests:
-            cpu: 100m
-            memory: 200Mi
-        securityContext:
-          allowPrivilegeEscalation: false
+        - args:
+            - --leader-elect
+          env:
+            - name: QIMING_OPERATOR_REGISTRY
+              value: registry.cn-shanghai.aliyuncs.com/jibudata
+            - name: QIMING_OPERATOR_VERSION
+              value: 20220317083426-ks-release-9253102
+            - name: QIMING_CONTROLLER_VERSION
+              value: 20220317083426-ks-release-9253102
+            - name: TENANT_PROCESSOR_VERSION
+              value: 20220317083426-ks-release-9253102
+            - name: DATA_MOVER_VERSION
+              value: v0.1.2
+            - name: VELERO_VERSION
+              value: v1.7.0
+            - name: VELERO_INSTALLER_VERSION
+              value: v2.3.0
+            - name: VELERO_PLUGINS
+              value: registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0
+          image: registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220317083426-ks-release-9253102
+          imagePullPolicy: Always
+          name: manager
+          resources:
+            limits:
+              cpu: 100m
+              memory: 300Mi
+            requests:
+              cpu: 100m
+              memory: 200Mi
+          securityContext:
+            allowPrivilegeEscalation: false
       serviceAccountName: jibu-tenant-operator
       terminationGracePeriodSeconds: 10
 ---
@@ -634,12 +636,12 @@ metadata:
   namespace: backup-saas-system
 spec:
   endpoints:
-  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
-    path: /metrics
-    port: http
-    scheme: http
-    tlsConfig:
-      insecureSkipVerify: true
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      path: /metrics
+      port: http
+      scheme: http
+      tlsConfig:
+        insecureSkipVerify: true
   selector:
     matchLabels:
       app.kubernetes.io/component: tenant-operator-metrics

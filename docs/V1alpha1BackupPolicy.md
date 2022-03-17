@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Pause** | **bool** |  | [optional] [default to null]
 **Repeat** | **bool** |  | [optional] [default to null]
 **Retention** | **int32** |  | [optional] [default to null]
+**SnapshotLimit** | **int32** |  | [optional] [default to null]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

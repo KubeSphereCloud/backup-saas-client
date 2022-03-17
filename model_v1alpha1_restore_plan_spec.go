@@ -13,10 +13,11 @@ package swagger
 type V1alpha1RestorePlanSpec struct {
 	BackupName string `json:"backupName"`
 	BackupPlanRef *V1alpha1BackupPlanSpec `json:"backupPlanRef,omitempty"`
+	DataOnly bool `json:"dataOnly,omitempty"`
 	Desc string `json:"desc,omitempty"`
 	DestClusterName string `json:"destClusterName"`
 	DisplayName string `json:"displayName,omitempty"`
-	ExcludedResources []string `json:"excludedResources,omitempty"`
 	NamespaceMappings []string `json:"namespaceMappings,omitempty"`
+	ResourceSelector *V1alpha1ResourceSelector `json:"resourceSelector,omitempty"`
 	Tenant string `json:"tenant"`
 }

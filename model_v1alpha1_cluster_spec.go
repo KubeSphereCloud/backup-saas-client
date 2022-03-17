@@ -21,7 +21,6 @@ type V1alpha1ClusterSpec struct {
 	Region string `json:"region,omitempty"`
 	Role string `json:"role,omitempty"`
 	SecretName string `json:"secretName,omitempty"`
-	ServiceAccount string `json:"serviceAccount,omitempty"`
 	SnapshotClasses []V1alpha1VolumeSnapshotClass `json:"snapshotClasses,omitempty"`
 	StorageClasses []V1alpha1StorageClass `json:"storageClasses,omitempty"`
 	Tenant string `json:"tenant"`

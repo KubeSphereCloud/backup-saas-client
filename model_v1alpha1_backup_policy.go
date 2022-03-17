@@ -18,4 +18,5 @@ type V1alpha1BackupPolicy struct {
 	Pause bool `json:"pause,omitempty"`
 	Repeat bool `json:"repeat,omitempty"`
 	Retention int32 `json:"retention,omitempty"`
+	SnapshotLimit int32 `json:"snapshotLimit,omitempty"`
 }

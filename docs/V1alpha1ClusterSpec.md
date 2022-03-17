@@ -13,7 +13,6 @@ Name | Type | Description | Notes
 **Region** | **string** |  | [optional] [default to null]
 **Role** | **string** |  | [optional] [default to null]
 **SecretName** | **string** |  | [optional] [default to null]
-**ServiceAccount** | **string** |  | [optional] [default to null]
 **SnapshotClasses** | [**[]V1alpha1VolumeSnapshotClass**](v1alpha1.VolumeSnapshotClass.md) |  | [optional] [default to null]
 **StorageClasses** | [**[]V1alpha1StorageClass**](v1alpha1.StorageClass.md) |  | [optional] [default to null]
 **Tenant** | **string** |  | [default to null]

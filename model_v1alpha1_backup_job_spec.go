@@ -16,5 +16,6 @@ type V1alpha1BackupJobSpec struct {
 	BackupPlanRef *V1alpha1BackupPlanSpec `json:"backupPlanRef,omitempty"`
 	Desc string `json:"desc,omitempty"`
 	DisplayName string `json:"displayName,omitempty"`
+	ExportData bool `json:"exportData,omitempty"`
 	Tenant string `json:"tenant"`
 }
