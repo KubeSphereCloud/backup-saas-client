@@ -1598,7 +1598,7 @@ definitions:
       \ including lists and various status objects. A resource may have only one of\
       \ {ObjectMeta, ListMeta}."
     example:
-      remainingItemCount: 7
+      remainingItemCount: 2
       continue: "continue"
       resourceVersion: "resourceVersion"
       selfLink: "selfLink"
@@ -1777,7 +1777,7 @@ definitions:
     description: "NamespaceList is a list of Namespaces."
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -2335,20 +2335,6 @@ definitions:
       spec:
         backupPlanRef:
           excludePV: true
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
-          copyMethod: "copyMethod"
-          exportPolicy:
-            times:
-            - "times"
-            - "times"
-            type: "type"
-            export: true
-            retention: 5
-            frequency: 1
-          displayName: "displayName"
-          storageName: "storageName"
           storageRef:
             isDefaultStorage: true
             volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -2367,6 +2353,11 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
+          excludedResources:
+          - "excludedResources"
+          - "excludedResources"
+          copyMethod: "copyMethod"
+          displayName: "displayName"
           clusterName: "clusterName"
           includedResources:
           - "includedResources"
@@ -2380,11 +2371,13 @@ definitions:
             displayName: "displayName"
             repeat: true
             name: "name"
+            exportData: true
             pause: true
-            retention: 5
+            retention: 1
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 2
+            snapshotLimit: 5
+          storageName: "storageName"
         displayName: "displayName"
         action: "action"
         backupName: "backupName"
@@ -2404,8 +2397,8 @@ definitions:
             namespace: "namespace"
           ExportStatus: "ExportStatus"
         report:
-          totalItems: 2
-          backedUpItems: 3
+          totalItems: 9
+          backedUpItems: 7
           submitTime: "submitTime"
           details:
             key:
@@ -2414,10 +2407,10 @@ definitions:
           startTime: "startTime"
           endTime: "endTime"
           expiredTime: "expiredTime"
-          totalPVC: 4
+          totalPVC: 3
         progress:
-          stepsCompleted: 7
-          totalSteps: 9
+          stepsCompleted: 5
+          totalSteps: 2
         conditions:
         - reason: "reason"
           lastHeartbeatTime: "lastHeartbeatTime"
@@ -2469,13 +2462,13 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
       apiVersion: "apiVersion"
       kind: "kind"
-      totalCount: 1
+      totalCount: 4
       items:
       - metadata:
           generation: 6
@@ -2527,20 +2520,6 @@ definitions:
         spec:
           backupPlanRef:
             excludePV: true
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
-            copyMethod: "copyMethod"
-            exportPolicy:
-              times:
-              - "times"
-              - "times"
-              type: "type"
-              export: true
-              retention: 5
-              frequency: 1
-            displayName: "displayName"
-            storageName: "storageName"
             storageRef:
               isDefaultStorage: true
               volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -2559,6 +2538,11 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
+            excludedResources:
+            - "excludedResources"
+            - "excludedResources"
+            copyMethod: "copyMethod"
+            displayName: "displayName"
             clusterName: "clusterName"
             includedResources:
             - "includedResources"
@@ -2572,11 +2556,13 @@ definitions:
               displayName: "displayName"
               repeat: true
               name: "name"
+              exportData: true
               pause: true
-              retention: 5
+              retention: 1
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 2
+              snapshotLimit: 5
+            storageName: "storageName"
           displayName: "displayName"
           action: "action"
           backupName: "backupName"
@@ -2596,8 +2582,8 @@ definitions:
               namespace: "namespace"
             ExportStatus: "ExportStatus"
           report:
-            totalItems: 2
-            backedUpItems: 3
+            totalItems: 9
+            backedUpItems: 7
             submitTime: "submitTime"
             details:
               key:
@@ -2606,10 +2592,10 @@ definitions:
             startTime: "startTime"
             endTime: "endTime"
             expiredTime: "expiredTime"
-            totalPVC: 4
+            totalPVC: 3
           progress:
-            stepsCompleted: 7
-            totalSteps: 9
+            stepsCompleted: 5
+            totalSteps: 2
           conditions:
           - reason: "reason"
             lastHeartbeatTime: "lastHeartbeatTime"
@@ -2686,20 +2672,6 @@ definitions:
         spec:
           backupPlanRef:
             excludePV: true
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
-            copyMethod: "copyMethod"
-            exportPolicy:
-              times:
-              - "times"
-              - "times"
-              type: "type"
-              export: true
-              retention: 5
-              frequency: 1
-            displayName: "displayName"
-            storageName: "storageName"
             storageRef:
               isDefaultStorage: true
               volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -2718,6 +2690,11 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
+            excludedResources:
+            - "excludedResources"
+            - "excludedResources"
+            copyMethod: "copyMethod"
+            displayName: "displayName"
             clusterName: "clusterName"
             includedResources:
             - "includedResources"
@@ -2731,11 +2708,13 @@ definitions:
               displayName: "displayName"
               repeat: true
               name: "name"
+              exportData: true
               pause: true
-              retention: 5
+              retention: 1
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 2
+              snapshotLimit: 5
+            storageName: "storageName"
           displayName: "displayName"
           action: "action"
           backupName: "backupName"
@@ -2755,8 +2734,8 @@ definitions:
               namespace: "namespace"
             ExportStatus: "ExportStatus"
           report:
-            totalItems: 2
-            backedUpItems: 3
+            totalItems: 9
+            backedUpItems: 7
             submitTime: "submitTime"
             details:
               key:
@@ -2765,10 +2744,10 @@ definitions:
             startTime: "startTime"
             endTime: "endTime"
             expiredTime: "expiredTime"
-            totalPVC: 4
+            totalPVC: 3
           progress:
-            stepsCompleted: 7
-            totalSteps: 9
+            stepsCompleted: 5
+            totalSteps: 2
           conditions:
           - reason: "reason"
             lastHeartbeatTime: "lastHeartbeatTime"
@@ -2804,8 +2783,8 @@ definitions:
         type: "integer"
         format: "integer"
     example:
-      stepsCompleted: 7
-      totalSteps: 9
+      stepsCompleted: 5
+      totalSteps: 2
   v1alpha1.BackupJobReport:
     properties:
       backedUpItems:
@@ -2832,8 +2811,8 @@ definitions:
         type: "integer"
         format: "integer"
     example:
-      totalItems: 2
-      backedUpItems: 3
+      totalItems: 9
+      backedUpItems: 7
       submitTime: "submitTime"
       details:
         key:
@@ -2842,7 +2821,7 @@ definitions:
       startTime: "startTime"
       endTime: "endTime"
       expiredTime: "expiredTime"
-      totalPVC: 4
+      totalPVC: 3
   v1alpha1.BackupJobSpec:
     required:
     - "backupName"
@@ -2865,20 +2844,6 @@ definitions:
     example:
       backupPlanRef:
         excludePV: true
-        excludedResources:
-        - "excludedResources"
-        - "excludedResources"
-        copyMethod: "copyMethod"
-        exportPolicy:
-          times:
-          - "times"
-          - "times"
-          type: "type"
-          export: true
-          retention: 5
-          frequency: 1
-        displayName: "displayName"
-        storageName: "storageName"
         storageRef:
           isDefaultStorage: true
           volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -2897,6 +2862,11 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           s3Provider: "s3Provider"
+        excludedResources:
+        - "excludedResources"
+        - "excludedResources"
+        copyMethod: "copyMethod"
+        displayName: "displayName"
         clusterName: "clusterName"
         includedResources:
         - "includedResources"
@@ -2910,11 +2880,13 @@ definitions:
           displayName: "displayName"
           repeat: true
           name: "name"
+          exportData: true
           pause: true
-          retention: 5
+          retention: 1
           desc: "desc"
           frequency: "frequency"
-          snapshotLimit: 2
+          snapshotLimit: 5
+        storageName: "storageName"
       displayName: "displayName"
       action: "action"
       backupName: "backupName"
@@ -2953,8 +2925,8 @@ definitions:
           namespace: "namespace"
         ExportStatus: "ExportStatus"
       report:
-        totalItems: 2
-        backedUpItems: 3
+        totalItems: 9
+        backedUpItems: 7
         submitTime: "submitTime"
         details:
           key:
@@ -2963,10 +2935,10 @@ definitions:
         startTime: "startTime"
         endTime: "endTime"
         expiredTime: "expiredTime"
-        totalPVC: 4
+        totalPVC: 3
       progress:
-        stepsCompleted: 7
-        totalSteps: 9
+        stepsCompleted: 5
+        totalSteps: 2
       conditions:
       - reason: "reason"
         lastHeartbeatTime: "lastHeartbeatTime"
@@ -3061,20 +3033,6 @@ definitions:
       kind: "kind"
       spec:
         excludePV: true
-        excludedResources:
-        - "excludedResources"
-        - "excludedResources"
-        copyMethod: "copyMethod"
-        exportPolicy:
-          times:
-          - "times"
-          - "times"
-          type: "type"
-          export: true
-          retention: 5
-          frequency: 1
-        displayName: "displayName"
-        storageName: "storageName"
         storageRef:
           isDefaultStorage: true
           volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -3093,6 +3051,11 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           s3Provider: "s3Provider"
+        excludedResources:
+        - "excludedResources"
+        - "excludedResources"
+        copyMethod: "copyMethod"
+        displayName: "displayName"
         clusterName: "clusterName"
         includedResources:
         - "includedResources"
@@ -3106,11 +3069,13 @@ definitions:
           displayName: "displayName"
           repeat: true
           name: "name"
+          exportData: true
           pause: true
-          retention: 5
+          retention: 1
           desc: "desc"
           frequency: "frequency"
-          snapshotLimit: 2
+          snapshotLimit: 5
+        storageName: "storageName"
       status:
         phase: "phase"
         currentJobPhase: "currentJobPhase"
@@ -3168,7 +3133,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -3225,20 +3190,6 @@ definitions:
         kind: "kind"
         spec:
           excludePV: true
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
-          copyMethod: "copyMethod"
-          exportPolicy:
-            times:
-            - "times"
-            - "times"
-            type: "type"
-            export: true
-            retention: 5
-            frequency: 1
-          displayName: "displayName"
-          storageName: "storageName"
           storageRef:
             isDefaultStorage: true
             volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -3257,6 +3208,11 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
+          excludedResources:
+          - "excludedResources"
+          - "excludedResources"
+          copyMethod: "copyMethod"
+          displayName: "displayName"
           clusterName: "clusterName"
           includedResources:
           - "includedResources"
@@ -3270,11 +3226,13 @@ definitions:
             displayName: "displayName"
             repeat: true
             name: "name"
+            exportData: true
             pause: true
-            retention: 5
+            retention: 1
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 2
+            snapshotLimit: 5
+          storageName: "storageName"
         status:
           phase: "phase"
           currentJobPhase: "currentJobPhase"
@@ -3356,20 +3314,6 @@ definitions:
         kind: "kind"
         spec:
           excludePV: true
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
-          copyMethod: "copyMethod"
-          exportPolicy:
-            times:
-            - "times"
-            - "times"
-            type: "type"
-            export: true
-            retention: 5
-            frequency: 1
-          displayName: "displayName"
-          storageName: "storageName"
           storageRef:
             isDefaultStorage: true
             volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -3388,6 +3332,11 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
+          excludedResources:
+          - "excludedResources"
+          - "excludedResources"
+          copyMethod: "copyMethod"
+          displayName: "displayName"
           clusterName: "clusterName"
           includedResources:
           - "includedResources"
@@ -3401,11 +3350,13 @@ definitions:
             displayName: "displayName"
             repeat: true
             name: "name"
+            exportData: true
             pause: true
-            retention: 5
+            retention: 1
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 2
+            snapshotLimit: 5
+          storageName: "storageName"
         status:
           phase: "phase"
           currentJobPhase: "currentJobPhase"
@@ -3458,8 +3409,6 @@ definitions:
         type: "array"
         items:
           type: "string"
-      exportPolicy:
-        $ref: "#/definitions/v1alpha1.DataExportPolicy"
       includedResources:
         type: "array"
         items:
@@ -3478,20 +3427,6 @@ definitions:
         type: "string"
     example:
       excludePV: true
-      excludedResources:
-      - "excludedResources"
-      - "excludedResources"
-      copyMethod: "copyMethod"
-      exportPolicy:
-        times:
-        - "times"
-        - "times"
-        type: "type"
-        export: true
-        retention: 5
-        frequency: 1
-      displayName: "displayName"
-      storageName: "storageName"
       storageRef:
         isDefaultStorage: true
         volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -3510,6 +3445,11 @@ definitions:
         tenant: "tenant"
         desc: "desc"
         s3Provider: "s3Provider"
+      excludedResources:
+      - "excludedResources"
+      - "excludedResources"
+      copyMethod: "copyMethod"
+      displayName: "displayName"
       clusterName: "clusterName"
       includedResources:
       - "includedResources"
@@ -3523,11 +3463,13 @@ definitions:
         displayName: "displayName"
         repeat: true
         name: "name"
+        exportData: true
         pause: true
-        retention: 5
+        retention: 1
         desc: "desc"
         frequency: "frequency"
-        snapshotLimit: 2
+        snapshotLimit: 5
+      storageName: "storageName"
   v1alpha1.BackupPlanStatus:
     properties:
       conditions:
@@ -3587,6 +3529,8 @@ definitions:
         type: "string"
       displayName:
         type: "string"
+      exportData:
+        type: "boolean"
       frequency:
         type: "string"
       name:
@@ -3605,11 +3549,12 @@ definitions:
       displayName: "displayName"
       repeat: true
       name: "name"
+      exportData: true
       pause: true
-      retention: 5
+      retention: 1
       desc: "desc"
       frequency: "frequency"
-      snapshotLimit: 2
+      snapshotLimit: 5
   v1alpha1.BackupS3Config:
     required:
     - "accessKeyId"
@@ -3795,7 +3740,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -4180,30 +4125,6 @@ definitions:
       message: "message"
       type: "type"
       status: "status"
-  v1alpha1.DataExportPolicy:
-    properties:
-      export:
-        type: "boolean"
-      frequency:
-        type: "integer"
-        format: "int32"
-      retention:
-        type: "integer"
-        format: "int32"
-      times:
-        type: "array"
-        items:
-          type: "string"
-      type:
-        type: "string"
-    example:
-      times:
-      - "times"
-      - "times"
-      type: "type"
-      export: true
-      retention: 5
-      frequency: 1
   v1alpha1.Error:
     properties:
       code:
@@ -4364,20 +4285,6 @@ definitions:
         backupJobRef:
           backupPlanRef:
             excludePV: true
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
-            copyMethod: "copyMethod"
-            exportPolicy:
-              times:
-              - "times"
-              - "times"
-              type: "type"
-              export: true
-              retention: 5
-              frequency: 1
-            displayName: "displayName"
-            storageName: "storageName"
             storageRef:
               isDefaultStorage: true
               volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -4396,6 +4303,11 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
+            excludedResources:
+            - "excludedResources"
+            - "excludedResources"
+            copyMethod: "copyMethod"
+            displayName: "displayName"
             clusterName: "clusterName"
             includedResources:
             - "includedResources"
@@ -4409,11 +4321,13 @@ definitions:
               displayName: "displayName"
               repeat: true
               name: "name"
+              exportData: true
               pause: true
-              retention: 5
+              retention: 1
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 2
+              snapshotLimit: 5
+            storageName: "storageName"
           displayName: "displayName"
           action: "action"
           backupName: "backupName"
@@ -4431,20 +4345,6 @@ definitions:
           - "namespaceMappings"
           backupPlanRef:
             excludePV: true
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
-            copyMethod: "copyMethod"
-            exportPolicy:
-              times:
-              - "times"
-              - "times"
-              type: "type"
-              export: true
-              retention: 5
-              frequency: 1
-            displayName: "displayName"
-            storageName: "storageName"
             storageRef:
               isDefaultStorage: true
               volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -4463,6 +4363,11 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
+            excludedResources:
+            - "excludedResources"
+            - "excludedResources"
+            copyMethod: "copyMethod"
+            displayName: "displayName"
             clusterName: "clusterName"
             includedResources:
             - "includedResources"
@@ -4476,11 +4381,13 @@ definitions:
               displayName: "displayName"
               repeat: true
               name: "name"
+              exportData: true
               pause: true
-              retention: 5
+              retention: 1
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 2
+              snapshotLimit: 5
+            storageName: "storageName"
           dataOnly: true
           displayName: "displayName"
           resourceSelector:
@@ -4590,7 +4497,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -4650,20 +4557,6 @@ definitions:
           backupJobRef:
             backupPlanRef:
               excludePV: true
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
-              copyMethod: "copyMethod"
-              exportPolicy:
-                times:
-                - "times"
-                - "times"
-                type: "type"
-                export: true
-                retention: 5
-                frequency: 1
-              displayName: "displayName"
-              storageName: "storageName"
               storageRef:
                 isDefaultStorage: true
                 volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -4682,6 +4575,11 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
+              excludedResources:
+              - "excludedResources"
+              - "excludedResources"
+              copyMethod: "copyMethod"
+              displayName: "displayName"
               clusterName: "clusterName"
               includedResources:
               - "includedResources"
@@ -4695,11 +4593,13 @@ definitions:
                 displayName: "displayName"
                 repeat: true
                 name: "name"
+                exportData: true
                 pause: true
-                retention: 5
+                retention: 1
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 2
+                snapshotLimit: 5
+              storageName: "storageName"
             displayName: "displayName"
             action: "action"
             backupName: "backupName"
@@ -4717,20 +4617,6 @@ definitions:
             - "namespaceMappings"
             backupPlanRef:
               excludePV: true
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
-              copyMethod: "copyMethod"
-              exportPolicy:
-                times:
-                - "times"
-                - "times"
-                type: "type"
-                export: true
-                retention: 5
-                frequency: 1
-              displayName: "displayName"
-              storageName: "storageName"
               storageRef:
                 isDefaultStorage: true
                 volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -4749,6 +4635,11 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
+              excludedResources:
+              - "excludedResources"
+              - "excludedResources"
+              copyMethod: "copyMethod"
+              displayName: "displayName"
               clusterName: "clusterName"
               includedResources:
               - "includedResources"
@@ -4762,11 +4653,13 @@ definitions:
                 displayName: "displayName"
                 repeat: true
                 name: "name"
+                exportData: true
                 pause: true
-                retention: 5
+                retention: 1
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 2
+                snapshotLimit: 5
+              storageName: "storageName"
             dataOnly: true
             displayName: "displayName"
             resourceSelector:
@@ -4903,20 +4796,6 @@ definitions:
           backupJobRef:
             backupPlanRef:
               excludePV: true
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
-              copyMethod: "copyMethod"
-              exportPolicy:
-                times:
-                - "times"
-                - "times"
-                type: "type"
-                export: true
-                retention: 5
-                frequency: 1
-              displayName: "displayName"
-              storageName: "storageName"
               storageRef:
                 isDefaultStorage: true
                 volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -4935,6 +4814,11 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
+              excludedResources:
+              - "excludedResources"
+              - "excludedResources"
+              copyMethod: "copyMethod"
+              displayName: "displayName"
               clusterName: "clusterName"
               includedResources:
               - "includedResources"
@@ -4948,11 +4832,13 @@ definitions:
                 displayName: "displayName"
                 repeat: true
                 name: "name"
+                exportData: true
                 pause: true
-                retention: 5
+                retention: 1
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 2
+                snapshotLimit: 5
+              storageName: "storageName"
             displayName: "displayName"
             action: "action"
             backupName: "backupName"
@@ -4970,20 +4856,6 @@ definitions:
             - "namespaceMappings"
             backupPlanRef:
               excludePV: true
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
-              copyMethod: "copyMethod"
-              exportPolicy:
-                times:
-                - "times"
-                - "times"
-                type: "type"
-                export: true
-                retention: 5
-                frequency: 1
-              displayName: "displayName"
-              storageName: "storageName"
               storageRef:
                 isDefaultStorage: true
                 volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -5002,6 +4874,11 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
+              excludedResources:
+              - "excludedResources"
+              - "excludedResources"
+              copyMethod: "copyMethod"
+              displayName: "displayName"
               clusterName: "clusterName"
               includedResources:
               - "includedResources"
@@ -5015,11 +4892,13 @@ definitions:
                 displayName: "displayName"
                 repeat: true
                 name: "name"
+                exportData: true
                 pause: true
-                retention: 5
+                retention: 1
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 2
+                snapshotLimit: 5
+              storageName: "storageName"
             dataOnly: true
             displayName: "displayName"
             resourceSelector:
@@ -5193,20 +5072,6 @@ definitions:
       backupJobRef:
         backupPlanRef:
           excludePV: true
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
-          copyMethod: "copyMethod"
-          exportPolicy:
-            times:
-            - "times"
-            - "times"
-            type: "type"
-            export: true
-            retention: 5
-            frequency: 1
-          displayName: "displayName"
-          storageName: "storageName"
           storageRef:
             isDefaultStorage: true
             volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -5225,6 +5090,11 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
+          excludedResources:
+          - "excludedResources"
+          - "excludedResources"
+          copyMethod: "copyMethod"
+          displayName: "displayName"
           clusterName: "clusterName"
           includedResources:
           - "includedResources"
@@ -5238,11 +5108,13 @@ definitions:
             displayName: "displayName"
             repeat: true
             name: "name"
+            exportData: true
             pause: true
-            retention: 5
+            retention: 1
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 2
+            snapshotLimit: 5
+          storageName: "storageName"
         displayName: "displayName"
         action: "action"
         backupName: "backupName"
@@ -5260,20 +5132,6 @@ definitions:
         - "namespaceMappings"
         backupPlanRef:
           excludePV: true
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
-          copyMethod: "copyMethod"
-          exportPolicy:
-            times:
-            - "times"
-            - "times"
-            type: "type"
-            export: true
-            retention: 5
-            frequency: 1
-          displayName: "displayName"
-          storageName: "storageName"
           storageRef:
             isDefaultStorage: true
             volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -5292,6 +5150,11 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
+          excludedResources:
+          - "excludedResources"
+          - "excludedResources"
+          copyMethod: "copyMethod"
+          displayName: "displayName"
           clusterName: "clusterName"
           includedResources:
           - "includedResources"
@@ -5305,11 +5168,13 @@ definitions:
             displayName: "displayName"
             repeat: true
             name: "name"
+            exportData: true
             pause: true
-            retention: 5
+            retention: 1
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 2
+            snapshotLimit: 5
+          storageName: "storageName"
         dataOnly: true
         displayName: "displayName"
         resourceSelector:
@@ -5485,20 +5350,6 @@ definitions:
         - "namespaceMappings"
         backupPlanRef:
           excludePV: true
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
-          copyMethod: "copyMethod"
-          exportPolicy:
-            times:
-            - "times"
-            - "times"
-            type: "type"
-            export: true
-            retention: 5
-            frequency: 1
-          displayName: "displayName"
-          storageName: "storageName"
           storageRef:
             isDefaultStorage: true
             volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -5517,6 +5368,11 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
+          excludedResources:
+          - "excludedResources"
+          - "excludedResources"
+          copyMethod: "copyMethod"
+          displayName: "displayName"
           clusterName: "clusterName"
           includedResources:
           - "includedResources"
@@ -5530,11 +5386,13 @@ definitions:
             displayName: "displayName"
             repeat: true
             name: "name"
+            exportData: true
             pause: true
-            retention: 5
+            retention: 1
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 2
+            snapshotLimit: 5
+          storageName: "storageName"
         dataOnly: true
         displayName: "displayName"
         resourceSelector:
@@ -5612,7 +5470,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -5673,20 +5531,6 @@ definitions:
           - "namespaceMappings"
           backupPlanRef:
             excludePV: true
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
-            copyMethod: "copyMethod"
-            exportPolicy:
-              times:
-              - "times"
-              - "times"
-              type: "type"
-              export: true
-              retention: 5
-              frequency: 1
-            displayName: "displayName"
-            storageName: "storageName"
             storageRef:
               isDefaultStorage: true
               volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -5705,6 +5549,11 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
+            excludedResources:
+            - "excludedResources"
+            - "excludedResources"
+            copyMethod: "copyMethod"
+            displayName: "displayName"
             clusterName: "clusterName"
             includedResources:
             - "includedResources"
@@ -5718,11 +5567,13 @@ definitions:
               displayName: "displayName"
               repeat: true
               name: "name"
+              exportData: true
               pause: true
-              retention: 5
+              retention: 1
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 2
+              snapshotLimit: 5
+            storageName: "storageName"
           dataOnly: true
           displayName: "displayName"
           resourceSelector:
@@ -5828,20 +5679,6 @@ definitions:
           - "namespaceMappings"
           backupPlanRef:
             excludePV: true
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
-            copyMethod: "copyMethod"
-            exportPolicy:
-              times:
-              - "times"
-              - "times"
-              type: "type"
-              export: true
-              retention: 5
-              frequency: 1
-            displayName: "displayName"
-            storageName: "storageName"
             storageRef:
               isDefaultStorage: true
               volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -5860,6 +5697,11 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
+            excludedResources:
+            - "excludedResources"
+            - "excludedResources"
+            copyMethod: "copyMethod"
+            displayName: "displayName"
             clusterName: "clusterName"
             includedResources:
             - "includedResources"
@@ -5873,11 +5715,13 @@ definitions:
               displayName: "displayName"
               repeat: true
               name: "name"
+              exportData: true
               pause: true
-              retention: 5
+              retention: 1
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 2
+              snapshotLimit: 5
+            storageName: "storageName"
           dataOnly: true
           displayName: "displayName"
           resourceSelector:
@@ -5962,20 +5806,6 @@ definitions:
       - "namespaceMappings"
       backupPlanRef:
         excludePV: true
-        excludedResources:
-        - "excludedResources"
-        - "excludedResources"
-        copyMethod: "copyMethod"
-        exportPolicy:
-          times:
-          - "times"
-          - "times"
-          type: "type"
-          export: true
-          retention: 5
-          frequency: 1
-        displayName: "displayName"
-        storageName: "storageName"
         storageRef:
           isDefaultStorage: true
           volumeSnapshotProvider: "volumeSnapshotProvider"
@@ -5994,6 +5824,11 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           s3Provider: "s3Provider"
+        excludedResources:
+        - "excludedResources"
+        - "excludedResources"
+        copyMethod: "copyMethod"
+        displayName: "displayName"
         clusterName: "clusterName"
         includedResources:
         - "includedResources"
@@ -6007,11 +5842,13 @@ definitions:
           displayName: "displayName"
           repeat: true
           name: "name"
+          exportData: true
           pause: true
-          retention: 5
+          retention: 1
           desc: "desc"
           frequency: "frequency"
-          snapshotLimit: 2
+          snapshotLimit: 5
+        storageName: "storageName"
       dataOnly: true
       displayName: "displayName"
       resourceSelector:
@@ -6272,7 +6109,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -6687,7 +6524,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 2
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"

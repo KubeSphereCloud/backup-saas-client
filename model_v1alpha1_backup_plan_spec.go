@@ -17,7 +17,6 @@ type V1alpha1BackupPlanSpec struct {
 	DisplayName string `json:"displayName,omitempty"`
 	ExcludePV bool `json:"excludePV,omitempty"`
 	ExcludedResources []string `json:"excludedResources,omitempty"`
-	ExportPolicy *V1alpha1DataExportPolicy `json:"exportPolicy,omitempty"`
 	IncludedResources []string `json:"includedResources,omitempty"`
 	Namespaces []string `json:"namespaces,omitempty"`
 	Policy *V1alpha1BackupPolicy `json:"policy,omitempty"`

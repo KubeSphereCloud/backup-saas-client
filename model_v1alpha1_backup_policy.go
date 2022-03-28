@@ -13,6 +13,7 @@ package swagger
 type V1alpha1BackupPolicy struct {
 	Desc string `json:"desc,omitempty"`
 	DisplayName string `json:"displayName,omitempty"`
+	ExportData bool `json:"exportData,omitempty"`
 	Frequency string `json:"frequency,omitempty"`
 	Name string `json:"name,omitempty"`
 	Pause bool `json:"pause,omitempty"`

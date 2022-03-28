@@ -599,20 +599,22 @@ spec:
             - name: QIMING_OPERATOR_REGISTRY
               value: registry.cn-shanghai.aliyuncs.com/jibudata
             - name: QIMING_OPERATOR_VERSION
-              value: 20220317083426-ks-release-9253102
+              value: 20220328040409-v2.4.0-rc.1
             - name: QIMING_CONTROLLER_VERSION
-              value: 20220317083426-ks-release-9253102
+              value: 20220328040409-v2.4.0-rc.1
             - name: TENANT_PROCESSOR_VERSION
-              value: 20220317083426-ks-release-9253102
+              value: 20220328040409-v2.4.0-rc.1
+            - name: CRON_VERSION
+              value: 20220328040409-v2.4.0-rc.1
             - name: DATA_MOVER_VERSION
-              value: v0.1.2
+              value: v0.1.4
             - name: VELERO_VERSION
-              value: v1.7.0
+              value: v1.7.0-jibu
             - name: VELERO_INSTALLER_VERSION
-              value: v2.3.0
+              value: 20220328040409-v2.4.0-rc.1
             - name: VELERO_PLUGINS
-              value: registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0
-          image: registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220317083426-ks-release-9253102
+              value: registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-ys1000:v0.1.0
+          image: registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220328040409-v2.4.0-rc.1
           imagePullPolicy: Always
           name: manager
           resources:

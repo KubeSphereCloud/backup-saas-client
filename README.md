@@ -97,7 +97,6 @@ Class | Method | HTTP request | Description
  - [V1alpha1ClusterSpec](docs/V1alpha1ClusterSpec.md)
  - [V1alpha1ClusterStatus](docs/V1alpha1ClusterStatus.md)
  - [V1alpha1Condition](docs/V1alpha1Condition.md)
- - [V1alpha1DataExportPolicy](docs/V1alpha1DataExportPolicy.md)
  - [V1alpha1Error](docs/V1alpha1Error.md)
  - [V1alpha1ExportResult](docs/V1alpha1ExportResult.md)
  - [V1alpha1ImportResult](docs/V1alpha1ImportResult.md)

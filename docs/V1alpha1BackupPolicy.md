@@ -5,6 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Desc** | **string** |  | [optional] [default to null]
 **DisplayName** | **string** |  | [optional] [default to null]
+**ExportData** | **bool** |  | [optional] [default to null]
 **Frequency** | **string** |  | [optional] [default to null]
 **Name** | **string** |  | [optional] [default to null]
 **Pause** | **bool** |  | [optional] [default to null]

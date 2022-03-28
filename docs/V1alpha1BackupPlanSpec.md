@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **DisplayName** | **string** |  | [optional] [default to null]
 **ExcludePV** | **bool** |  | [optional] [default to null]
 **ExcludedResources** | **[]string** |  | [optional] [default to null]
-**ExportPolicy** | [***V1alpha1DataExportPolicy**](v1alpha1.DataExportPolicy.md) |  | [optional] [default to null]
 **IncludedResources** | **[]string** |  | [optional] [default to null]
 **Namespaces** | **[]string** |  | [optional] [default to null]
 **Policy** | [***V1alpha1BackupPolicy**](v1alpha1.BackupPolicy.md) |  | [optional] [default to null]
