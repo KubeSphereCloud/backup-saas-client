@@ -607,11 +607,11 @@ spec:
             - name: CRON_VERSION
               value: 20220401100333-2.4.1
             - name: DATA_MOVER_VERSION
-              value: v0.1.4
+              value: v0.1.6
             - name: VELERO_VERSION
               value: v1.7.0
             - name: VELERO_INSTALLER_VERSION
-              value: v2.4.0
+              value: v2.4.1
             - name: VELERO_PLUGINS
               value: registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-ys1000:v0.1.0
           image: registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220401100333-2.4.1
