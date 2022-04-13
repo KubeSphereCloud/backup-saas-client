@@ -23,22 +23,22 @@ spec:
             - name: QIMING_OPERATOR_REGISTRY
               value: "registry.cn-shanghai.aliyuncs.com/jibudata"
             - name: QIMING_OPERATOR_VERSION
-              value: "20220413063110-2.4.2"
+              value: "20220413162921-2.4.2"
             - name: QIMING_CONTROLLER_VERSION
-              value: "20220413063110-2.4.2"
+              value: "20220413162921-2.4.2"
             - name: TENANT_PROCESSOR_VERSION
-              value: "20220413063110-2.4.2"
+              value: "20220413162921-2.4.2"
             - name: CRON_VERSION
-              value: "20220413063110-2.4.2"
+              value: "20220413162921-2.4.2"
             - name: DATA_MOVER_VERSION
-              value: "20220413063110-2.4.2"
+              value: "20220413162921-2.4.2"
             - name: VELERO_VERSION
               value: "v1.7.0-jibu-bca4676"
             - name: VELERO_INSTALLER_VERSION
-              value: "20220413063110-2.4.2"
+              value: "20220413162921-2.4.2"
             - name: VELERO_PLUGINS
               value: "registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-ys1000:v0.2.0"
-          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220413063110-2.4.2"
+          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220413162921-2.4.2"
           imagePullPolicy: Always
           name: manager
           resources:
