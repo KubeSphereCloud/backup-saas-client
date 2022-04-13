@@ -99,7 +99,7 @@ func TestCreateRepeatBackupplan(t *testing.T) {
 			ClusterName: clusterName,
 			StorageName: storageName,
 			Namespaces:  []string{backupNamespace},
-			Policy: &yscli.V1alpha1BackupPolicy{
+			Policy: &yscli.V1alpha1Policy{
 				Frequency: "CRON_TZ=Pacific/Honolulu 00 18,21 * * *",
 				Repeat:    true,
 				Retention: 7,

@@ -1,0 +1,7 @@
+# Source: yinhestor/templates/namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    app.kubernetes.io/part-of: jibudata-backup-saas
+  name: backup-saas-system

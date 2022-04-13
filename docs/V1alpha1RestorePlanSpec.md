@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Actions** | [***V1alpha1RestoreActions**](v1alpha1.RestoreActions.md) |  | [optional] [default to null]
 **BackupName** | **string** |  | [default to null]
 **BackupPlanRef** | [***V1alpha1BackupPlanSpec**](v1alpha1.BackupPlanSpec.md) |  | [optional] [default to null]
 **DataOnly** | **bool** |  | [optional] [default to null]

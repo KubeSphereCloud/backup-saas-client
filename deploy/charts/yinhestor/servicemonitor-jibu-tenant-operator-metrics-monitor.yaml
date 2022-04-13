@@ -1,0 +1,20 @@
+# Source: yinhestor/templates/service-monitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    app.kubernetes.io/part-of: jibudata-backup-saas
+  name: jibu-tenant-operator-metrics-monitor
+  namespace: backup-saas-system
+spec:
+  endpoints:
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      path: /metrics
+      port: http
+      scheme: http
+      tlsConfig:
+        insecureSkipVerify: true
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: tenant-operator-metrics
+      app.kubernetes.io/part-of: jibudata-backup-saas

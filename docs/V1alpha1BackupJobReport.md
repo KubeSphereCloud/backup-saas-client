@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Details** | [**map[string][]string**](array.md) |  | [optional] [default to null]
 **EndTime** | **string** |  | [optional] [default to null]
 **ExpiredTime** | **string** |  | [optional] [default to null]
+**PvList** | [**[]V1alpha1PvDetails**](v1alpha1.PVDetails.md) |  | [optional] [default to null]
 **StartTime** | **string** |  | [optional] [default to null]
 **SubmitTime** | **string** |  | [optional] [default to null]
 **TotalItems** | **int32** |  | [optional] [default to null]

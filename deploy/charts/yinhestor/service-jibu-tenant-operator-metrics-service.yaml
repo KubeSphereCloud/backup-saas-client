@@ -1,0 +1,16 @@
+# Source: yinhestor/templates/tenant-operator-deployment.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/component: tenant-operator-metrics
+    app.kubernetes.io/part-of: jibudata-backup-saas
+  name: jibu-tenant-operator-metrics-service
+  namespace: backup-saas-system
+spec:
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+  selector:
+    app.kubernetes.io/part-of: jibudata-backup-saas

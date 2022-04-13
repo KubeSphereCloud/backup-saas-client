@@ -1,0 +1,33 @@
+# Source: yinhestor/templates/rest-server-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/part-of: jibudata-backup-rest-server
+  name: jibu-baas-rest-server
+  namespace: backup-saas-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: jibudata-backup-rest-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: jibudata-backup-rest-server
+    spec:
+      containers:
+        - image: "registry.cn-shanghai.aliyuncs.com/jibudata/rest-server:20220412165838-2.4.2"
+          imagePullPolicy: Always
+          name: manager
+          resources:
+            limits:
+              cpu: '2'
+              memory: 4Gi
+            requests:
+              cpu: 100m
+              memory: 200Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+      serviceAccountName: jibu-baas-backup-admin
+      terminationGracePeriodSeconds: 10

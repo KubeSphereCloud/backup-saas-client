@@ -1,0 +1,16 @@
+# Source: yinhestor/templates/rest-server-deployment.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/part-of: jibudata-backup-rest-server
+  name: jibu-baas-rest-server-service
+  namespace: backup-saas-system
+spec:
+  ports:
+    - nodePort: 31800
+      port: 8000
+      protocol: TCP
+  selector:
+    app.kubernetes.io/part-of: jibudata-backup-rest-server
+  type: NodePort

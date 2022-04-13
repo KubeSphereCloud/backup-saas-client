@@ -2,7 +2,7 @@
 swagger: "2.0"
 info:
   description: "Backup Service OpenAPI"
-  version: "v0.0.0-master+$Format:%h$"
+  version: "v0.0.0-master+$Format:%H$"
   title: "Backup Service"
   contact:
     name: "Jibudata"
@@ -2243,8 +2243,7 @@ definitions:
         type: "boolean"
         description: "Immutable, if set to true, ensures that data stored in the Secret\
           \ cannot be updated (only object metadata can be modified). If not set to\
-          \ true, the field can be modified at any time. Defaulted to nil. This is\
-          \ a beta field enabled by ImmutableEphemeralVolumes feature gate."
+          \ true, the field can be modified at any time. Defaulted to nil."
       kind:
         type: "string"
         description: "Kind is a string value representing the REST resource this object\
@@ -2256,9 +2255,10 @@ definitions:
       stringData:
         type: "object"
         description: "stringData allows specifying non-binary secret data in string\
-          \ form. It is provided as a write-only convenience method. All keys and\
-          \ values are merged into the data field on write, overwriting any existing\
-          \ values. It is never output when reading from the API."
+          \ form. It is provided as a write-only input field for convenience. All\
+          \ keys and values are merged into the data field on write, overwriting any\
+          \ existing values. The stringData field is never output when reading from\
+          \ the API."
         additionalProperties:
           type: "string"
       type:
@@ -2400,6 +2400,11 @@ definitions:
           totalItems: 9
           backedUpItems: 7
           submitTime: "submitTime"
+          pvList:
+          - pvcName: "pvcName"
+            storageClassName: "storageClassName"
+          - pvcName: "pvcName"
+            storageClassName: "storageClassName"
           details:
             key:
             - "details"
@@ -2585,6 +2590,11 @@ definitions:
             totalItems: 9
             backedUpItems: 7
             submitTime: "submitTime"
+            pvList:
+            - pvcName: "pvcName"
+              storageClassName: "storageClassName"
+            - pvcName: "pvcName"
+              storageClassName: "storageClassName"
             details:
               key:
               - "details"
@@ -2737,6 +2747,11 @@ definitions:
             totalItems: 9
             backedUpItems: 7
             submitTime: "submitTime"
+            pvList:
+            - pvcName: "pvcName"
+              storageClassName: "storageClassName"
+            - pvcName: "pvcName"
+              storageClassName: "storageClassName"
             details:
               key:
               - "details"
@@ -2800,6 +2815,10 @@ definitions:
         type: "string"
       expiredTime:
         type: "string"
+      pvList:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1alpha1.PVDetails"
       startTime:
         type: "string"
       submitTime:
@@ -2814,6 +2833,11 @@ definitions:
       totalItems: 9
       backedUpItems: 7
       submitTime: "submitTime"
+      pvList:
+      - pvcName: "pvcName"
+        storageClassName: "storageClassName"
+      - pvcName: "pvcName"
+        storageClassName: "storageClassName"
       details:
         key:
         - "details"
@@ -2928,6 +2952,11 @@ definitions:
         totalItems: 9
         backedUpItems: 7
         submitTime: "submitTime"
+        pvList:
+        - pvcName: "pvcName"
+          storageClassName: "storageClassName"
+        - pvcName: "pvcName"
+          storageClassName: "storageClassName"
         details:
           key:
           - "details"
@@ -3418,7 +3447,7 @@ definitions:
         items:
           type: "string"
       policy:
-        $ref: "#/definitions/v1alpha1.BackupPolicy"
+        $ref: "#/definitions/v1alpha1.Policy"
       storageName:
         type: "string"
       storageRef:
@@ -3523,38 +3552,6 @@ definitions:
         params:
         - "params"
         - "params"
-  v1alpha1.BackupPolicy:
-    properties:
-      desc:
-        type: "string"
-      displayName:
-        type: "string"
-      exportData:
-        type: "boolean"
-      frequency:
-        type: "string"
-      name:
-        type: "string"
-      pause:
-        type: "boolean"
-      repeat:
-        type: "boolean"
-      retention:
-        type: "integer"
-        format: "int32"
-      snapshotLimit:
-        type: "integer"
-        format: "int32"
-    example:
-      displayName: "displayName"
-      repeat: true
-      name: "name"
-      exportData: true
-      pause: true
-      retention: 1
-      desc: "desc"
-      frequency: "frequency"
-      snapshotLimit: 5
   v1alpha1.BackupS3Config:
     required:
     - "accessKeyId"
@@ -4180,6 +4177,47 @@ definitions:
         fieldPath: "fieldPath"
         name: "name"
         namespace: "namespace"
+  v1alpha1.PVDetails:
+    properties:
+      pvcName:
+        type: "string"
+      storageClassName:
+        type: "string"
+    example:
+      pvcName: "pvcName"
+      storageClassName: "storageClassName"
+  v1alpha1.Policy:
+    properties:
+      desc:
+        type: "string"
+      displayName:
+        type: "string"
+      exportData:
+        type: "boolean"
+      frequency:
+        type: "string"
+      name:
+        type: "string"
+      pause:
+        type: "boolean"
+      repeat:
+        type: "boolean"
+      retention:
+        type: "integer"
+        format: "int32"
+      snapshotLimit:
+        type: "integer"
+        format: "int32"
+    example:
+      displayName: "displayName"
+      repeat: true
+      name: "name"
+      exportData: true
+      pause: true
+      retention: 1
+      desc: "desc"
+      frequency: "frequency"
+      snapshotLimit: 5
   v1alpha1.ResourceSelector:
     properties:
       excludedNamespaces:
@@ -4214,6 +4252,15 @@ definitions:
       includedResources:
       - "includedResources"
       - "includedResources"
+  v1alpha1.RestoreActions:
+    properties:
+      storageClassMappings:
+        type: "object"
+        additionalProperties:
+          type: "string"
+    example:
+      storageClassMappings:
+        key: "storageClassMappings"
   v1alpha1.RestoreJob:
     properties:
       apiVersion:
@@ -4404,6 +4451,9 @@ definitions:
             includedResources:
             - "includedResources"
             - "includedResources"
+          actions:
+            storageClassMappings:
+              key: "storageClassMappings"
           backupName: "backupName"
           destClusterName: "destClusterName"
           tenant: "tenant"
@@ -4676,6 +4726,9 @@ definitions:
               includedResources:
               - "includedResources"
               - "includedResources"
+            actions:
+              storageClassMappings:
+                key: "storageClassMappings"
             backupName: "backupName"
             destClusterName: "destClusterName"
             tenant: "tenant"
@@ -4915,6 +4968,9 @@ definitions:
               includedResources:
               - "includedResources"
               - "includedResources"
+            actions:
+              storageClassMappings:
+                key: "storageClassMappings"
             backupName: "backupName"
             destClusterName: "destClusterName"
             tenant: "tenant"
@@ -5191,6 +5247,9 @@ definitions:
           includedResources:
           - "includedResources"
           - "includedResources"
+        actions:
+          storageClassMappings:
+            key: "storageClassMappings"
         backupName: "backupName"
         destClusterName: "destClusterName"
         tenant: "tenant"
@@ -5409,6 +5468,9 @@ definitions:
           includedResources:
           - "includedResources"
           - "includedResources"
+        actions:
+          storageClassMappings:
+            key: "storageClassMappings"
         backupName: "backupName"
         destClusterName: "destClusterName"
         tenant: "tenant"
@@ -5590,6 +5652,9 @@ definitions:
             includedResources:
             - "includedResources"
             - "includedResources"
+          actions:
+            storageClassMappings:
+              key: "storageClassMappings"
           backupName: "backupName"
           destClusterName: "destClusterName"
           tenant: "tenant"
@@ -5738,6 +5803,9 @@ definitions:
             includedResources:
             - "includedResources"
             - "includedResources"
+          actions:
+            storageClassMappings:
+              key: "storageClassMappings"
           backupName: "backupName"
           destClusterName: "destClusterName"
           tenant: "tenant"
@@ -5780,6 +5848,8 @@ definitions:
     - "destClusterName"
     - "tenant"
     properties:
+      actions:
+        $ref: "#/definitions/v1alpha1.RestoreActions"
       backupName:
         type: "string"
       backupPlanRef:
@@ -5865,6 +5935,9 @@ definitions:
         includedResources:
         - "includedResources"
         - "includedResources"
+      actions:
+        storageClassMappings:
+          key: "storageClassMappings"
       backupName: "backupName"
       destClusterName: "destClusterName"
       tenant: "tenant"

@@ -1,0 +1,16 @@
+# Source: yinhestor/templates/rest-server-deployment.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/component: metrics
+    app.kubernetes.io/part-of: jibudata-backup-rest-server
+  name: jibu-baas-rest-server-metrics-service
+  namespace: backup-saas-system
+spec:
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+  selector:
+    app.kubernetes.io/part-of: jibudata-backup-rest-server

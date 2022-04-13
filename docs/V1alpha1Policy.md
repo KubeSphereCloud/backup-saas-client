@@ -1,4 +1,4 @@
-# V1alpha1BackupPolicy
+# V1alpha1Policy
 
 ## Properties
 Name | Type | Description | Notes

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **ExcludedResources** | **[]string** |  | [optional] [default to null]
 **IncludedResources** | **[]string** |  | [optional] [default to null]
 **Namespaces** | **[]string** |  | [optional] [default to null]
-**Policy** | [***V1alpha1BackupPolicy**](v1alpha1.BackupPolicy.md) |  | [optional] [default to null]
+**Policy** | [***V1alpha1Policy**](v1alpha1.Policy.md) |  | [optional] [default to null]
 **StorageName** | **string** |  | [default to null]
 **StorageRef** | [***V1alpha1StorageSpec**](v1alpha1.StorageSpec.md) |  | [optional] [default to null]
 **Tenant** | **string** |  | [default to null]
