@@ -101,6 +101,7 @@ Class | Method | HTTP request | Description
  - [V1alpha1ImportResult](docs/V1alpha1ImportResult.md)
  - [V1alpha1Policy](docs/V1alpha1Policy.md)
  - [V1alpha1PvDetails](docs/V1alpha1PvDetails.md)
+ - [V1alpha1Pvc](docs/V1alpha1Pvc.md)
  - [V1alpha1ResourceSelector](docs/V1alpha1ResourceSelector.md)
  - [V1alpha1RestoreActions](docs/V1alpha1RestoreActions.md)
  - [V1alpha1RestoreJob](docs/V1alpha1RestoreJob.md)

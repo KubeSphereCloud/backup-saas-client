@@ -2401,10 +2401,16 @@ definitions:
           backedUpItems: 7
           submitTime: "submitTime"
           pvList:
-          - pvcName: "pvcName"
+          - pvName: "pvName"
             storageClassName: "storageClassName"
-          - pvcName: "pvcName"
+            pvc:
+              name: "name"
+              namespace: "namespace"
+          - pvName: "pvName"
             storageClassName: "storageClassName"
+            pvc:
+              name: "name"
+              namespace: "namespace"
           details:
             key:
             - "details"
@@ -2591,10 +2597,16 @@ definitions:
             backedUpItems: 7
             submitTime: "submitTime"
             pvList:
-            - pvcName: "pvcName"
+            - pvName: "pvName"
               storageClassName: "storageClassName"
-            - pvcName: "pvcName"
+              pvc:
+                name: "name"
+                namespace: "namespace"
+            - pvName: "pvName"
               storageClassName: "storageClassName"
+              pvc:
+                name: "name"
+                namespace: "namespace"
             details:
               key:
               - "details"
@@ -2748,10 +2760,16 @@ definitions:
             backedUpItems: 7
             submitTime: "submitTime"
             pvList:
-            - pvcName: "pvcName"
+            - pvName: "pvName"
               storageClassName: "storageClassName"
-            - pvcName: "pvcName"
+              pvc:
+                name: "name"
+                namespace: "namespace"
+            - pvName: "pvName"
               storageClassName: "storageClassName"
+              pvc:
+                name: "name"
+                namespace: "namespace"
             details:
               key:
               - "details"
@@ -2834,10 +2852,16 @@ definitions:
       backedUpItems: 7
       submitTime: "submitTime"
       pvList:
-      - pvcName: "pvcName"
+      - pvName: "pvName"
         storageClassName: "storageClassName"
-      - pvcName: "pvcName"
+        pvc:
+          name: "name"
+          namespace: "namespace"
+      - pvName: "pvName"
         storageClassName: "storageClassName"
+        pvc:
+          name: "name"
+          namespace: "namespace"
       details:
         key:
         - "details"
@@ -2953,10 +2977,16 @@ definitions:
         backedUpItems: 7
         submitTime: "submitTime"
         pvList:
-        - pvcName: "pvcName"
+        - pvName: "pvName"
           storageClassName: "storageClassName"
-        - pvcName: "pvcName"
+          pvc:
+            name: "name"
+            namespace: "namespace"
+        - pvName: "pvName"
           storageClassName: "storageClassName"
+          pvc:
+            name: "name"
+            namespace: "namespace"
         details:
           key:
           - "details"
@@ -4177,15 +4207,29 @@ definitions:
         fieldPath: "fieldPath"
         name: "name"
         namespace: "namespace"
+  v1alpha1.PVC:
+    properties:
+      name:
+        type: "string"
+      namespace:
+        type: "string"
+    example:
+      name: "name"
+      namespace: "namespace"
   v1alpha1.PVDetails:
     properties:
-      pvcName:
+      pvName:
         type: "string"
+      pvc:
+        $ref: "#/definitions/v1alpha1.PVC"
       storageClassName:
         type: "string"
     example:
-      pvcName: "pvcName"
+      pvName: "pvName"
       storageClassName: "storageClassName"
+      pvc:
+        name: "name"
+        namespace: "namespace"
   v1alpha1.Policy:
     properties:
       desc:

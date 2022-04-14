@@ -11,6 +11,7 @@
 package swagger
 
 type V1alpha1PvDetails struct {
-	PvcName string `json:"pvcName,omitempty"`
+	PvName string `json:"pvName,omitempty"`
+	Pvc *V1alpha1Pvc `json:"pvc,omitempty"`
 	StorageClassName string `json:"storageClassName,omitempty"`
 }
