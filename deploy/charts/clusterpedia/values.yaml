@@ -125,11 +125,6 @@ apiserver:
   nodeSelector: {}
   ## @param controllerManager.affinity
   affinity: {}
-  ## @param controllerManager.tolerations
-  ## @param apiserver.tolerations
-  tolerations:
-     - key: node-role.kubernetes.io/master
-       operator: Exists
 
 ## clustersynchro manager config
 clustersynchroManager:
@@ -176,10 +171,6 @@ clustersynchroManager:
   nodeSelector: {}
   ## @param clustersynchroManager.affinity
   affinity: {}
-  ## @param clustersynchroManager.tolerations
-  tolerations:
-    - key: node-role.kubernetes.io/master
-      operator: Exists
 
 ## @section PostgreSQL Parameters
 ##
