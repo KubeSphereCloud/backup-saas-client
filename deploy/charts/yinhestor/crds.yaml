@@ -3360,6 +3360,8 @@ spec:
                 maxLength: 128
                 minLength: 1
                 type: string
+              deployResticOnAllNodes:
+                type: boolean
               deploymentMode:
                 description: DeploymentMode indicates if the installation can support
                   multi-clusters or not
