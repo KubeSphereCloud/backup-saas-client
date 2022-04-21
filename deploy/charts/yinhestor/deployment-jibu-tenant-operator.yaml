@@ -25,7 +25,7 @@ spec:
             - name: QIMING_OPERATOR_VERSION
               value: "20220415134806-release-242-ce84882"
             - name: QIMING_CONTROLLER_VERSION
-              value: "20220421213040-release-242-3d4cc69"
+              value: "20220422000309-release-242-a1daa2d"
             - name: TENANT_PROCESSOR_VERSION
               value: "20220415134806-release-242-ce84882"
             - name: CRON_VERSION
