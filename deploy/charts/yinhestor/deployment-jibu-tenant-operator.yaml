@@ -25,13 +25,13 @@ spec:
             - name: QIMING_OPERATOR_VERSION
               value: "20220415134806-release-242-ce84882"
             - name: QIMING_CONTROLLER_VERSION
-              value: "20220415134806-release-242-ce84882"
+              value: "20220422000309-release-242-a1daa2d"
             - name: TENANT_PROCESSOR_VERSION
               value: "20220415134806-release-242-ce84882"
             - name: CRON_VERSION
               value: "20220415134806-release-242-ce84882"
             - name: DATA_MOVER_VERSION
-              value: "20220415134806-release-242-ce84882"
+              value: "v1.0.0"
             - name: VELERO_VERSION
               value: "v1.7.0-jibu-bca4676"
             - name: VELERO_INSTALLER_VERSION
