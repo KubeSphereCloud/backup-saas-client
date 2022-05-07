@@ -60,6 +60,12 @@ Class | Method | HTTP request | Description
 *StorageApi* | [**ListAllStorages**](docs/StorageApi.md#listallstorages) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/storages | List all storages.
 *StorageApi* | [**ListStorages**](docs/StorageApi.md#liststorages) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/storages | List all storages of a tenant.
 *StorageApi* | [**UpdateStorage**](docs/StorageApi.md#updatestorage) | **Put** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant}/storages/{storage} | Update a storage
+*TemplateApi* | [**CreateTemplate**](docs/TemplateApi.md#createtemplate) | **Post** /jibuapis/ys.jibudata.com/v1beta1/tenants/{tenant}/templates | Create a template.
+*TemplateApi* | [**DeleteTemplate**](docs/TemplateApi.md#deletetemplate) | **Delete** /jibuapis/ys.jibudata.com/v1beta1/tenants/{tenant}/templates/{template} | Delete a template.
+*TemplateApi* | [**GetTemplate**](docs/TemplateApi.md#gettemplate) | **Get** /jibuapis/ys.jibudata.com/v1beta1/tenants/{tenant}/templates/{template} | Retrieve template details.
+*TemplateApi* | [**ListAllTemplates**](docs/TemplateApi.md#listalltemplates) | **Get** /jibuapis/ys.jibudata.com/v1beta1/templates | List all templates.
+*TemplateApi* | [**ListTemplates**](docs/TemplateApi.md#listtemplates) | **Get** /jibuapis/ys.jibudata.com/v1beta1/tenants/{tenant}/templates | List all templates of a tenant.
+*TemplateApi* | [**UpdateTemplate**](docs/TemplateApi.md#updatetemplate) | **Put** /jibuapis/ys.jibudata.com/v1beta1/tenants/{tenant}/templates/{template} | Update a template
 *TenantApi* | [**CreateTenant**](docs/TenantApi.md#createtenant) | **Post** /jibuapis/ys.jibudata.com/v1alpha1/tenants | Create a tenant.
 *TenantApi* | [**DeleteTenant**](docs/TenantApi.md#deletetenant) | **Delete** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant} | Delete a tenant.
 *TenantApi* | [**GetTenant**](docs/TenantApi.md#gettenant) | **Get** /jibuapis/ys.jibudata.com/v1alpha1/tenants/{tenant} | Retrieve tenant details.
@@ -69,6 +75,8 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [V1LabelSelector](docs/V1LabelSelector.md)
+ - [V1LabelSelectorRequirement](docs/V1LabelSelectorRequirement.md)
  - [V1ListMeta](docs/V1ListMeta.md)
  - [V1ManagedFieldsEntry](docs/V1ManagedFieldsEntry.md)
  - [V1Namespace](docs/V1Namespace.md)
@@ -80,6 +88,7 @@ Class | Method | HTTP request | Description
  - [V1ObjectReference](docs/V1ObjectReference.md)
  - [V1OwnerReference](docs/V1OwnerReference.md)
  - [V1Secret](docs/V1Secret.md)
+ - [V1TypeMeta](docs/V1TypeMeta.md)
  - [V1alpha1BackupJob](docs/V1alpha1BackupJob.md)
  - [V1alpha1BackupJobList](docs/V1alpha1BackupJobList.md)
  - [V1alpha1BackupJobProgress](docs/V1alpha1BackupJobProgress.md)
@@ -97,11 +106,14 @@ Class | Method | HTTP request | Description
  - [V1alpha1ClusterStatus](docs/V1alpha1ClusterStatus.md)
  - [V1alpha1Condition](docs/V1alpha1Condition.md)
  - [V1alpha1Error](docs/V1alpha1Error.md)
+ - [V1alpha1ErrorList](docs/V1alpha1ErrorList.md)
  - [V1alpha1ExportResult](docs/V1alpha1ExportResult.md)
  - [V1alpha1ImportResult](docs/V1alpha1ImportResult.md)
  - [V1alpha1Policy](docs/V1alpha1Policy.md)
  - [V1alpha1PvDetails](docs/V1alpha1PvDetails.md)
  - [V1alpha1Pvc](docs/V1alpha1Pvc.md)
+ - [V1alpha1ResourceFilterRules](docs/V1alpha1ResourceFilterRules.md)
+ - [V1alpha1ResourceFilterRulesTemplates](docs/V1alpha1ResourceFilterRulesTemplates.md)
  - [V1alpha1ResourceSelector](docs/V1alpha1ResourceSelector.md)
  - [V1alpha1RestoreActions](docs/V1alpha1RestoreActions.md)
  - [V1alpha1RestoreJob](docs/V1alpha1RestoreJob.md)
@@ -127,6 +139,14 @@ Class | Method | HTTP request | Description
  - [V1alpha1TestResult](docs/V1alpha1TestResult.md)
  - [V1alpha1VolumeSnapshotClass](docs/V1alpha1VolumeSnapshotClass.md)
  - [V1alpha1VolumeSnapshotConfig](docs/V1alpha1VolumeSnapshotConfig.md)
+ - [V1beta1BackupTemplate](docs/V1beta1BackupTemplate.md)
+ - [V1beta1BackupTemplateList](docs/V1beta1BackupTemplateList.md)
+ - [V1beta1BackupTemplateSpec](docs/V1beta1BackupTemplateSpec.md)
+ - [V1beta1BackupTemplateStatus](docs/V1beta1BackupTemplateStatus.md)
+ - [V1beta1GroupVersionResource](docs/V1beta1GroupVersionResource.md)
+ - [V1beta1NameGroupVersionResource](docs/V1beta1NameGroupVersionResource.md)
+ - [V1beta1NamespaceLabelSelector](docs/V1beta1NamespaceLabelSelector.md)
+ - [V1beta1ResourceFilters](docs/V1beta1ResourceFilters.md)
  - [YsapiError](docs/YsapiError.md)
 
 

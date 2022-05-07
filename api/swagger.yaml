@@ -1556,7 +1556,271 @@ paths:
           description: "ok"
           schema:
             $ref: "#/definitions/ysapi.Error"
+  /jibuapis/ys.jibudata.com/v1beta1/templates:
+    get:
+      tags:
+      - "Template"
+      summary: "List all templates."
+      operationId: "ListAllTemplates"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "string"
+        default: "page=1"
+        format: "page=%d"
+        x-exportParamName: "Page"
+        x-optionalDataType: "String"
+      - name: "limit"
+        in: "query"
+        description: "limit"
+        required: false
+        type: "string"
+        x-exportParamName: "Limit"
+        x-optionalDataType: "String"
+      - name: "ascending"
+        in: "query"
+        description: "sort parameters, e.g. reverse=true"
+        required: false
+        type: "string"
+        default: "ascending=false"
+        x-exportParamName: "Ascending"
+        x-optionalDataType: "String"
+      - name: "sortBy"
+        in: "query"
+        description: "sort parameters, e.g. orderBy=createTime"
+        required: false
+        type: "string"
+        x-exportParamName: "SortBy"
+        x-optionalDataType: "String"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/v1beta1.BackupTemplateList"
+  /jibuapis/ys.jibudata.com/v1beta1/tenants/{tenant}/templates:
+    get:
+      tags:
+      - "Template"
+      summary: "List all templates of a tenant."
+      operationId: "ListTemplates"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "tenant"
+        in: "path"
+        description: "tenant id"
+        required: true
+        type: "string"
+        x-exportParamName: "Tenant"
+      - name: "page"
+        in: "query"
+        description: "page"
+        required: false
+        type: "string"
+        default: "page=1"
+        format: "page=%d"
+        x-exportParamName: "Page"
+        x-optionalDataType: "String"
+      - name: "limit"
+        in: "query"
+        description: "limit"
+        required: false
+        type: "string"
+        x-exportParamName: "Limit"
+        x-optionalDataType: "String"
+      - name: "ascending"
+        in: "query"
+        description: "sort parameters, e.g. reverse=true"
+        required: false
+        type: "string"
+        default: "ascending=false"
+        x-exportParamName: "Ascending"
+        x-optionalDataType: "String"
+      - name: "sortBy"
+        in: "query"
+        description: "sort parameters, e.g. orderBy=createTime"
+        required: false
+        type: "string"
+        x-exportParamName: "SortBy"
+        x-optionalDataType: "String"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/v1beta1.BackupTemplateList"
+    post:
+      tags:
+      - "Template"
+      summary: "Create a template."
+      operationId: "CreateTemplate"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "tenant"
+        in: "path"
+        description: "tenant id"
+        required: true
+        type: "string"
+        x-exportParamName: "Tenant"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "#/definitions/v1beta1.BackupTemplate"
+        x-exportParamName: "Body"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/v1beta1.BackupTemplate"
+  /jibuapis/ys.jibudata.com/v1beta1/tenants/{tenant}/templates/{template}:
+    get:
+      tags:
+      - "Template"
+      summary: "Retrieve template details."
+      operationId: "GetTemplate"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "tenant"
+        in: "path"
+        description: "tenant id"
+        required: true
+        type: "string"
+        x-exportParamName: "Tenant"
+      - name: "template"
+        in: "path"
+        description: "template name"
+        required: true
+        type: "string"
+        x-exportParamName: "Template"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/v1beta1.BackupTemplate"
+    put:
+      tags:
+      - "Template"
+      summary: "Update a template"
+      operationId: "UpdateTemplate"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "tenant"
+        in: "path"
+        description: "tenant id"
+        required: true
+        type: "string"
+        x-exportParamName: "Tenant"
+      - name: "template"
+        in: "path"
+        description: "template name"
+        required: true
+        type: "string"
+        x-exportParamName: "Template"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "#/definitions/v1beta1.BackupTemplate"
+        x-exportParamName: "Body"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/v1beta1.BackupTemplate"
+    delete:
+      tags:
+      - "Template"
+      summary: "Delete a template."
+      operationId: "DeleteTemplate"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "tenant"
+        in: "path"
+        description: "tenant id"
+        required: true
+        type: "string"
+        x-exportParamName: "Tenant"
+      - name: "template"
+        in: "path"
+        description: "template name"
+        required: true
+        type: "string"
+        x-exportParamName: "Template"
+      responses:
+        "200":
+          description: "ok"
+          schema:
+            $ref: "#/definitions/ysapi.Error"
 definitions:
+  v1.LabelSelector:
+    properties:
+      matchExpressions:
+        type: "array"
+        description: "matchExpressions is a list of label selector requirements. The\
+          \ requirements are ANDed."
+        items:
+          $ref: "#/definitions/v1.LabelSelectorRequirement"
+      matchLabels:
+        type: "object"
+        description: "matchLabels is a map of {key,value} pairs. A single {key,value}\
+          \ in the matchLabels map is equivalent to an element of matchExpressions,\
+          \ whose key field is \"key\", the operator is \"In\", and the values array\
+          \ contains only \"value\". The requirements are ANDed."
+        additionalProperties:
+          type: "string"
+    description: "A label selector is a label query over a set of resources. The result\
+      \ of matchLabels and matchExpressions are ANDed. An empty label selector matches\
+      \ all objects. A null label selector matches no objects."
+    example:
+      matchExpressions:
+      - values:
+        - "values"
+        - "values"
+        key: "key"
+        operator: "operator"
+      - values:
+        - "values"
+        - "values"
+        key: "key"
+        operator: "operator"
+      matchLabels:
+        key: "matchLabels"
+  v1.LabelSelectorRequirement:
+    required:
+    - "key"
+    - "operator"
+    properties:
+      key:
+        type: "string"
+        description: "key is the label key that the selector applies to."
+      operator:
+        type: "string"
+        description: "operator represents a key's relationship to a set of values.\
+          \ Valid operators are In, NotIn, Exists and DoesNotExist."
+      values:
+        type: "array"
+        description: "values is an array of string values. If the operator is In or\
+          \ NotIn, the values array must be non-empty. If the operator is Exists or\
+          \ DoesNotExist, the values array must be empty. This array is replaced during\
+          \ a strategic merge patch."
+        items:
+          type: "string"
+    description: "A label selector requirement is a selector that contains values,\
+      \ a key, and an operator that relates the key and values."
+    example:
+      values:
+      - "values"
+      - "values"
+      key: "key"
+      operator: "operator"
   v1.ListMeta:
     properties:
       continue:
@@ -2266,6 +2530,21 @@ definitions:
         description: "Used to facilitate programmatic handling of secret data."
     description: "Secret holds secret data of a certain type. The total bytes of the\
       \ values in the Data field must be less than MaxSecretSize bytes."
+  v1.TypeMeta:
+    properties:
+      apiVersion:
+        type: "string"
+        description: "APIVersion defines the versioned schema of this representation\
+          \ of an object. Servers should convert recognized schemas to the latest\
+          \ internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources"
+      kind:
+        type: "string"
+        description: "Kind is a string value representing the REST resource this object\
+          \ represents. Servers may infer this from the endpoint the client submits\
+          \ requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"
+    description: "TypeMeta describes an individual object in an API response or request\
+      \ with strings representing the type of the object and its API schema version.\
+      \ Structures that are versioned or persisted should inline TypeMeta."
   v1alpha1.BackupJob:
     properties:
       apiVersion:
@@ -2353,15 +2632,63 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
           copyMethod: "copyMethod"
           displayName: "displayName"
           clusterName: "clusterName"
-          includedResources:
-          - "includedResources"
-          - "includedResources"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -2549,15 +2876,63 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
             copyMethod: "copyMethod"
             displayName: "displayName"
             clusterName: "clusterName"
-            includedResources:
-            - "includedResources"
-            - "includedResources"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -2712,15 +3087,63 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
             copyMethod: "copyMethod"
             displayName: "displayName"
             clusterName: "clusterName"
-            includedResources:
-            - "includedResources"
-            - "includedResources"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -2910,15 +3333,63 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           s3Provider: "s3Provider"
-        excludedResources:
-        - "excludedResources"
-        - "excludedResources"
         copyMethod: "copyMethod"
         displayName: "displayName"
         clusterName: "clusterName"
-        includedResources:
-        - "includedResources"
-        - "includedResources"
+        templates:
+        - ""
+        - ""
+        filters:
+          excludeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          selector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+          excludeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -3110,15 +3581,63 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           s3Provider: "s3Provider"
-        excludedResources:
-        - "excludedResources"
-        - "excludedResources"
         copyMethod: "copyMethod"
         displayName: "displayName"
         clusterName: "clusterName"
-        includedResources:
-        - "includedResources"
-        - "includedResources"
+        templates:
+        - ""
+        - ""
+        filters:
+          excludeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          selector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+          excludeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -3267,15 +3786,63 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
           copyMethod: "copyMethod"
           displayName: "displayName"
           clusterName: "clusterName"
-          includedResources:
-          - "includedResources"
-          - "includedResources"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -3391,15 +3958,63 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
           copyMethod: "copyMethod"
           displayName: "displayName"
           clusterName: "clusterName"
-          includedResources:
-          - "includedResources"
-          - "includedResources"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -3464,14 +4079,8 @@ definitions:
         type: "string"
       excludePV:
         type: "boolean"
-      excludedResources:
-        type: "array"
-        items:
-          type: "string"
-      includedResources:
-        type: "array"
-        items:
-          type: "string"
+      filters:
+        $ref: "#/definitions/v1beta1.ResourceFilters"
       namespaces:
         type: "array"
         items:
@@ -3482,6 +4091,10 @@ definitions:
         type: "string"
       storageRef:
         $ref: "#/definitions/v1alpha1.StorageSpec"
+      templates:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1alpha1.ResourceFilterRules.templates"
       tenant:
         type: "string"
     example:
@@ -3504,15 +4117,63 @@ definitions:
         tenant: "tenant"
         desc: "desc"
         s3Provider: "s3Provider"
-      excludedResources:
-      - "excludedResources"
-      - "excludedResources"
       copyMethod: "copyMethod"
       displayName: "displayName"
       clusterName: "clusterName"
-      includedResources:
-      - "includedResources"
-      - "includedResources"
+      templates:
+      - ""
+      - ""
+      filters:
+        excludeClusterResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        selector:
+          matchExpressions:
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          matchLabels:
+            key: "matchLabels"
+        excludeResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        includeResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        includeClusterResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
       tenant: "tenant"
       desc: "desc"
       namespaces:
@@ -4175,6 +4836,13 @@ definitions:
       params:
       - "params"
       - "params"
+  v1alpha1.ErrorList:
+    properties:
+      errors:
+        type: "array"
+        description: "errors"
+        items:
+          $ref: "#/definitions/v1alpha1.Error"
   v1alpha1.ExportResult:
     properties:
       DataExportRef:
@@ -4262,6 +4930,20 @@ definitions:
       desc: "desc"
       frequency: "frequency"
       snapshotLimit: 5
+  v1alpha1.ResourceFilterRules:
+    properties:
+      namespaces:
+        type: "array"
+        items:
+          type: "string"
+      templates:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1alpha1.ResourceFilterRules.templates"
+  v1alpha1.ResourceFilterRules.templates:
+    type: "array"
+    items:
+      type: "string"
   v1alpha1.ResourceSelector:
     properties:
       excludedNamespaces:
@@ -4394,15 +5076,63 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
             copyMethod: "copyMethod"
             displayName: "displayName"
             clusterName: "clusterName"
-            includedResources:
-            - "includedResources"
-            - "includedResources"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -4431,6 +5161,8 @@ definitions:
         tenant: "tenant"
         desc: "desc"
         restorePlanRef:
+          namespaceMapping:
+            key: "namespaceMapping"
           namespaceMappings:
           - "namespaceMappings"
           - "namespaceMappings"
@@ -4454,15 +5186,63 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
             copyMethod: "copyMethod"
             displayName: "displayName"
             clusterName: "clusterName"
-            includedResources:
-            - "includedResources"
-            - "includedResources"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -4479,8 +5259,61 @@ definitions:
               frequency: "frequency"
               snapshotLimit: 5
             storageName: "storageName"
-          dataOnly: true
           displayName: "displayName"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           resourceSelector:
             excludedResources:
             - "excludedResources"
@@ -4495,13 +5328,17 @@ definitions:
             includedResources:
             - "includedResources"
             - "includedResources"
+          destClusterName: "destClusterName"
+          dataOnly: true
           actions:
             storageClassMappings:
               key: "storageClassMappings"
           backupName: "backupName"
-          destClusterName: "destClusterName"
           tenant: "tenant"
           desc: "desc"
+          namespaces:
+          - "namespaces"
+          - "namespaces"
       status:
         phase: "phase"
         importResult:
@@ -4669,15 +5506,63 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
               copyMethod: "copyMethod"
               displayName: "displayName"
               clusterName: "clusterName"
-              includedResources:
-              - "includedResources"
-              - "includedResources"
+              templates:
+              - ""
+              - ""
+              filters:
+                excludeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                selector:
+                  matchExpressions:
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  matchLabels:
+                    key: "matchLabels"
+                excludeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -4706,6 +5591,8 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           restorePlanRef:
+            namespaceMapping:
+              key: "namespaceMapping"
             namespaceMappings:
             - "namespaceMappings"
             - "namespaceMappings"
@@ -4729,15 +5616,63 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
               copyMethod: "copyMethod"
               displayName: "displayName"
               clusterName: "clusterName"
-              includedResources:
-              - "includedResources"
-              - "includedResources"
+              templates:
+              - ""
+              - ""
+              filters:
+                excludeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                selector:
+                  matchExpressions:
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  matchLabels:
+                    key: "matchLabels"
+                excludeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -4754,8 +5689,61 @@ definitions:
                 frequency: "frequency"
                 snapshotLimit: 5
               storageName: "storageName"
-            dataOnly: true
             displayName: "displayName"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             resourceSelector:
               excludedResources:
               - "excludedResources"
@@ -4770,13 +5758,17 @@ definitions:
               includedResources:
               - "includedResources"
               - "includedResources"
+            destClusterName: "destClusterName"
+            dataOnly: true
             actions:
               storageClassMappings:
                 key: "storageClassMappings"
             backupName: "backupName"
-            destClusterName: "destClusterName"
             tenant: "tenant"
             desc: "desc"
+            namespaces:
+            - "namespaces"
+            - "namespaces"
         status:
           phase: "phase"
           importResult:
@@ -4911,15 +5903,63 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
               copyMethod: "copyMethod"
               displayName: "displayName"
               clusterName: "clusterName"
-              includedResources:
-              - "includedResources"
-              - "includedResources"
+              templates:
+              - ""
+              - ""
+              filters:
+                excludeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                selector:
+                  matchExpressions:
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  matchLabels:
+                    key: "matchLabels"
+                excludeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -4948,6 +5988,8 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           restorePlanRef:
+            namespaceMapping:
+              key: "namespaceMapping"
             namespaceMappings:
             - "namespaceMappings"
             - "namespaceMappings"
@@ -4971,15 +6013,63 @@ definitions:
                 tenant: "tenant"
                 desc: "desc"
                 s3Provider: "s3Provider"
-              excludedResources:
-              - "excludedResources"
-              - "excludedResources"
               copyMethod: "copyMethod"
               displayName: "displayName"
               clusterName: "clusterName"
-              includedResources:
-              - "includedResources"
-              - "includedResources"
+              templates:
+              - ""
+              - ""
+              filters:
+                excludeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                selector:
+                  matchExpressions:
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  - values:
+                    - "values"
+                    - "values"
+                    key: "key"
+                    operator: "operator"
+                  matchLabels:
+                    key: "matchLabels"
+                excludeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                includeClusterResources:
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
+                - resource: "resource"
+                  name: "name"
+                  version: "version"
+                  group: "group"
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -4996,8 +6086,61 @@ definitions:
                 frequency: "frequency"
                 snapshotLimit: 5
               storageName: "storageName"
-            dataOnly: true
             displayName: "displayName"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             resourceSelector:
               excludedResources:
               - "excludedResources"
@@ -5012,13 +6155,17 @@ definitions:
               includedResources:
               - "includedResources"
               - "includedResources"
+            destClusterName: "destClusterName"
+            dataOnly: true
             actions:
               storageClassMappings:
                 key: "storageClassMappings"
             backupName: "backupName"
-            destClusterName: "destClusterName"
             tenant: "tenant"
             desc: "desc"
+            namespaces:
+            - "namespaces"
+            - "namespaces"
         status:
           phase: "phase"
           importResult:
@@ -5190,15 +6337,63 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
           copyMethod: "copyMethod"
           displayName: "displayName"
           clusterName: "clusterName"
-          includedResources:
-          - "includedResources"
-          - "includedResources"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -5227,6 +6422,8 @@ definitions:
       tenant: "tenant"
       desc: "desc"
       restorePlanRef:
+        namespaceMapping:
+          key: "namespaceMapping"
         namespaceMappings:
         - "namespaceMappings"
         - "namespaceMappings"
@@ -5250,15 +6447,63 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
           copyMethod: "copyMethod"
           displayName: "displayName"
           clusterName: "clusterName"
-          includedResources:
-          - "includedResources"
-          - "includedResources"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -5275,8 +6520,61 @@ definitions:
             frequency: "frequency"
             snapshotLimit: 5
           storageName: "storageName"
-        dataOnly: true
         displayName: "displayName"
+        templates:
+        - ""
+        - ""
+        filters:
+          excludeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          selector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+          excludeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
         resourceSelector:
           excludedResources:
           - "excludedResources"
@@ -5291,13 +6589,17 @@ definitions:
           includedResources:
           - "includedResources"
           - "includedResources"
+        destClusterName: "destClusterName"
+        dataOnly: true
         actions:
           storageClassMappings:
             key: "storageClassMappings"
         backupName: "backupName"
-        destClusterName: "destClusterName"
         tenant: "tenant"
         desc: "desc"
+        namespaces:
+        - "namespaces"
+        - "namespaces"
   v1alpha1.RestoreJobStatus:
     properties:
       conditions:
@@ -5448,6 +6750,8 @@ definitions:
       apiVersion: "apiVersion"
       kind: "kind"
       spec:
+        namespaceMapping:
+          key: "namespaceMapping"
         namespaceMappings:
         - "namespaceMappings"
         - "namespaceMappings"
@@ -5471,15 +6775,63 @@ definitions:
             tenant: "tenant"
             desc: "desc"
             s3Provider: "s3Provider"
-          excludedResources:
-          - "excludedResources"
-          - "excludedResources"
           copyMethod: "copyMethod"
           displayName: "displayName"
           clusterName: "clusterName"
-          includedResources:
-          - "includedResources"
-          - "includedResources"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -5496,8 +6848,61 @@ definitions:
             frequency: "frequency"
             snapshotLimit: 5
           storageName: "storageName"
-        dataOnly: true
         displayName: "displayName"
+        templates:
+        - ""
+        - ""
+        filters:
+          excludeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          selector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+          excludeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
         resourceSelector:
           excludedResources:
           - "excludedResources"
@@ -5512,13 +6917,17 @@ definitions:
           includedResources:
           - "includedResources"
           - "includedResources"
+        destClusterName: "destClusterName"
+        dataOnly: true
         actions:
           storageClassMappings:
             key: "storageClassMappings"
         backupName: "backupName"
-        destClusterName: "destClusterName"
         tenant: "tenant"
         desc: "desc"
+        namespaces:
+        - "namespaces"
+        - "namespaces"
       status:
         phase: "phase"
         currentJobPhase: "currentJobPhase"
@@ -5632,6 +7041,8 @@ definitions:
         apiVersion: "apiVersion"
         kind: "kind"
         spec:
+          namespaceMapping:
+            key: "namespaceMapping"
           namespaceMappings:
           - "namespaceMappings"
           - "namespaceMappings"
@@ -5655,15 +7066,63 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
             copyMethod: "copyMethod"
             displayName: "displayName"
             clusterName: "clusterName"
-            includedResources:
-            - "includedResources"
-            - "includedResources"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -5680,8 +7139,61 @@ definitions:
               frequency: "frequency"
               snapshotLimit: 5
             storageName: "storageName"
-          dataOnly: true
           displayName: "displayName"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           resourceSelector:
             excludedResources:
             - "excludedResources"
@@ -5696,13 +7208,17 @@ definitions:
             includedResources:
             - "includedResources"
             - "includedResources"
+          destClusterName: "destClusterName"
+          dataOnly: true
           actions:
             storageClassMappings:
               key: "storageClassMappings"
           backupName: "backupName"
-          destClusterName: "destClusterName"
           tenant: "tenant"
           desc: "desc"
+          namespaces:
+          - "namespaces"
+          - "namespaces"
         status:
           phase: "phase"
           currentJobPhase: "currentJobPhase"
@@ -5783,6 +7299,8 @@ definitions:
         apiVersion: "apiVersion"
         kind: "kind"
         spec:
+          namespaceMapping:
+            key: "namespaceMapping"
           namespaceMappings:
           - "namespaceMappings"
           - "namespaceMappings"
@@ -5806,15 +7324,63 @@ definitions:
               tenant: "tenant"
               desc: "desc"
               s3Provider: "s3Provider"
-            excludedResources:
-            - "excludedResources"
-            - "excludedResources"
             copyMethod: "copyMethod"
             displayName: "displayName"
             clusterName: "clusterName"
-            includedResources:
-            - "includedResources"
-            - "includedResources"
+            templates:
+            - ""
+            - ""
+            filters:
+              excludeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              selector:
+                matchExpressions:
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                - values:
+                  - "values"
+                  - "values"
+                  key: "key"
+                  operator: "operator"
+                matchLabels:
+                  key: "matchLabels"
+              excludeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              includeClusterResources:
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
+              - resource: "resource"
+                name: "name"
+                version: "version"
+                group: "group"
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -5831,8 +7397,61 @@ definitions:
               frequency: "frequency"
               snapshotLimit: 5
             storageName: "storageName"
-          dataOnly: true
           displayName: "displayName"
+          templates:
+          - ""
+          - ""
+          filters:
+            excludeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            selector:
+              matchExpressions:
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              - values:
+                - "values"
+                - "values"
+                key: "key"
+                operator: "operator"
+              matchLabels:
+                key: "matchLabels"
+            excludeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            includeClusterResources:
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
+            - resource: "resource"
+              name: "name"
+              version: "version"
+              group: "group"
           resourceSelector:
             excludedResources:
             - "excludedResources"
@@ -5847,13 +7466,17 @@ definitions:
             includedResources:
             - "includedResources"
             - "includedResources"
+          destClusterName: "destClusterName"
+          dataOnly: true
           actions:
             storageClassMappings:
               key: "storageClassMappings"
           backupName: "backupName"
-          destClusterName: "destClusterName"
           tenant: "tenant"
           desc: "desc"
+          namespaces:
+          - "namespaces"
+          - "namespaces"
         status:
           phase: "phase"
           currentJobPhase: "currentJobPhase"
@@ -5906,15 +7529,31 @@ definitions:
         type: "string"
       displayName:
         type: "string"
+      filters:
+        $ref: "#/definitions/v1beta1.ResourceFilters"
+      namespaceMapping:
+        type: "object"
+        additionalProperties:
+          type: "string"
       namespaceMappings:
+        type: "array"
+        items:
+          type: "string"
+      namespaces:
         type: "array"
         items:
           type: "string"
       resourceSelector:
         $ref: "#/definitions/v1alpha1.ResourceSelector"
+      templates:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1alpha1.ResourceFilterRules.templates"
       tenant:
         type: "string"
     example:
+      namespaceMapping:
+        key: "namespaceMapping"
       namespaceMappings:
       - "namespaceMappings"
       - "namespaceMappings"
@@ -5938,15 +7577,63 @@ definitions:
           tenant: "tenant"
           desc: "desc"
           s3Provider: "s3Provider"
-        excludedResources:
-        - "excludedResources"
-        - "excludedResources"
         copyMethod: "copyMethod"
         displayName: "displayName"
         clusterName: "clusterName"
-        includedResources:
-        - "includedResources"
-        - "includedResources"
+        templates:
+        - ""
+        - ""
+        filters:
+          excludeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          selector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+          excludeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -5963,8 +7650,61 @@ definitions:
           frequency: "frequency"
           snapshotLimit: 5
         storageName: "storageName"
-      dataOnly: true
       displayName: "displayName"
+      templates:
+      - ""
+      - ""
+      filters:
+        excludeClusterResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        selector:
+          matchExpressions:
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          matchLabels:
+            key: "matchLabels"
+        excludeResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        includeResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        includeClusterResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
       resourceSelector:
         excludedResources:
         - "excludedResources"
@@ -5979,13 +7719,17 @@ definitions:
         includedResources:
         - "includedResources"
         - "includedResources"
+      destClusterName: "destClusterName"
+      dataOnly: true
       actions:
         storageClassMappings:
           key: "storageClassMappings"
       backupName: "backupName"
-      destClusterName: "destClusterName"
       tenant: "tenant"
       desc: "desc"
+      namespaces:
+      - "namespaces"
+      - "namespaces"
   v1alpha1.RestorePlanStatus:
     properties:
       conditions:
@@ -6909,6 +8653,619 @@ definitions:
     example:
       credsSecretName: "credsSecretName"
       region: "region"
+  v1beta1.BackupTemplate:
+    properties:
+      apiVersion:
+        type: "string"
+        description: "APIVersion defines the versioned schema of this representation\
+          \ of an object. Servers should convert recognized schemas to the latest\
+          \ internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources"
+      kind:
+        type: "string"
+        description: "Kind is a string value representing the REST resource this object\
+          \ represents. Servers may infer this from the endpoint the client submits\
+          \ requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"
+      metadata:
+        $ref: "#/definitions/v1.ObjectMeta"
+      spec:
+        $ref: "#/definitions/v1beta1.BackupTemplateSpec"
+      status:
+        $ref: "#/definitions/v1beta1.BackupTemplateStatus"
+    example:
+      metadata:
+        generation: 6
+        finalizers:
+        - "finalizers"
+        - "finalizers"
+        resourceVersion: "resourceVersion"
+        annotations:
+          key: "annotations"
+        generateName: "generateName"
+        deletionTimestamp: "deletionTimestamp"
+        labels:
+          key: "labels"
+        ownerReferences:
+        - uid: "uid"
+          controller: true
+          apiVersion: "apiVersion"
+          kind: "kind"
+          name: "name"
+          blockOwnerDeletion: true
+        - uid: "uid"
+          controller: true
+          apiVersion: "apiVersion"
+          kind: "kind"
+          name: "name"
+          blockOwnerDeletion: true
+        selfLink: "selfLink"
+        deletionGracePeriodSeconds: 0
+        uid: "uid"
+        managedFields:
+        - apiVersion: "apiVersion"
+          fieldsV1: "fieldsV1"
+          manager: "manager"
+          time: "time"
+          operation: "operation"
+          fieldsType: "fieldsType"
+        - apiVersion: "apiVersion"
+          fieldsV1: "fieldsV1"
+          manager: "manager"
+          time: "time"
+          operation: "operation"
+          fieldsType: "fieldsType"
+        clusterName: "clusterName"
+        creationTimestamp: "creationTimestamp"
+        name: "name"
+        namespace: "namespace"
+      apiVersion: "apiVersion"
+      kind: "kind"
+      spec:
+        excludeClusterResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        namespaceSelector:
+          matchExpressions:
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          matchLabels:
+            key: "matchLabels"
+          name: "name"
+        selector:
+          matchExpressions:
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          - values:
+            - "values"
+            - "values"
+            key: "key"
+            operator: "operator"
+          matchLabels:
+            key: "matchLabels"
+        excludeResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        includeResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        includeClusterResources:
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+        - resource: "resource"
+          name: "name"
+          version: "version"
+          group: "group"
+      status: {}
+  v1beta1.BackupTemplateList:
+    required:
+    - "items"
+    properties:
+      apiVersion:
+        type: "string"
+        description: "APIVersion defines the versioned schema of this representation\
+          \ of an object. Servers should convert recognized schemas to the latest\
+          \ internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources"
+      items:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.BackupTemplate"
+      kind:
+        type: "string"
+        description: "Kind is a string value representing the REST resource this object\
+          \ represents. Servers may infer this from the endpoint the client submits\
+          \ requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"
+      metadata:
+        $ref: "#/definitions/v1.ListMeta"
+      totalCount:
+        type: "integer"
+        format: "int32"
+    example:
+      metadata:
+        remainingItemCount: 2
+        continue: "continue"
+        resourceVersion: "resourceVersion"
+        selfLink: "selfLink"
+      apiVersion: "apiVersion"
+      kind: "kind"
+      totalCount: 0
+      items:
+      - metadata:
+          generation: 6
+          finalizers:
+          - "finalizers"
+          - "finalizers"
+          resourceVersion: "resourceVersion"
+          annotations:
+            key: "annotations"
+          generateName: "generateName"
+          deletionTimestamp: "deletionTimestamp"
+          labels:
+            key: "labels"
+          ownerReferences:
+          - uid: "uid"
+            controller: true
+            apiVersion: "apiVersion"
+            kind: "kind"
+            name: "name"
+            blockOwnerDeletion: true
+          - uid: "uid"
+            controller: true
+            apiVersion: "apiVersion"
+            kind: "kind"
+            name: "name"
+            blockOwnerDeletion: true
+          selfLink: "selfLink"
+          deletionGracePeriodSeconds: 0
+          uid: "uid"
+          managedFields:
+          - apiVersion: "apiVersion"
+            fieldsV1: "fieldsV1"
+            manager: "manager"
+            time: "time"
+            operation: "operation"
+            fieldsType: "fieldsType"
+          - apiVersion: "apiVersion"
+            fieldsV1: "fieldsV1"
+            manager: "manager"
+            time: "time"
+            operation: "operation"
+            fieldsType: "fieldsType"
+          clusterName: "clusterName"
+          creationTimestamp: "creationTimestamp"
+          name: "name"
+          namespace: "namespace"
+        apiVersion: "apiVersion"
+        kind: "kind"
+        spec:
+          excludeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          namespaceSelector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+            name: "name"
+          selector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+          excludeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+        status: {}
+      - metadata:
+          generation: 6
+          finalizers:
+          - "finalizers"
+          - "finalizers"
+          resourceVersion: "resourceVersion"
+          annotations:
+            key: "annotations"
+          generateName: "generateName"
+          deletionTimestamp: "deletionTimestamp"
+          labels:
+            key: "labels"
+          ownerReferences:
+          - uid: "uid"
+            controller: true
+            apiVersion: "apiVersion"
+            kind: "kind"
+            name: "name"
+            blockOwnerDeletion: true
+          - uid: "uid"
+            controller: true
+            apiVersion: "apiVersion"
+            kind: "kind"
+            name: "name"
+            blockOwnerDeletion: true
+          selfLink: "selfLink"
+          deletionGracePeriodSeconds: 0
+          uid: "uid"
+          managedFields:
+          - apiVersion: "apiVersion"
+            fieldsV1: "fieldsV1"
+            manager: "manager"
+            time: "time"
+            operation: "operation"
+            fieldsType: "fieldsType"
+          - apiVersion: "apiVersion"
+            fieldsV1: "fieldsV1"
+            manager: "manager"
+            time: "time"
+            operation: "operation"
+            fieldsType: "fieldsType"
+          clusterName: "clusterName"
+          creationTimestamp: "creationTimestamp"
+          name: "name"
+          namespace: "namespace"
+        apiVersion: "apiVersion"
+        kind: "kind"
+        spec:
+          excludeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          namespaceSelector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+            name: "name"
+          selector:
+            matchExpressions:
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            - values:
+              - "values"
+              - "values"
+              key: "key"
+              operator: "operator"
+            matchLabels:
+              key: "matchLabels"
+          excludeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          includeClusterResources:
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+          - resource: "resource"
+            name: "name"
+            version: "version"
+            group: "group"
+        status: {}
+  v1beta1.BackupTemplateSpec:
+    properties:
+      excludeClusterResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      excludeResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      includeClusterResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      includeResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      namespaceSelector:
+        $ref: "#/definitions/v1beta1.NamespaceLabelSelector"
+      selector:
+        $ref: "#/definitions/v1.LabelSelector"
+    example:
+      excludeClusterResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      namespaceSelector:
+        matchExpressions:
+        - values:
+          - "values"
+          - "values"
+          key: "key"
+          operator: "operator"
+        - values:
+          - "values"
+          - "values"
+          key: "key"
+          operator: "operator"
+        matchLabels:
+          key: "matchLabels"
+        name: "name"
+      selector:
+        matchExpressions:
+        - values:
+          - "values"
+          - "values"
+          key: "key"
+          operator: "operator"
+        - values:
+          - "values"
+          - "values"
+          key: "key"
+          operator: "operator"
+        matchLabels:
+          key: "matchLabels"
+      excludeResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      includeResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      includeClusterResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+  v1beta1.BackupTemplateStatus: {}
+  v1beta1.GroupVersionResource:
+    properties:
+      group:
+        type: "string"
+      resource:
+        type: "string"
+      version:
+        type: "string"
+  v1beta1.NameGroupVersionResource:
+    properties:
+      group:
+        type: "string"
+      name:
+        type: "string"
+      resource:
+        type: "string"
+      version:
+        type: "string"
+    example:
+      resource: "resource"
+      name: "name"
+      version: "version"
+      group: "group"
+  v1beta1.NamespaceLabelSelector:
+    properties:
+      matchExpressions:
+        type: "array"
+        description: "matchExpressions is a list of label selector requirements. The\
+          \ requirements are ANDed."
+        items:
+          $ref: "#/definitions/v1.LabelSelectorRequirement"
+      matchLabels:
+        type: "object"
+        description: "matchLabels is a map of {key,value} pairs. A single {key,value}\
+          \ in the matchLabels map is equivalent to an element of matchExpressions,\
+          \ whose key field is \"key\", the operator is \"In\", and the values array\
+          \ contains only \"value\". The requirements are ANDed."
+        additionalProperties:
+          type: "string"
+      name:
+        type: "string"
+    description: "A label selector is a label query over a set of resources. The result\
+      \ of matchLabels and matchExpressions are ANDed. An empty label selector matches\
+      \ all objects. A null label selector matches no objects."
+    example:
+      matchExpressions:
+      - values:
+        - "values"
+        - "values"
+        key: "key"
+        operator: "operator"
+      - values:
+        - "values"
+        - "values"
+        key: "key"
+        operator: "operator"
+      matchLabels:
+        key: "matchLabels"
+      name: "name"
+  v1beta1.ResourceFilters:
+    properties:
+      excludeClusterResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      excludeResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      includeClusterResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      includeResources:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1beta1.NameGroupVersionResource"
+      selector:
+        $ref: "#/definitions/v1.LabelSelector"
+    example:
+      excludeClusterResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      selector:
+        matchExpressions:
+        - values:
+          - "values"
+          - "values"
+          key: "key"
+          operator: "operator"
+        - values:
+          - "values"
+          - "values"
+          key: "key"
+          operator: "operator"
+        matchLabels:
+          key: "matchLabels"
+      excludeResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      includeResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      includeClusterResources:
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
+      - resource: "resource"
+        name: "name"
+        version: "version"
+        group: "group"
   ysapi.Error:
     properties:
       code:

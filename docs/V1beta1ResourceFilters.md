@@ -1,0 +1,14 @@
+# V1beta1ResourceFilters
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**ExcludeClusterResources** | [**[]V1beta1NameGroupVersionResource**](v1beta1.NameGroupVersionResource.md) |  | [optional] [default to null]
+**ExcludeResources** | [**[]V1beta1NameGroupVersionResource**](v1beta1.NameGroupVersionResource.md) |  | [optional] [default to null]
+**IncludeClusterResources** | [**[]V1beta1NameGroupVersionResource**](v1beta1.NameGroupVersionResource.md) |  | [optional] [default to null]
+**IncludeResources** | [**[]V1beta1NameGroupVersionResource**](v1beta1.NameGroupVersionResource.md) |  | [optional] [default to null]
+**Selector** | [***V1LabelSelector**](v1.LabelSelector.md) |  | [optional] [default to null]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

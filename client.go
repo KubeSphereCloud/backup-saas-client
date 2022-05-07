@@ -58,6 +58,8 @@ type APIClient struct {
 
 	StorageApi *StorageApiService
 
+	TemplateApi *TemplateApiService
+
 	TenantApi *TenantApiService
 }
 
@@ -83,6 +85,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.RestoreJobTagApi = (*RestoreJobTagApiService)(&c.common)
 	c.RestorePlanTagApi = (*RestorePlanTagApiService)(&c.common)
 	c.StorageApi = (*StorageApiService)(&c.common)
+	c.TemplateApi = (*TemplateApiService)(&c.common)
 	c.TenantApi = (*TenantApiService)(&c.common)
 
 	return c

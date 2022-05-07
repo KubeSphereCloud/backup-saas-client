@@ -10,8 +10,12 @@ Name | Type | Description | Notes
 **Desc** | **string** |  | [optional] [default to null]
 **DestClusterName** | **string** |  | [default to null]
 **DisplayName** | **string** |  | [optional] [default to null]
+**Filters** | [***V1beta1ResourceFilters**](v1beta1.ResourceFilters.md) |  | [optional] [default to null]
+**NamespaceMapping** | **map[string]string** |  | [optional] [default to null]
 **NamespaceMappings** | **[]string** |  | [optional] [default to null]
+**Namespaces** | **[]string** |  | [optional] [default to null]
 **ResourceSelector** | [***V1alpha1ResourceSelector**](v1alpha1.ResourceSelector.md) |  | [optional] [default to null]
+**Templates** | [**[]V1alpha1ResourceFilterRulesTemplates**](v1alpha1.ResourceFilterRules.templates.md) |  | [optional] [default to null]
 **Tenant** | **string** |  | [default to null]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

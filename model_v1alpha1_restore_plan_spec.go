@@ -18,7 +18,11 @@ type V1alpha1RestorePlanSpec struct {
 	Desc string `json:"desc,omitempty"`
 	DestClusterName string `json:"destClusterName"`
 	DisplayName string `json:"displayName,omitempty"`
+	Filters *V1beta1ResourceFilters `json:"filters,omitempty"`
+	NamespaceMapping map[string]string `json:"namespaceMapping,omitempty"`
 	NamespaceMappings []string `json:"namespaceMappings,omitempty"`
+	Namespaces []string `json:"namespaces,omitempty"`
 	ResourceSelector *V1alpha1ResourceSelector `json:"resourceSelector,omitempty"`
+	Templates []V1alpha1ResourceFilterRulesTemplates `json:"templates,omitempty"`
 	Tenant string `json:"tenant"`
 }
