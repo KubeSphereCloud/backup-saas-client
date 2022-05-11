@@ -11,4 +11,5 @@
 package swagger
 
 type V1beta1BackupTemplateStatus struct {
+	Valid bool `json:"valid,omitempty"`
 }

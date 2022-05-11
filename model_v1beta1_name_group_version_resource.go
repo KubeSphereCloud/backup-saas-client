@@ -12,7 +12,7 @@ package swagger
 
 type V1beta1NameGroupVersionResource struct {
 	Group string `json:"group,omitempty"`
-	Name string `json:"name,omitempty"`
+	Names []string `json:"names,omitempty"`
 	Resource string `json:"resource,omitempty"`
 	Version string `json:"version,omitempty"`
 }

@@ -2640,12 +2640,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -2663,30 +2667,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           tenant: "tenant"
@@ -2884,12 +2900,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -2907,30 +2927,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             tenant: "tenant"
@@ -3095,12 +3127,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -3118,30 +3154,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             tenant: "tenant"
@@ -3341,12 +3389,16 @@ definitions:
         - ""
         filters:
           excludeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           selector:
@@ -3364,30 +3416,42 @@ definitions:
             matchLabels:
               key: "matchLabels"
           excludeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
         tenant: "tenant"
@@ -3589,12 +3653,16 @@ definitions:
         - ""
         filters:
           excludeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           selector:
@@ -3612,30 +3680,42 @@ definitions:
             matchLabels:
               key: "matchLabels"
           excludeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
         tenant: "tenant"
@@ -3794,12 +3874,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -3817,30 +3901,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           tenant: "tenant"
@@ -3966,12 +4062,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -3989,30 +4089,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           tenant: "tenant"
@@ -4125,12 +4237,16 @@ definitions:
       - ""
       filters:
         excludeClusterResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         selector:
@@ -4148,30 +4264,42 @@ definitions:
           matchLabels:
             key: "matchLabels"
         excludeResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         includeResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         includeClusterResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
       tenant: "tenant"
@@ -5084,12 +5212,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -5107,30 +5239,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             tenant: "tenant"
@@ -5194,12 +5338,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -5217,30 +5365,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             tenant: "tenant"
@@ -5265,12 +5425,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -5288,30 +5452,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           resourceSelector:
@@ -5514,12 +5690,16 @@ definitions:
               - ""
               filters:
                 excludeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 selector:
@@ -5537,30 +5717,42 @@ definitions:
                   matchLabels:
                     key: "matchLabels"
                 excludeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
               tenant: "tenant"
@@ -5624,12 +5816,16 @@ definitions:
               - ""
               filters:
                 excludeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 selector:
@@ -5647,30 +5843,42 @@ definitions:
                   matchLabels:
                     key: "matchLabels"
                 excludeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
               tenant: "tenant"
@@ -5695,12 +5903,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -5718,30 +5930,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             resourceSelector:
@@ -5911,12 +6135,16 @@ definitions:
               - ""
               filters:
                 excludeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 selector:
@@ -5934,30 +6162,42 @@ definitions:
                   matchLabels:
                     key: "matchLabels"
                 excludeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
               tenant: "tenant"
@@ -6021,12 +6261,16 @@ definitions:
               - ""
               filters:
                 excludeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 selector:
@@ -6044,30 +6288,42 @@ definitions:
                   matchLabels:
                     key: "matchLabels"
                 excludeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
                 includeClusterResources:
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
-                - resource: "resource"
-                  name: "name"
+                - names:
+                  - "names"
+                  - "names"
+                  resource: "resource"
                   version: "version"
                   group: "group"
               tenant: "tenant"
@@ -6092,12 +6348,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -6115,30 +6375,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             resourceSelector:
@@ -6345,12 +6617,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -6368,30 +6644,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           tenant: "tenant"
@@ -6455,12 +6743,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -6478,30 +6770,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           tenant: "tenant"
@@ -6526,12 +6830,16 @@ definitions:
         - ""
         filters:
           excludeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           selector:
@@ -6549,30 +6857,42 @@ definitions:
             matchLabels:
               key: "matchLabels"
           excludeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
         resourceSelector:
@@ -6783,12 +7103,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -6806,30 +7130,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           tenant: "tenant"
@@ -6854,12 +7190,16 @@ definitions:
         - ""
         filters:
           excludeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           selector:
@@ -6877,30 +7217,42 @@ definitions:
             matchLabels:
               key: "matchLabels"
           excludeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
         resourceSelector:
@@ -7074,12 +7426,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -7097,30 +7453,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             tenant: "tenant"
@@ -7145,12 +7513,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -7168,30 +7540,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           resourceSelector:
@@ -7332,12 +7716,16 @@ definitions:
             - ""
             filters:
               excludeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               selector:
@@ -7355,30 +7743,42 @@ definitions:
                 matchLabels:
                   key: "matchLabels"
               excludeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
               includeClusterResources:
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
-              - resource: "resource"
-                name: "name"
+              - names:
+                - "names"
+                - "names"
+                resource: "resource"
                 version: "version"
                 group: "group"
             tenant: "tenant"
@@ -7403,12 +7803,16 @@ definitions:
           - ""
           filters:
             excludeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             selector:
@@ -7426,30 +7830,42 @@ definitions:
               matchLabels:
                 key: "matchLabels"
             excludeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
             includeClusterResources:
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
-            - resource: "resource"
-              name: "name"
+            - names:
+              - "names"
+              - "names"
+              resource: "resource"
               version: "version"
               group: "group"
           resourceSelector:
@@ -7585,12 +8001,16 @@ definitions:
         - ""
         filters:
           excludeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           selector:
@@ -7608,30 +8028,42 @@ definitions:
             matchLabels:
               key: "matchLabels"
           excludeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
         tenant: "tenant"
@@ -7656,12 +8088,16 @@ definitions:
       - ""
       filters:
         excludeClusterResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         selector:
@@ -7679,30 +8115,42 @@ definitions:
           matchLabels:
             key: "matchLabels"
         excludeResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         includeResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         includeClusterResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
       resourceSelector:
@@ -8721,12 +9169,16 @@ definitions:
       kind: "kind"
       spec:
         excludeClusterResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         namespaceSelector:
@@ -8743,7 +9195,9 @@ definitions:
             operator: "operator"
           matchLabels:
             key: "matchLabels"
-          name: "name"
+          names:
+          - "names"
+          - "names"
         selector:
           matchExpressions:
           - values:
@@ -8759,33 +9213,46 @@ definitions:
           matchLabels:
             key: "matchLabels"
         excludeResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         includeResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
         includeClusterResources:
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-        - resource: "resource"
-          name: "name"
+        - names:
+          - "names"
+          - "names"
+          resource: "resource"
           version: "version"
           group: "group"
-      status: {}
+      status:
+        valid: true
   v1beta1.BackupTemplateList:
     required:
     - "items"
@@ -8868,12 +9335,16 @@ definitions:
         kind: "kind"
         spec:
           excludeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           namespaceSelector:
@@ -8890,7 +9361,9 @@ definitions:
               operator: "operator"
             matchLabels:
               key: "matchLabels"
-            name: "name"
+            names:
+            - "names"
+            - "names"
           selector:
             matchExpressions:
             - values:
@@ -8906,33 +9379,46 @@ definitions:
             matchLabels:
               key: "matchLabels"
           excludeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-        status: {}
+        status:
+          valid: true
       - metadata:
           generation: 6
           finalizers:
@@ -8982,12 +9468,16 @@ definitions:
         kind: "kind"
         spec:
           excludeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           namespaceSelector:
@@ -9004,7 +9494,9 @@ definitions:
               operator: "operator"
             matchLabels:
               key: "matchLabels"
-            name: "name"
+            names:
+            - "names"
+            - "names"
           selector:
             matchExpressions:
             - values:
@@ -9020,33 +9512,46 @@ definitions:
             matchLabels:
               key: "matchLabels"
           excludeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
           includeClusterResources:
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-          - resource: "resource"
-            name: "name"
+          - names:
+            - "names"
+            - "names"
+            resource: "resource"
             version: "version"
             group: "group"
-        status: {}
+        status:
+          valid: true
   v1beta1.BackupTemplateSpec:
     properties:
       excludeClusterResources:
@@ -9071,12 +9576,16 @@ definitions:
         $ref: "#/definitions/v1.LabelSelector"
     example:
       excludeClusterResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
       namespaceSelector:
@@ -9093,7 +9602,9 @@ definitions:
           operator: "operator"
         matchLabels:
           key: "matchLabels"
-        name: "name"
+        names:
+        - "names"
+        - "names"
       selector:
         matchExpressions:
         - values:
@@ -9109,33 +9620,50 @@ definitions:
         matchLabels:
           key: "matchLabels"
       excludeResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
       includeResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
       includeClusterResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-  v1beta1.BackupTemplateStatus: {}
+  v1beta1.BackupTemplateStatus:
+    properties:
+      valid:
+        type: "boolean"
+    example:
+      valid: true
   v1beta1.GroupVersionResource:
     properties:
       group:
@@ -9148,15 +9676,19 @@ definitions:
     properties:
       group:
         type: "string"
-      name:
-        type: "string"
+      names:
+        type: "array"
+        items:
+          type: "string"
       resource:
         type: "string"
       version:
         type: "string"
     example:
+      names:
+      - "names"
+      - "names"
       resource: "resource"
-      name: "name"
       version: "version"
       group: "group"
   v1beta1.NamespaceLabelSelector:
@@ -9175,8 +9707,10 @@ definitions:
           \ contains only \"value\". The requirements are ANDed."
         additionalProperties:
           type: "string"
-      name:
-        type: "string"
+      names:
+        type: "array"
+        items:
+          type: "string"
     description: "A label selector is a label query over a set of resources. The result\
       \ of matchLabels and matchExpressions are ANDed. An empty label selector matches\
       \ all objects. A null label selector matches no objects."
@@ -9194,7 +9728,9 @@ definitions:
         operator: "operator"
       matchLabels:
         key: "matchLabels"
-      name: "name"
+      names:
+      - "names"
+      - "names"
   v1beta1.ResourceFilters:
     properties:
       excludeClusterResources:
@@ -9217,12 +9753,16 @@ definitions:
         $ref: "#/definitions/v1.LabelSelector"
     example:
       excludeClusterResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
       selector:
@@ -9240,30 +9780,42 @@ definitions:
         matchLabels:
           key: "matchLabels"
       excludeResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
       includeResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
       includeClusterResources:
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
-      - resource: "resource"
-        name: "name"
+      - names:
+        - "names"
+        - "names"
+        resource: "resource"
         version: "version"
         group: "group"
   ysapi.Error:
