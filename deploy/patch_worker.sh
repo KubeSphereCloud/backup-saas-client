@@ -3,7 +3,7 @@
 kubectl get tenantworkers.ys.jibudata.com -A -o go-template='{{range $tw := .items}}{{$tw.spec.backendControllerImage}}{{printf "\n"}}{{$tw.spec.backendOperatorImage}}{{printf "\n"}}{{$tw.spec.discoveryControllerImage}}{{printf "\n"}}{{$tw.spec.cronImage}}{{printf "\n"}}{{$tw.spec.tenantProcessorImage}}{{printf "\n"}}{{$tw.spec.dataMoverImage}}{{printf "\n"}}{{$tw.spec.veleroInstallerImage}}{{printf "\n"}}{{$tw.spec.veleroImage}}{{printf "\n"}}{{printf "\n"}}{{end}}'
 
 WORKERS=12
-TAG="20220511065530-release-251-9effd37"
+TAG="20220511073209-release-251-be55fd7"
 PATCH_DATA="{\"spec\":{\"backendControllerImage\":\"mig-controller:${TAG}\", \"backendOperatorImage\":\"qiming-operator:${TAG}\", \"discoveryControllerImage\":\"mig-discovery:${TAG}\", \"cronImage\":\"cron:${TAG}\", \"tenantProcessorImage\":\"tenant-processor:${TAG}\", \"veleroInstallerImage\":\"velero-installer:${TAG}\", \"veleroImage\":\"velero:v1.7.0-jibu-bca4676\", \"dataMoverImage\":\"data-mover:${TAG}\"}}"
 PATCH_VELERO_PLUGINS="{\"spec\":{\"veleroPlugins\":\"registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-ys1000:v0.2.0\"}}"
 
