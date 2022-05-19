@@ -1512,23 +1512,10 @@ spec:
               displayName:
                 type: string
               frequency:
-                description: "Cron job like frequency Refer to https://en.wikipedia.org/wiki/Cron
-                  for format \n Predefined schedules: Entry                  | Description
-                  \                               | Equivalent To -----                  |
-                  -----------                                | ------------- @yearly
-                  (or @annually) | Run once a year, midnight, Jan. 1st        | 0
-                  0 1 1 * @monthly               | Run once a month, midnight, first
-                  of month | 0 0 1 * * @weekly                | Run once a week, midnight
-                  between Sat/Sun  | 0 0 * * 0 @daily (or @midnight)  | Run once a
-                  day, midnight                   | 0 0 * * * @hourly                |
-                  Run once an hour, beginning of hour        | 0 * * * * \n Intervals:
-                  @every <duration> example: \"@every 2h\" means a schedule that activates
-                  every 2 hours since backup plan added"
                 type: string
               profile:
                 properties:
                   copyMethod:
-                    default: filesystem
                     enum:
                     - filesystem
                     - snapshot
@@ -1566,7 +1553,6 @@ spec:
                     type: object
                 type: object
               resourceType:
-                default: default
                 enum:
                 - default
                 - dataOnly
@@ -2080,6 +2066,58 @@ spec:
                 type: object
               policyName:
                 type: string
+              policyOverrides:
+                properties:
+                  frequency:
+                    type: string
+                  profile:
+                    properties:
+                      copyMethod:
+                        enum:
+                        - filesystem
+                        - snapshot
+                        type: string
+                      filesystem:
+                        type: object
+                      snapshot:
+                        properties:
+                          export:
+                            properties:
+                              dataRepo:
+                                properties:
+                                  provider:
+                                    type: string
+                                  storage:
+                                    type: string
+                                  transportType:
+                                    type: string
+                                  type:
+                                    type: string
+                                type: object
+                              frequency:
+                                type: integer
+                              retention:
+                                type: integer
+                              times:
+                                items:
+                                  type: string
+                                type: array
+                              type:
+                                type: string
+                            type: object
+                          snapshotLimit:
+                            type: integer
+                        type: object
+                    type: object
+                  resourceType:
+                    enum:
+                    - default
+                    - dataOnly
+                    - resourceOnly
+                    type: string
+                  retention:
+                    type: integer
+                type: object
               scheduleDisabled:
                 type: boolean
               srcClusterRef:
@@ -2184,6 +2222,21 @@ spec:
                 type: array
               currentJobName:
                 type: string
+              errors:
+                items:
+                  properties:
+                    code:
+                      type: string
+                    message:
+                      type: string
+                    params:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    reason:
+                      type: string
+                  type: object
+                type: array
               incompatibleNamespaces:
                 items:
                   description: IncompatibleNamespace - namespace, which is noticed
@@ -2413,6 +2466,21 @@ spec:
                   ready:
                     type: boolean
                 type: object
+              warnings:
+                items:
+                  properties:
+                    code:
+                      type: string
+                    message:
+                      type: string
+                    params:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    reason:
+                      type: string
+                  type: object
+                type: array
             type: object
         type: object
     served: true
@@ -6952,6 +7020,10 @@ spec:
                           type: array
                         type: array
                     type: object
+                  sourceCluster:
+                    type: string
+                  targetCluster:
+                    type: string
                 type: object
               inactivated:
                 type: boolean
