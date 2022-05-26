@@ -75,6 +75,10 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [V1Condition](docs/V1Condition.md)
+ - [V1Conditions](docs/V1Conditions.md)
+ - [V1Issue](docs/V1Issue.md)
+ - [V1Issues](docs/V1Issues.md)
  - [V1LabelSelector](docs/V1LabelSelector.md)
  - [V1LabelSelectorRequirement](docs/V1LabelSelectorRequirement.md)
  - [V1ListMeta](docs/V1ListMeta.md)
@@ -88,6 +92,7 @@ Class | Method | HTTP request | Description
  - [V1ObjectReference](docs/V1ObjectReference.md)
  - [V1OwnerReference](docs/V1OwnerReference.md)
  - [V1Secret](docs/V1Secret.md)
+ - [V1StatusBase](docs/V1StatusBase.md)
  - [V1TypeMeta](docs/V1TypeMeta.md)
  - [V1alpha1BackupJob](docs/V1alpha1BackupJob.md)
  - [V1alpha1BackupJobList](docs/V1alpha1BackupJobList.md)

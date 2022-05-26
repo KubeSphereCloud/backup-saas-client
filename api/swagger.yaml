@@ -1760,6 +1760,67 @@ paths:
           schema:
             $ref: "#/definitions/ysapi.Error"
 definitions:
+  v1.Condition:
+    required:
+    - "status"
+    - "type"
+    properties:
+      category:
+        type: "string"
+      durable:
+        type: "boolean"
+      lastTransitionTime:
+        type: "string"
+      message:
+        type: "string"
+      reason:
+        type: "string"
+      status:
+        type: "string"
+      type:
+        type: "string"
+    example:
+      durable: true
+      reason: "reason"
+      category: "category"
+      lastTransitionTime: "lastTransitionTime"
+      message: "message"
+      type: "type"
+      status: "status"
+  v1.Conditions:
+    properties:
+      conditions:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Condition"
+  v1.Issue:
+    properties:
+      code:
+        type: "string"
+      message:
+        type: "string"
+      params:
+        type: "object"
+        additionalProperties:
+          type: "string"
+      reason:
+        type: "string"
+    example:
+      reason: "reason"
+      code: "code"
+      message: "message"
+      params:
+        key: "params"
+  v1.Issues:
+    properties:
+      criticalErrors:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Issue"
+      warnings:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Issue"
   v1.LabelSelector:
     properties:
       matchExpressions:
@@ -2530,6 +2591,20 @@ definitions:
         description: "Used to facilitate programmatic handling of secret data."
     description: "Secret holds secret data of a certain type. The total bytes of the\
       \ values in the Data field must be less than MaxSecretSize bytes."
+  v1.StatusBase:
+    properties:
+      conditions:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Condition"
+      criticalErrors:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Issue"
+      warnings:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Issue"
   v1.TypeMeta:
     properties:
       apiVersion:
@@ -9253,6 +9328,43 @@ definitions:
           group: "group"
       status:
         valid: true
+        criticalErrors:
+        - reason: "reason"
+          code: "code"
+          message: "message"
+          params:
+            key: "params"
+        - reason: "reason"
+          code: "code"
+          message: "message"
+          params:
+            key: "params"
+        warnings:
+        - reason: "reason"
+          code: "code"
+          message: "message"
+          params:
+            key: "params"
+        - reason: "reason"
+          code: "code"
+          message: "message"
+          params:
+            key: "params"
+        conditions:
+        - durable: true
+          reason: "reason"
+          category: "category"
+          lastTransitionTime: "lastTransitionTime"
+          message: "message"
+          type: "type"
+          status: "status"
+        - durable: true
+          reason: "reason"
+          category: "category"
+          lastTransitionTime: "lastTransitionTime"
+          message: "message"
+          type: "type"
+          status: "status"
   v1beta1.BackupTemplateList:
     required:
     - "items"
@@ -9419,6 +9531,43 @@ definitions:
             group: "group"
         status:
           valid: true
+          criticalErrors:
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          warnings:
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          conditions:
+          - durable: true
+            reason: "reason"
+            category: "category"
+            lastTransitionTime: "lastTransitionTime"
+            message: "message"
+            type: "type"
+            status: "status"
+          - durable: true
+            reason: "reason"
+            category: "category"
+            lastTransitionTime: "lastTransitionTime"
+            message: "message"
+            type: "type"
+            status: "status"
       - metadata:
           generation: 6
           finalizers:
@@ -9552,6 +9701,43 @@ definitions:
             group: "group"
         status:
           valid: true
+          criticalErrors:
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          warnings:
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          - reason: "reason"
+            code: "code"
+            message: "message"
+            params:
+              key: "params"
+          conditions:
+          - durable: true
+            reason: "reason"
+            category: "category"
+            lastTransitionTime: "lastTransitionTime"
+            message: "message"
+            type: "type"
+            status: "status"
+          - durable: true
+            reason: "reason"
+            category: "category"
+            lastTransitionTime: "lastTransitionTime"
+            message: "message"
+            type: "type"
+            status: "status"
   v1beta1.BackupTemplateSpec:
     properties:
       excludeClusterResources:
@@ -9660,10 +9846,59 @@ definitions:
         group: "group"
   v1beta1.BackupTemplateStatus:
     properties:
+      conditions:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Condition"
+      criticalErrors:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Issue"
       valid:
         type: "boolean"
+      warnings:
+        type: "array"
+        items:
+          $ref: "#/definitions/v1.Issue"
     example:
       valid: true
+      criticalErrors:
+      - reason: "reason"
+        code: "code"
+        message: "message"
+        params:
+          key: "params"
+      - reason: "reason"
+        code: "code"
+        message: "message"
+        params:
+          key: "params"
+      warnings:
+      - reason: "reason"
+        code: "code"
+        message: "message"
+        params:
+          key: "params"
+      - reason: "reason"
+        code: "code"
+        message: "message"
+        params:
+          key: "params"
+      conditions:
+      - durable: true
+        reason: "reason"
+        category: "category"
+        lastTransitionTime: "lastTransitionTime"
+        message: "message"
+        type: "type"
+        status: "status"
+      - durable: true
+        reason: "reason"
+        category: "category"
+        lastTransitionTime: "lastTransitionTime"
+        message: "message"
+        type: "type"
+        status: "status"
   v1beta1.GroupVersionResource:
     properties:
       group:

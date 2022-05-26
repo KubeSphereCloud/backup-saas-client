@@ -11,5 +11,8 @@
 package swagger
 
 type V1beta1BackupTemplateStatus struct {
+	Conditions []V1Condition `json:"conditions,omitempty"`
+	CriticalErrors []V1Issue `json:"criticalErrors,omitempty"`
 	Valid bool `json:"valid,omitempty"`
+	Warnings []V1Issue `json:"warnings,omitempty"`
 }
