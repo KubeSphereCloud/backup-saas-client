@@ -46,6 +46,38 @@ Return the proper Docker Image Registry Secret Names
 {{ include "common.images.pullSecrets" (dict "images" (list .Values.clustersynchroManager.image) "global" .Values.global) }}
 {{- end -}}
 
+{{- define "clusterpedia.apiserver.featureGates" -}}
+     {{- if (not (empty .Values.apiserver.featureGates)) }}
+          {{- $featureGatesFlag := "" -}}
+          {{- range $key, $value := .Values.apiserver.featureGates -}}
+               {{- if not (empty (toString $value)) }}
+                    {{- $featureGatesFlag = cat $featureGatesFlag $key "=" $value "," -}}
+               {{- end -}}
+          {{- end -}}
+
+          {{- if gt (len $featureGatesFlag) 0 }}
+               {{- $featureGatesFlag := trimSuffix "," $featureGatesFlag  | nospace -}}
+               {{- printf "%s=%s" "--feature-gates" $featureGatesFlag -}}
+          {{- end -}}
+     {{- end -}}
+{{- end -}}
+
+{{- define "clusterpedia.clustersynchroManager.featureGates" -}}
+     {{- if (not (empty .Values.clustersynchroManager.featureGates)) }}
+          {{- $featureGatesFlag := "" -}}
+          {{- range $key, $value := .Values.clustersynchroManager.featureGates -}}
+               {{- if not (empty (toString $value)) }}
+                    {{- $featureGatesFlag = cat $featureGatesFlag $key "=" $value ","  -}}
+               {{- end -}}
+          {{- end -}}
+
+          {{- if gt (len $featureGatesFlag) 0 }}
+               {{- $featureGatesFlag := trimSuffix "," $featureGatesFlag  | nospace -}}
+               {{- printf "%s=%s" "--feature-gates" $featureGatesFlag -}}
+          {{- end -}}
+     {{- end -}}
+{{- end -}}
+
 {{- define "clusterpedia.storage.user" -}}
 {{- if eq .Values.storageInstallMode "external" }}
      {{- required "Please set correct storage user!" .Values.externalStorage.user -}}
@@ -68,7 +100,7 @@ Return the proper Docker Image Registry Secret Names
 
 {{- define "clusterpedia.storage.password" -}}
 {{- if eq .Values.storageInstallMode "external" }}
-     {{- required "Please set correct storage password!" .Values.externalStorage.password -}}
+     {{- required "Please set correct storage password!" .Values.externalStorage.password | b64enc -}}
 {{- else -}}
      {{- if eq (include "clusterpedia.storage.type" .) "postgres" }}
           {{- if not (empty .Values.global.postgresql.auth.username) -}}
@@ -129,7 +161,16 @@ Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 */}}
 {{- define "clusterpedia.postgresql.fullname" -}}
-{{- printf "%s-%s" .Release.Name "postgresql" | trunc 63 | trimSuffix "-" -}}
+{{- if .Values.postgresql.fullnameOverride -}}
+     {{- .Values.postgresql.fullnameOverride | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+     {{- $name := default "postgresql" .Values.postgresql.nameOverride -}}
+     {{- if contains $name .Release.Name -}}
+          {{- .Release.Name | trunc 63 | trimSuffix "-" -}}
+     {{- else -}}
+          {{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+     {{- end -}}
+{{- end -}}
 {{- end -}}
 
 {{/*
@@ -137,7 +178,16 @@ Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 */}}
 {{- define "clusterpedia.mysql.fullname" -}}
-{{- printf "%s-%s" .Release.Name "mysql" | trunc 63 | trimSuffix "-" -}}
+{{- if .Values.mysql.fullnameOverride -}}
+     {{- .Values.mysql.fullnameOverride | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+     {{- $name := default "mysql" .Values.mysql.nameOverride -}}
+     {{- if contains $name .Release.Name -}}
+          {{- .Release.Name | trunc 63 | trimSuffix "-" -}}
+     {{- else -}}
+          {{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+     {{- end -}}
+{{- end -}}
 {{- end -}}
 
 {{/*
@@ -169,9 +219,9 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
      {{- if or (and .Values.postgresql.enabled .Values.mysql.enabled) (and (not .Values.postgresql.enabled) (not .Values.mysql.enabled)) }}
           {{ required "Please enable the correct storage type!" "" }}
      {{- else if .Values.postgresql.enabled }}
-         {{- "postgres" -}} 
+         {{- "postgres" -}}
      {{- else if .Values.mysql.enabled }}
-          {{- "mysql" -}} 
+          {{- "mysql" -}}
      {{- end -}}
 {{- else -}}
      {{- if or .Values.postgresql.enabled .Values.mysql.enabled -}}

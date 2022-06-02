@@ -58,6 +58,8 @@ spec:
               kubeconfig:
                 format: byte
                 type: string
+              syncAllCustomResources:
+                type: boolean
               syncResources:
                 items:
                   properties:
@@ -182,10 +184,16 @@ spec:
                                   type: string
                                 status:
                                   type: string
+                                storageResource:
+                                  description: optional
+                                  type: string
                                 storageVersion:
                                   description: optional
                                   type: string
-                                storrageResource:
+                                syncResource:
+                                  description: optional
+                                  type: string
+                                syncVersion:
                                   description: optional
                                   type: string
                                 version:
