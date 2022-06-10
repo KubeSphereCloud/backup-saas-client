@@ -25,22 +25,22 @@ spec:
             - name: QIMING_OPERATOR_REGISTRY
               value: "registry.cn-shanghai.aliyuncs.com/jibudata"
             - name: QIMING_OPERATOR_VERSION
-              value: "20220602073737-release-260-1797a29"
+              value: "20220610080631-release-260-1650dd1"
             - name: QIMING_CONTROLLER_VERSION
-              value: "20220602073737-release-260-1797a29"
+              value: "20220610080631-release-260-1650dd1"
             - name: TENANT_PROCESSOR_VERSION
-              value: "20220602073737-release-260-1797a29"
+              value: "20220610080631-release-260-1650dd1"
             - name: CRON_VERSION
-              value: "20220602073737-release-260-1797a29"
+              value: "20220610080631-release-260-1650dd1"
             - name: DATA_MOVER_VERSION
-              value: "20220602073737-release-260-1797a29"
+              value: "20220610080631-release-260-1650dd1"
             - name: VELERO_VERSION
-              value: "v1.7.0-jibu-bca4676"
+              value: "v1.7.0-jibu-88bade1-202206101428"
             - name: VELERO_INSTALLER_VERSION
-              value: "20220602073737-release-260-1797a29"
+              value: "20220610080631-release-260-1650dd1"
             - name: VELERO_PLUGINS
-              value: "registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-ys1000:v0.2.0"
-          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220602073737-release-260-1797a29"
+              value: "registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu-39ad34c,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-ys1000:v0.3.0"
+          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220610080631-release-260-1650dd1"
           imagePullPolicy: Always
           name: manager
           resources:
