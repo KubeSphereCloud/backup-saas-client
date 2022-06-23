@@ -35,7 +35,7 @@ spec:
             - name: DATA_MOVER_VERSION
               value: "20220621101751-2.6.0"
             - name: VELERO_VERSION
-              value: "v1.7.0-jibu-88bade1-202206101428"
+              value: "v1.7.0-jibu-2280867-202206231040"
             - name: VELERO_INSTALLER_VERSION
               value: "20220621101751-2.6.0"
             - name: VELERO_PLUGINS
