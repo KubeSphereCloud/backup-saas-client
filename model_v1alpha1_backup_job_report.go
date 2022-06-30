@@ -15,9 +15,7 @@ type V1alpha1BackupJobReport struct {
 	Details map[string][]string `json:"details,omitempty"`
 	EndTime string `json:"endTime,omitempty"`
 	ExpiredTime string `json:"expiredTime,omitempty"`
-	PvList []V1alpha1PvDetails `json:"pvList,omitempty"`
 	StartTime string `json:"startTime,omitempty"`
 	SubmitTime string `json:"submitTime,omitempty"`
 	TotalItems int32 `json:"totalItems,omitempty"`
-	TotalPVC int32 `json:"totalPVC,omitempty"`
 }
