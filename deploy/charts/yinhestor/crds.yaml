@@ -159,123 +159,134 @@ spec:
                         items:
                           items:
                             properties:
-                              excludeClusterResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
-                              excludeResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
-                              includeClusterResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
-                              includeResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
+                              filters:
+                                properties:
+                                  excludeClusterResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  excludeResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  includeClusterResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  includeResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  selector:
+                                    description: A label selector is a label query
+                                      over a set of resources. The result of matchLabels
+                                      and matchExpressions are ANDed. An empty label
+                                      selector matches all objects. A null label selector
+                                      matches no objects.
+                                    properties:
+                                      matchExpressions:
+                                        description: matchExpressions is a list of
+                                          label selector requirements. The requirements
+                                          are ANDed.
+                                        items:
+                                          description: A label selector requirement
+                                            is a selector that contains values, a
+                                            key, and an operator that relates the
+                                            key and values.
+                                          properties:
+                                            key:
+                                              description: key is the label key that
+                                                the selector applies to.
+                                              type: string
+                                            operator:
+                                              description: operator represents a key's
+                                                relationship to a set of values. Valid
+                                                operators are In, NotIn, Exists and
+                                                DoesNotExist.
+                                              type: string
+                                            values:
+                                              description: values is an array of string
+                                                values. If the operator is In or NotIn,
+                                                the values array must be non-empty.
+                                                If the operator is Exists or DoesNotExist,
+                                                the values array must be empty. This
+                                                array is replaced during a strategic
+                                                merge patch.
+                                              items:
+                                                type: string
+                                              type: array
+                                          required:
+                                          - key
+                                          - operator
+                                          type: object
+                                        type: array
+                                      matchLabels:
+                                        additionalProperties:
+                                          type: string
+                                        description: matchLabels is a map of {key,value}
+                                          pairs. A single {key,value} in the matchLabels
+                                          map is equivalent to an element of matchExpressions,
+                                          whose key field is "key", the operator is
+                                          "In", and the values array contains only
+                                          "value". The requirements are ANDed.
+                                        type: object
+                                    type: object
+                                type: object
                               namespaces:
                                 items:
                                   type: string
                                 type: array
-                              selector:
-                                description: A label selector is a label query over
-                                  a set of resources. The result of matchLabels and
-                                  matchExpressions are ANDed. An empty label selector
-                                  matches all objects. A null label selector matches
-                                  no objects.
-                                properties:
-                                  matchExpressions:
-                                    description: matchExpressions is a list of label
-                                      selector requirements. The requirements are
-                                      ANDed.
-                                    items:
-                                      description: A label selector requirement is
-                                        a selector that contains values, a key, and
-                                        an operator that relates the key and values.
-                                      properties:
-                                        key:
-                                          description: key is the label key that the
-                                            selector applies to.
-                                          type: string
-                                        operator:
-                                          description: operator represents a key's
-                                            relationship to a set of values. Valid
-                                            operators are In, NotIn, Exists and DoesNotExist.
-                                          type: string
-                                        values:
-                                          description: values is an array of string
-                                            values. If the operator is In or NotIn,
-                                            the values array must be non-empty. If
-                                            the operator is Exists or DoesNotExist,
-                                            the values array must be empty. This array
-                                            is replaced during a strategic merge patch.
-                                          items:
-                                            type: string
-                                          type: array
-                                      required:
-                                      - key
-                                      - operator
-                                      type: object
-                                    type: array
-                                  matchLabels:
-                                    additionalProperties:
-                                      type: string
-                                    description: matchLabels is a map of {key,value}
-                                      pairs. A single {key,value} in the matchLabels
-                                      map is equivalent to an element of matchExpressions,
-                                      whose key field is "key", the operator is "In",
-                                      and the values array contains only "value".
-                                      The requirements are ANDed.
-                                    type: object
-                                type: object
                               templateName:
                                 type: string
+                              volume:
+                                properties:
+                                  excluded:
+                                    type: boolean
+                                type: object
                             type: object
                           type: array
                         type: array
@@ -917,6 +928,11 @@ spec:
                   tenant:
                     description: Tenant is global unique tenant id of a user
                     type: string
+                  volume:
+                    properties:
+                      excluded:
+                        type: boolean
+                    type: object
                 required:
                 - clusterName
                 - storageName
@@ -1390,6 +1406,11 @@ spec:
               tenant:
                 description: Tenant is global unique tenant id of a user
                 type: string
+              volume:
+                properties:
+                  excluded:
+                    type: boolean
+                type: object
             required:
             - clusterName
             - storageName
@@ -2221,6 +2242,11 @@ spec:
                     type: string
                   type: array
                 type: array
+              volume:
+                properties:
+                  excluded:
+                    type: boolean
+                type: object
             type: object
           status:
             description: BackupStatus defines the observed state of Backup
@@ -2378,120 +2404,131 @@ spec:
                     items:
                       items:
                         properties:
-                          excludeClusterResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
-                          excludeResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
-                          includeClusterResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
-                          includeResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
+                          filters:
+                            properties:
+                              excludeClusterResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              excludeResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              includeClusterResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              includeResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              selector:
+                                description: A label selector is a label query over
+                                  a set of resources. The result of matchLabels and
+                                  matchExpressions are ANDed. An empty label selector
+                                  matches all objects. A null label selector matches
+                                  no objects.
+                                properties:
+                                  matchExpressions:
+                                    description: matchExpressions is a list of label
+                                      selector requirements. The requirements are
+                                      ANDed.
+                                    items:
+                                      description: A label selector requirement is
+                                        a selector that contains values, a key, and
+                                        an operator that relates the key and values.
+                                      properties:
+                                        key:
+                                          description: key is the label key that the
+                                            selector applies to.
+                                          type: string
+                                        operator:
+                                          description: operator represents a key's
+                                            relationship to a set of values. Valid
+                                            operators are In, NotIn, Exists and DoesNotExist.
+                                          type: string
+                                        values:
+                                          description: values is an array of string
+                                            values. If the operator is In or NotIn,
+                                            the values array must be non-empty. If
+                                            the operator is Exists or DoesNotExist,
+                                            the values array must be empty. This array
+                                            is replaced during a strategic merge patch.
+                                          items:
+                                            type: string
+                                          type: array
+                                      required:
+                                      - key
+                                      - operator
+                                      type: object
+                                    type: array
+                                  matchLabels:
+                                    additionalProperties:
+                                      type: string
+                                    description: matchLabels is a map of {key,value}
+                                      pairs. A single {key,value} in the matchLabels
+                                      map is equivalent to an element of matchExpressions,
+                                      whose key field is "key", the operator is "In",
+                                      and the values array contains only "value".
+                                      The requirements are ANDed.
+                                    type: object
+                                type: object
+                            type: object
                           namespaces:
                             items:
                               type: string
                             type: array
-                          selector:
-                            description: A label selector is a label query over a
-                              set of resources. The result of matchLabels and matchExpressions
-                              are ANDed. An empty label selector matches all objects.
-                              A null label selector matches no objects.
-                            properties:
-                              matchExpressions:
-                                description: matchExpressions is a list of label selector
-                                  requirements. The requirements are ANDed.
-                                items:
-                                  description: A label selector requirement is a selector
-                                    that contains values, a key, and an operator that
-                                    relates the key and values.
-                                  properties:
-                                    key:
-                                      description: key is the label key that the selector
-                                        applies to.
-                                      type: string
-                                    operator:
-                                      description: operator represents a key's relationship
-                                        to a set of values. Valid operators are In,
-                                        NotIn, Exists and DoesNotExist.
-                                      type: string
-                                    values:
-                                      description: values is an array of string values.
-                                        If the operator is In or NotIn, the values
-                                        array must be non-empty. If the operator is
-                                        Exists or DoesNotExist, the values array must
-                                        be empty. This array is replaced during a
-                                        strategic merge patch.
-                                      items:
-                                        type: string
-                                      type: array
-                                  required:
-                                  - key
-                                  - operator
-                                  type: object
-                                type: array
-                              matchLabels:
-                                additionalProperties:
-                                  type: string
-                                description: matchLabels is a map of {key,value} pairs.
-                                  A single {key,value} in the matchLabels map is equivalent
-                                  to an element of matchExpressions, whose key field
-                                  is "key", the operator is "In", and the values array
-                                  contains only "value". The requirements are ANDed.
-                                type: object
-                            type: object
                           templateName:
                             type: string
+                          volume:
+                            properties:
+                              excluded:
+                                type: boolean
+                            type: object
                         type: object
                       type: array
                     type: array
@@ -2728,6 +2765,11 @@ spec:
                       is "In", and the values array contains only "value". The requirements
                       are ANDed.
                     type: object
+                type: object
+              volume:
+                properties:
+                  excluded:
+                    type: boolean
                 type: object
             type: object
           status:
@@ -7324,123 +7366,134 @@ spec:
                         items:
                           items:
                             properties:
-                              excludeClusterResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
-                              excludeResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
-                              includeClusterResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
-                              includeResources:
-                                items:
-                                  properties:
-                                    group:
-                                      type: string
-                                    names:
-                                      items:
-                                        type: string
-                                      type: array
-                                    resource:
-                                      type: string
-                                    version:
-                                      type: string
-                                  type: object
-                                type: array
+                              filters:
+                                properties:
+                                  excludeClusterResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  excludeResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  includeClusterResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  includeResources:
+                                    items:
+                                      properties:
+                                        group:
+                                          type: string
+                                        names:
+                                          items:
+                                            type: string
+                                          type: array
+                                        resource:
+                                          type: string
+                                        version:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  selector:
+                                    description: A label selector is a label query
+                                      over a set of resources. The result of matchLabels
+                                      and matchExpressions are ANDed. An empty label
+                                      selector matches all objects. A null label selector
+                                      matches no objects.
+                                    properties:
+                                      matchExpressions:
+                                        description: matchExpressions is a list of
+                                          label selector requirements. The requirements
+                                          are ANDed.
+                                        items:
+                                          description: A label selector requirement
+                                            is a selector that contains values, a
+                                            key, and an operator that relates the
+                                            key and values.
+                                          properties:
+                                            key:
+                                              description: key is the label key that
+                                                the selector applies to.
+                                              type: string
+                                            operator:
+                                              description: operator represents a key's
+                                                relationship to a set of values. Valid
+                                                operators are In, NotIn, Exists and
+                                                DoesNotExist.
+                                              type: string
+                                            values:
+                                              description: values is an array of string
+                                                values. If the operator is In or NotIn,
+                                                the values array must be non-empty.
+                                                If the operator is Exists or DoesNotExist,
+                                                the values array must be empty. This
+                                                array is replaced during a strategic
+                                                merge patch.
+                                              items:
+                                                type: string
+                                              type: array
+                                          required:
+                                          - key
+                                          - operator
+                                          type: object
+                                        type: array
+                                      matchLabels:
+                                        additionalProperties:
+                                          type: string
+                                        description: matchLabels is a map of {key,value}
+                                          pairs. A single {key,value} in the matchLabels
+                                          map is equivalent to an element of matchExpressions,
+                                          whose key field is "key", the operator is
+                                          "In", and the values array contains only
+                                          "value". The requirements are ANDed.
+                                        type: object
+                                    type: object
+                                type: object
                               namespaces:
                                 items:
                                   type: string
                                 type: array
-                              selector:
-                                description: A label selector is a label query over
-                                  a set of resources. The result of matchLabels and
-                                  matchExpressions are ANDed. An empty label selector
-                                  matches all objects. A null label selector matches
-                                  no objects.
-                                properties:
-                                  matchExpressions:
-                                    description: matchExpressions is a list of label
-                                      selector requirements. The requirements are
-                                      ANDed.
-                                    items:
-                                      description: A label selector requirement is
-                                        a selector that contains values, a key, and
-                                        an operator that relates the key and values.
-                                      properties:
-                                        key:
-                                          description: key is the label key that the
-                                            selector applies to.
-                                          type: string
-                                        operator:
-                                          description: operator represents a key's
-                                            relationship to a set of values. Valid
-                                            operators are In, NotIn, Exists and DoesNotExist.
-                                          type: string
-                                        values:
-                                          description: values is an array of string
-                                            values. If the operator is In or NotIn,
-                                            the values array must be non-empty. If
-                                            the operator is Exists or DoesNotExist,
-                                            the values array must be empty. This array
-                                            is replaced during a strategic merge patch.
-                                          items:
-                                            type: string
-                                          type: array
-                                      required:
-                                      - key
-                                      - operator
-                                      type: object
-                                    type: array
-                                  matchLabels:
-                                    additionalProperties:
-                                      type: string
-                                    description: matchLabels is a map of {key,value}
-                                      pairs. A single {key,value} in the matchLabels
-                                      map is equivalent to an element of matchExpressions,
-                                      whose key field is "key", the operator is "In",
-                                      and the values array contains only "value".
-                                      The requirements are ANDed.
-                                    type: object
-                                type: object
                               templateName:
                                 type: string
+                              volume:
+                                properties:
+                                  excluded:
+                                    type: boolean
+                                type: object
                             type: object
                           type: array
                         type: array
@@ -8107,6 +8160,11 @@ spec:
                       tenant:
                         description: Tenant is global unique tenant id of a user
                         type: string
+                      volume:
+                        properties:
+                          excluded:
+                            type: boolean
+                        type: object
                     required:
                     - clusterName
                     - storageName
@@ -8405,6 +8463,11 @@ spec:
                       tenant:
                         description: Tenant is global unique tenant id of a user
                         type: string
+                      volume:
+                        properties:
+                          excluded:
+                            type: boolean
+                        type: object
                     required:
                     - clusterName
                     - storageName
@@ -8602,6 +8665,11 @@ spec:
                   tenant:
                     description: Tenant is unique name of tenant
                     type: string
+                  volume:
+                    properties:
+                      excluded:
+                        type: boolean
+                    type: object
                 required:
                 - backupName
                 - destClusterName
@@ -9109,6 +9177,11 @@ spec:
                   tenant:
                     description: Tenant is global unique tenant id of a user
                     type: string
+                  volume:
+                    properties:
+                      excluded:
+                        type: boolean
+                    type: object
                 required:
                 - clusterName
                 - storageName
@@ -9303,6 +9376,11 @@ spec:
               tenant:
                 description: Tenant is unique name of tenant
                 type: string
+              volume:
+                properties:
+                  excluded:
+                    type: boolean
+                type: object
             required:
             - backupName
             - destClusterName
@@ -10028,6 +10106,11 @@ spec:
                     type: string
                   type: array
                 type: array
+              volume:
+                properties:
+                  excluded:
+                    type: boolean
+                type: object
             type: object
           status:
             description: RestoreStatus defines the observed state of Restore
@@ -10148,120 +10231,131 @@ spec:
                     items:
                       items:
                         properties:
-                          excludeClusterResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
-                          excludeResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
-                          includeClusterResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
-                          includeResources:
-                            items:
-                              properties:
-                                group:
-                                  type: string
-                                names:
-                                  items:
-                                    type: string
-                                  type: array
-                                resource:
-                                  type: string
-                                version:
-                                  type: string
-                              type: object
-                            type: array
+                          filters:
+                            properties:
+                              excludeClusterResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              excludeResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              includeClusterResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              includeResources:
+                                items:
+                                  properties:
+                                    group:
+                                      type: string
+                                    names:
+                                      items:
+                                        type: string
+                                      type: array
+                                    resource:
+                                      type: string
+                                    version:
+                                      type: string
+                                  type: object
+                                type: array
+                              selector:
+                                description: A label selector is a label query over
+                                  a set of resources. The result of matchLabels and
+                                  matchExpressions are ANDed. An empty label selector
+                                  matches all objects. A null label selector matches
+                                  no objects.
+                                properties:
+                                  matchExpressions:
+                                    description: matchExpressions is a list of label
+                                      selector requirements. The requirements are
+                                      ANDed.
+                                    items:
+                                      description: A label selector requirement is
+                                        a selector that contains values, a key, and
+                                        an operator that relates the key and values.
+                                      properties:
+                                        key:
+                                          description: key is the label key that the
+                                            selector applies to.
+                                          type: string
+                                        operator:
+                                          description: operator represents a key's
+                                            relationship to a set of values. Valid
+                                            operators are In, NotIn, Exists and DoesNotExist.
+                                          type: string
+                                        values:
+                                          description: values is an array of string
+                                            values. If the operator is In or NotIn,
+                                            the values array must be non-empty. If
+                                            the operator is Exists or DoesNotExist,
+                                            the values array must be empty. This array
+                                            is replaced during a strategic merge patch.
+                                          items:
+                                            type: string
+                                          type: array
+                                      required:
+                                      - key
+                                      - operator
+                                      type: object
+                                    type: array
+                                  matchLabels:
+                                    additionalProperties:
+                                      type: string
+                                    description: matchLabels is a map of {key,value}
+                                      pairs. A single {key,value} in the matchLabels
+                                      map is equivalent to an element of matchExpressions,
+                                      whose key field is "key", the operator is "In",
+                                      and the values array contains only "value".
+                                      The requirements are ANDed.
+                                    type: object
+                                type: object
+                            type: object
                           namespaces:
                             items:
                               type: string
                             type: array
-                          selector:
-                            description: A label selector is a label query over a
-                              set of resources. The result of matchLabels and matchExpressions
-                              are ANDed. An empty label selector matches all objects.
-                              A null label selector matches no objects.
-                            properties:
-                              matchExpressions:
-                                description: matchExpressions is a list of label selector
-                                  requirements. The requirements are ANDed.
-                                items:
-                                  description: A label selector requirement is a selector
-                                    that contains values, a key, and an operator that
-                                    relates the key and values.
-                                  properties:
-                                    key:
-                                      description: key is the label key that the selector
-                                        applies to.
-                                      type: string
-                                    operator:
-                                      description: operator represents a key's relationship
-                                        to a set of values. Valid operators are In,
-                                        NotIn, Exists and DoesNotExist.
-                                      type: string
-                                    values:
-                                      description: values is an array of string values.
-                                        If the operator is In or NotIn, the values
-                                        array must be non-empty. If the operator is
-                                        Exists or DoesNotExist, the values array must
-                                        be empty. This array is replaced during a
-                                        strategic merge patch.
-                                      items:
-                                        type: string
-                                      type: array
-                                  required:
-                                  - key
-                                  - operator
-                                  type: object
-                                type: array
-                              matchLabels:
-                                additionalProperties:
-                                  type: string
-                                description: matchLabels is a map of {key,value} pairs.
-                                  A single {key,value} in the matchLabels map is equivalent
-                                  to an element of matchExpressions, whose key field
-                                  is "key", the operator is "In", and the values array
-                                  contains only "value". The requirements are ANDed.
-                                type: object
-                            type: object
                           templateName:
                             type: string
+                          volume:
+                            properties:
+                              excluded:
+                                type: boolean
+                            type: object
                         type: object
                       type: array
                     type: array
