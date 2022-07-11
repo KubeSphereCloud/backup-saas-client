@@ -18,4 +18,5 @@ type V1alpha1BackupJobReport struct {
 	StartTime string `json:"startTime,omitempty"`
 	SubmitTime string `json:"submitTime,omitempty"`
 	TotalItems int32 `json:"totalItems,omitempty"`
+	Volumes []V1Volume `json:"volumes,omitempty"`
 }

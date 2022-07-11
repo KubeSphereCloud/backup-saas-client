@@ -23,6 +23,7 @@ type V1alpha1RestorePlanSpec struct {
 	NamespaceMappings []string `json:"namespaceMappings,omitempty"`
 	Namespaces []string `json:"namespaces,omitempty"`
 	ResourceSelector *V1alpha1ResourceSelector `json:"resourceSelector,omitempty"`
-	Templates []V1alpha1ResourceFilterRulesTemplates `json:"templates,omitempty"`
+	Templates []V1beta1ResourceFilterRulesTemplates `json:"templates,omitempty"`
 	Tenant string `json:"tenant"`
+	Volume *V1beta1VolumeBackupOption `json:"volume,omitempty"`
 }

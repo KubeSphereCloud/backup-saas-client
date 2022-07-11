@@ -21,6 +21,7 @@ type V1alpha1BackupPlanSpec struct {
 	Policy *V1alpha1Policy `json:"policy,omitempty"`
 	StorageName string `json:"storageName"`
 	StorageRef *V1alpha1StorageSpec `json:"storageRef,omitempty"`
-	Templates []V1alpha1ResourceFilterRulesTemplates `json:"templates,omitempty"`
+	Templates []V1beta1ResourceFilterRulesTemplates `json:"templates,omitempty"`
 	Tenant string `json:"tenant"`
+	Volume *V1beta1VolumeBackupOption `json:"volume,omitempty"`
 }

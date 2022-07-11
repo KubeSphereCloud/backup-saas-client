@@ -17,4 +17,5 @@ type V1beta1BackupTemplateSpec struct {
 	IncludeResources []V1beta1NameGroupVersionResource `json:"includeResources,omitempty"`
 	NamespaceSelector *V1beta1NamespaceLabelSelector `json:"namespaceSelector,omitempty"`
 	Selector *V1LabelSelector `json:"selector,omitempty"`
+	Volume *V1beta1VolumeBackupOption `json:"volume,omitempty"`
 }
