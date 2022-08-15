@@ -999,6 +999,8 @@ spec:
                       type: object
                     name:
                       type: string
+                    namespace:
+                      type: string
                     type:
                       type: string
                   type: object
@@ -1490,7 +1492,6 @@ spec:
                 description: Report provides a summary status of backup job execution
                 properties:
                   backedUpItems:
-                    description: Backed up items
                     type: integer
                   details:
                     additionalProperties:
@@ -1518,7 +1519,7 @@ spec:
                     format: date-time
                     type: string
                   totalItems:
-                    description: Total items for backup
+                    description: Deprecated
                     type: integer
                   volumes:
                     items:
@@ -1530,6 +1531,8 @@ spec:
                             type: string
                           type: object
                         name:
+                          type: string
+                        namespace:
                           type: string
                         type:
                           type: string
