@@ -521,6 +521,8 @@ spec:
                         items:
                           type: string
                         type: array
+                      resourceCollector:
+                        type: string
                       templates:
                         items:
                           items:
@@ -3337,6 +3339,8 @@ spec:
                     items:
                       type: string
                     type: array
+                  resourceCollector:
+                    type: string
                   templates:
                     items:
                       items:
@@ -6615,12 +6619,6 @@ spec:
                       type: array
                   type: object
                 type: array
-              userClusterFeatures:
-                description: UserClusterFeatures includes all enabled features for
-                  the cluster
-                items:
-                  type: string
-                type: array
               warnings:
                 items:
                   properties:
@@ -6705,11 +6703,275 @@ spec:
                 description: AgentNamespace is the namespace in which the agent (velero,
                   ...) is installed. Default is "qiming-backend"
                 type: string
+              amberApp:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
               clientName:
                 description: ClientName is the unique name or id of this instace
                 maxLength: 128
                 minLength: 1
                 type: string
+              controller:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
+              cron:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
+              dataMover:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  nodeAffinity:
+                    description: Node affinity is a group of node affinity scheduling
+                      rules.
+                    properties:
+                      preferredDuringSchedulingIgnoredDuringExecution:
+                        description: The scheduler will prefer to schedule pods to
+                          nodes that satisfy the affinity expressions specified by
+                          this field, but it may choose a node that violates one or
+                          more of the expressions. The node that is most preferred
+                          is the one with the greatest sum of weights, i.e. for each
+                          node that meets all of the scheduling requirements (resource
+                          request, requiredDuringScheduling affinity expressions,
+                          etc.), compute a sum by iterating through the elements of
+                          this field and adding "weight" to the sum if the node matches
+                          the corresponding matchExpressions; the node(s) with the
+                          highest sum are the most preferred.
+                        items:
+                          description: An empty preferred scheduling term matches
+                            all objects with implicit weight 0 (i.e. it's a no-op).
+                            A null preferred scheduling term matches no objects (i.e.
+                            is also a no-op).
+                          properties:
+                            preference:
+                              description: A node selector term, associated with the
+                                corresponding weight.
+                              properties:
+                                matchExpressions:
+                                  description: A list of node selector requirements
+                                    by node's labels.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                                matchFields:
+                                  description: A list of node selector requirements
+                                    by node's fields.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                              type: object
+                            weight:
+                              description: Weight associated with matching the corresponding
+                                nodeSelectorTerm, in the range 1-100.
+                              format: int32
+                              type: integer
+                          required:
+                          - preference
+                          - weight
+                          type: object
+                        type: array
+                      requiredDuringSchedulingIgnoredDuringExecution:
+                        description: If the affinity requirements specified by this
+                          field are not met at scheduling time, the pod will not be
+                          scheduled onto the node. If the affinity requirements specified
+                          by this field cease to be met at some point during pod execution
+                          (e.g. due to an update), the system may or may not try to
+                          eventually evict the pod from its node.
+                        properties:
+                          nodeSelectorTerms:
+                            description: Required. A list of node selector terms.
+                              The terms are ORed.
+                            items:
+                              description: A null or empty node selector term matches
+                                no objects. The requirements of them are ANDed. The
+                                TopologySelectorTerm type implements a subset of the
+                                NodeSelectorTerm.
+                              properties:
+                                matchExpressions:
+                                  description: A list of node selector requirements
+                                    by node's labels.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                                matchFields:
+                                  description: A list of node selector requirements
+                                    by node's fields.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                              type: object
+                            type: array
+                        required:
+                        - nodeSelectorTerms
+                        type: object
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
               deployResticOnAllNodes:
                 type: boolean
               deploymentMode:
@@ -6718,6 +6980,40 @@ spec:
                 type: string
               developmentMode:
                 type: boolean
+              discovery:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
+              dmAgent:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
+              featureGates:
+                additionalProperties:
+                  type: boolean
+                type: object
               featureParameters:
                 additionalProperties:
                   type: string
@@ -6758,10 +7054,137 @@ spec:
               keys:
                 description: Keys includes an encrypted identifier of the instance
                 type: string
+              operator:
+                properties:
+                  featureGates:
+                    type: string
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
+              portal:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
+              resticDM:
+                properties:
+                  daemonSetOnAllNodes:
+                    type: boolean
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
               serviceAccountName:
                 description: ServiceAccountName is the service account with all required
                   accesses to do backup and restore
                 type: string
+              snapshot:
+                properties:
+                  InstallVersion:
+                    type: string
+                  removeCRDsOnDeletion:
+                    type: boolean
+                  snapshotDisabled:
+                    type: boolean
+                type: object
+              velero:
+                properties:
+                  daemonSetOnAllNodes:
+                    type: boolean
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  imageResticHelper:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  plugins:
+                    items:
+                      type: string
+                    type: array
+                  removeCRDsOnDeletion:
+                    type: boolean
+                  resticPodCPULimit:
+                    type: string
+                  resticPodCPURequest:
+                    type: string
+                  resticPodMemLimit:
+                    type: string
+                  resticPodMemRequest:
+                    type: string
+                  snapshotDisabled:
+                    type: boolean
+                  storage:
+                    properties:
+                      accessKey:
+                        type: string
+                      bucketName:
+                        type: string
+                      providerName:
+                        type: string
+                      region:
+                        type: string
+                      s3URL:
+                        type: string
+                      secretKey:
+                        type: string
+                    type: object
+                  useRestic:
+                    type: boolean
+                  veleroPodCPULimit:
+                    type: string
+                  veleroPodCPURequest:
+                    type: string
+                  veleroPodMemLimit:
+                    type: string
+                  veleroPodMemRequest:
+                    type: string
+                type: object
               version:
                 description: Version specifies the installed version
                 type: string
@@ -9613,6 +10036,8 @@ spec:
                         items:
                           type: string
                         type: array
+                      resourceCollector:
+                        type: string
                       templates:
                         items:
                           items:
@@ -13135,6 +13560,8 @@ spec:
                     items:
                       type: string
                     type: array
+                  resourceCollector:
+                    type: string
                   templates:
                     items:
                       items:
@@ -15198,22 +15625,320 @@ spec:
           spec:
             description: TenantWorkerSpec defines the desired state of TenantWorker
             properties:
+              amberApp:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
               backendControllerImage:
+                description: Deprecated
                 type: string
               backendOperatorImage:
+                description: Deprecated
                 type: string
               configs:
                 additionalProperties:
                   type: string
-                description: additional paramaters to configure the tenant worker,
-                  such as tech preview functions.
+                description: Deprecated
+                type: object
+              controller:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
+              cron:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
                 type: object
               cronImage:
+                description: Deprecated
                 type: string
+              dataMover:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  nodeAffinity:
+                    description: Node affinity is a group of node affinity scheduling
+                      rules.
+                    properties:
+                      preferredDuringSchedulingIgnoredDuringExecution:
+                        description: The scheduler will prefer to schedule pods to
+                          nodes that satisfy the affinity expressions specified by
+                          this field, but it may choose a node that violates one or
+                          more of the expressions. The node that is most preferred
+                          is the one with the greatest sum of weights, i.e. for each
+                          node that meets all of the scheduling requirements (resource
+                          request, requiredDuringScheduling affinity expressions,
+                          etc.), compute a sum by iterating through the elements of
+                          this field and adding "weight" to the sum if the node matches
+                          the corresponding matchExpressions; the node(s) with the
+                          highest sum are the most preferred.
+                        items:
+                          description: An empty preferred scheduling term matches
+                            all objects with implicit weight 0 (i.e. it's a no-op).
+                            A null preferred scheduling term matches no objects (i.e.
+                            is also a no-op).
+                          properties:
+                            preference:
+                              description: A node selector term, associated with the
+                                corresponding weight.
+                              properties:
+                                matchExpressions:
+                                  description: A list of node selector requirements
+                                    by node's labels.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                                matchFields:
+                                  description: A list of node selector requirements
+                                    by node's fields.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                              type: object
+                            weight:
+                              description: Weight associated with matching the corresponding
+                                nodeSelectorTerm, in the range 1-100.
+                              format: int32
+                              type: integer
+                          required:
+                          - preference
+                          - weight
+                          type: object
+                        type: array
+                      requiredDuringSchedulingIgnoredDuringExecution:
+                        description: If the affinity requirements specified by this
+                          field are not met at scheduling time, the pod will not be
+                          scheduled onto the node. If the affinity requirements specified
+                          by this field cease to be met at some point during pod execution
+                          (e.g. due to an update), the system may or may not try to
+                          eventually evict the pod from its node.
+                        properties:
+                          nodeSelectorTerms:
+                            description: Required. A list of node selector terms.
+                              The terms are ORed.
+                            items:
+                              description: A null or empty node selector term matches
+                                no objects. The requirements of them are ANDed. The
+                                TopologySelectorTerm type implements a subset of the
+                                NodeSelectorTerm.
+                              properties:
+                                matchExpressions:
+                                  description: A list of node selector requirements
+                                    by node's labels.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                                matchFields:
+                                  description: A list of node selector requirements
+                                    by node's fields.
+                                  items:
+                                    description: A node selector requirement is a
+                                      selector that contains values, a key, and an
+                                      operator that relates the key and values.
+                                    properties:
+                                      key:
+                                        description: The label key that the selector
+                                          applies to.
+                                        type: string
+                                      operator:
+                                        description: Represents a key's relationship
+                                          to a set of values. Valid operators are
+                                          In, NotIn, Exists, DoesNotExist. Gt, and
+                                          Lt.
+                                        type: string
+                                      values:
+                                        description: An array of string values. If
+                                          the operator is In or NotIn, the values
+                                          array must be non-empty. If the operator
+                                          is Exists or DoesNotExist, the values array
+                                          must be empty. If the operator is Gt or
+                                          Lt, the values array must have a single
+                                          element, which will be interpreted as an
+                                          integer. This array is replaced during a
+                                          strategic merge patch.
+                                        items:
+                                          type: string
+                                        type: array
+                                    required:
+                                    - key
+                                    - operator
+                                    type: object
+                                  type: array
+                              type: object
+                            type: array
+                        required:
+                        - nodeSelectorTerms
+                        type: object
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
               dataMoverImage:
+                description: Deprecated
                 type: string
+              discovery:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
               discoveryControllerImage:
+                description: Deprecated
                 type: string
+              dmAgent:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
               hookRunner:
                 properties:
                   image:
@@ -15238,20 +15963,93 @@ spec:
                     type: string
                 type: object
               imageRep:
-                description: tenant worker configurations are independent for upgrade
+                description: Deprecated
                 type: string
               isReClaimed:
                 description: IsReClaimed indicts if resources of the tenant worker
                   needs to be reclaimed
                 type: boolean
+              operator:
+                properties:
+                  featureGates:
+                    type: string
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
+              portal:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
               reSyncImageVersion:
-                description: ReSyncVersion indicts if image version resync should
-                  be triggered
+                description: Deprecated
                 type: boolean
+              resticDM:
+                properties:
+                  daemonSetOnAllNodes:
+                    type: boolean
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  removeCRDsOnDeletion:
+                    type: boolean
+                type: object
+              snapshot:
+                properties:
+                  InstallVersion:
+                    type: string
+                  removeCRDsOnDeletion:
+                    type: boolean
+                  snapshotDisabled:
+                    type: boolean
+                type: object
               tenantLimit:
                 description: TenantLimit caps the maximal tenant instances to be served
                 type: integer
+              tenantProcessor:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                type: object
               tenantProcessorImage:
+                description: Deprecated
                 type: string
               tenantRefs:
                 description: TenantRefs includes current tenant instanaces for service
@@ -15316,13 +16114,85 @@ spec:
                       type: string
                   type: object
                 type: array
+              velero:
+                properties:
+                  daemonSetOnAllNodes:
+                    type: boolean
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  imageResticHelper:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
+                  plugins:
+                    items:
+                      type: string
+                    type: array
+                  removeCRDsOnDeletion:
+                    type: boolean
+                  resticPodCPULimit:
+                    type: string
+                  resticPodCPURequest:
+                    type: string
+                  resticPodMemLimit:
+                    type: string
+                  resticPodMemRequest:
+                    type: string
+                  snapshotDisabled:
+                    type: boolean
+                  storage:
+                    properties:
+                      accessKey:
+                        type: string
+                      bucketName:
+                        type: string
+                      providerName:
+                        type: string
+                      region:
+                        type: string
+                      s3URL:
+                        type: string
+                      secretKey:
+                        type: string
+                    type: object
+                  useRestic:
+                    type: boolean
+                  veleroPodCPULimit:
+                    type: string
+                  veleroPodCPURequest:
+                    type: string
+                  veleroPodMemLimit:
+                    type: string
+                  veleroPodMemRequest:
+                    type: string
+                type: object
               veleroHelperImage:
+                description: Deprecated
                 type: string
               veleroImage:
+                description: Deprecated
                 type: string
               veleroInstallerImage:
+                description: Deprecated
                 type: string
               veleroPlugins:
+                description: Deprecated
                 type: string
               webServer:
                 properties:
@@ -15342,17 +16212,6 @@ spec:
                       a service
                     type: string
                 type: object
-            required:
-            - backendControllerImage
-            - backendOperatorImage
-            - discoveryControllerImage
-            - imageRep
-            - tenantLimit
-            - tenantProcessorImage
-            - veleroHelperImage
-            - veleroImage
-            - veleroInstallerImage
-            - veleroPlugins
             type: object
           status:
             description: TenantWorkerStatus defines the observed state of TenantWorker

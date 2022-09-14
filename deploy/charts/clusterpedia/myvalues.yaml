@@ -1,38 +1,58 @@
-## @param storageInstallMode "internal" and "external" are provided
-## "internal" means automatic Database installation, default mysql
-## "external" means to install the database yourself, must specify the database connection parameters
-storageInstallMode: "internal"
+persistenceMatchNode: None
 
-## @param global.persistence.matchNode define the nodeAffinity of pv.
-## if PV resources are not required, set it to None!
-## if defined, will create the pv on the node.
-persistenceMatchNode: "None"
+#global:
+#  imageRegistry: ""
 
 apiserver:
   image:
-    registry: registry.cn-shanghai.aliyuncs.com
-    repository: jibudata/clusterpedia-apiserver
+    registry: registry.cn-shanghai.aliyuncs.com/jibudata
+    repository: apiserver
+    tag: v0.4.1
   resources:
     limits:
       cpu: "2"
       memory: 4Gi
     requests:
-      cpu: "1"
-      memory: 2Gi
-    tag: v0.3.0
+      cpu: "200m"
+      memory: 256Mi
 
 clustersynchroManager:
   image:
-    registry: registry.cn-shanghai.aliyuncs.com
-    repository: jibudata/clustersynchro-manager
+    registry: registry.cn-shanghai.aliyuncs.com/jibudata
+    repository: clustersynchro-manager
+    tag: v0.4.1
   resources:
-     limits:
-       cpu: "2"
-       memory: 4Gi
-     requests:
-       cpu: "1"
-       memory: 2Gi
-    tag: v0.3.0
+    limits:
+      cpu: "2"
+      memory: 4Gi
+    requests:
+      cpu: "200m"
+      memory: 256Mi
+  featureGates:
+
+    ## @param AllowSyncAllCustomResources is a feature gate for the ClusterSynchro to allow syncing of all custom resources
+    ## owner: @iceber
+    ## alpha: v0.3.0
+    AllowSyncAllCustomResources: true
+
+    ## @param AllowSyncAllResources is a feature gate for the ClusterSynchro to allow syncing of all resources
+    ## owner: @iceber
+    ## alpha: v0.3.0
+    AllowSyncAllResources: true
+
+## controller manager config
+controllerManager:
+  image:
+    registry: registry.cn-shanghai.aliyuncs.com/jibudata
+    repository: controller-manager
+    tag: v0.4.1
+  resources:
+    limits:
+      cpu: "2"
+      memory: 4Gi
+    requests:
+      cpu: "200m"
+      memory: 256Mi
 
 postgresql:
   enabled: false
@@ -40,12 +60,14 @@ postgresql:
 mysql:
   enabled: true
   image:
-    registry: registry.cn-shanghai.aliyuncs.com
-    repository: jibudata/mysql
-    tag: 8.0.28-debian-10-r23
+    registry: registry.cn-shanghai.aliyuncs.com/jibudata
+    repository: mysql
+    tag: 8.0.29-debian-10-r23
   auth:
     rootPassword: "passw0rd"
     database: clusterpedia
+    #username: "clusterpedia"
+    #password: "passw0rd"
   primary:
     persistence:
       enabled: true
@@ -56,5 +78,5 @@ mysql:
         cpu: "2"
         memory: 4Gi
       requests:
-        cpu: "1"
-        memory: 2Gi
+        cpu: "200m"
+        memory: 256Mi

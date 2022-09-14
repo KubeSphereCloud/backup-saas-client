@@ -1,0 +1,28 @@
+spec:
+  image:
+    tag: 20220914210229-improve-saas-compnennts-cb590c5f
+  velero:
+    image:
+      tag: v1.7.0-jibu-51cfed9f-202208300935
+    imageResticHelper:
+      tag: v1.7.0
+    plugins:
+    - velero-plugin-for-aws:v1.3.0
+    - velero-plugin-for-csi:v0.2.0-jibu-b1c547a-202209050731
+    - velero-plugin:main-latest
+    resticPodMemLimit: 8Gi
+    resticPodMemRequest: 1Gi
+    useRestic: true
+  tenantLimit: 10
+  backendControllerImage: null
+  backendOperatorImage: null
+  cronImage: null
+  dataMoverImage: null
+  discoveryControllerImage: null
+  imageRep: null
+  tenantProcessorImage: null
+  veleroHelperImage: null
+  veleroImage: null
+  veleroInstallerImage: null
+  veleroPlugins: null
+  webServer: null
