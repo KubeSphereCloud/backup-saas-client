@@ -25,26 +25,26 @@ spec:
             - name: QIMING_OPERATOR_REGISTRY
               value: "registry.cn-shanghai.aliyuncs.com/jibudata"
             - name: DEFAULT_TAG
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: QIMING_OPERATOR_VERSION
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: QIMING_CONTROLLER_VERSION
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: TENANT_PROCESSOR_VERSION
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: CRON_VERSION
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: WEBSERVER_VERSION
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: DATA_MOVER_VERSION
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: VELERO_VERSION
               value: "v1.7.0-jibu-5598caa-202209221818"
             - name: VELERO_INSTALLER_VERSION
-              value: "20220926095928-release-283-00c2b54b"
+              value: "release-2.8.5-latest"
             - name: VELERO_PLUGINS
               value: "registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu-2801dcd,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin:v2.8.2"
-          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220926095928-release-283-00c2b54b"
+          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:release-2.8.5-latest"
           imagePullPolicy: Always
           name: manager
           resources:
