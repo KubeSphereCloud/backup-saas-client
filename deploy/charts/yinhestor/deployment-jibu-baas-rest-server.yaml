@@ -17,7 +17,7 @@ spec:
         app.kubernetes.io/part-of: jibudata-backup-rest-server
     spec:
       containers:
-        - image: "registry.cn-shanghai.aliyuncs.com/jibudata/rest-server:20220916165417-main-1adfb185-wip"
+        - image: "registry.cn-shanghai.aliyuncs.com/jibutech/rest-server:release-2.9.0-latest"
           imagePullPolicy: Always
           name: manager
           resources:

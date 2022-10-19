@@ -38,7 +38,7 @@ spec:
               fieldPath: metadata.namespace
         - name: WATCH_NAMESPACES
           value: "*"
-        image: "registry.cn-shanghai.aliyuncs.com/jibudata/qiming-operator:20220916165417-main-1adfb185-wip"
+        image: "registry.cn-shanghai.aliyuncs.com/jibutech/qiming-operator:release-2.9.0-latest"
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 3

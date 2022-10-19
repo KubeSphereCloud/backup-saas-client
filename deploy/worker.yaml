@@ -1,15 +1,16 @@
 spec:
   image:
-    tag: 20220914210229-improve-saas-compnennts-cb590c5f
+    registry: registry.cn-shanghai.aliyuncs.com
+    tag: 20221012223403-release-2.9.0-23166bff
   velero:
     image:
-      tag: v1.7.0-jibu-4268bbb6-202209200048
+      tag: v1.7.0-jibu-86ed9056-202210120542
     imageResticHelper:
       tag: v1.7.0
     plugins:
     - jibutech/velero-plugin-for-aws:v1.3.0
     - jibutech/velero-plugin-for-csi:v0.2.0-jibu-b1c547a-202209050731
-    - jibutech/velero-plugin:main-latest
+    - jibutech/velero-plugin:20221012223403-release-2.9.0-23166bff
     resticPodMemLimit: 8Gi
     resticPodMemRequest: 1Gi
     useRestic: true

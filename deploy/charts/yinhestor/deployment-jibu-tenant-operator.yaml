@@ -27,16 +27,16 @@ spec:
             - name: AGENT_NAMESPACE
               value: "kubesphere-cloud-system"
             - name: IMAGE_REGISTRY
-              value: "registry.cn-shanghai.aliyuncs.com/jibudata"
+              value: "registry.cn-shanghai.aliyuncs.com"
             - name: IMAGE_TAG
-              value: "20220916165417-main-1adfb185-wip"
+              value: "release-2.9.0-latest"
             - name: VELERO_TAG
-              value: "v1.7.0-jibu-51cfed9f-202208300935"
+              value: "v1.7.0-jibu-86ed9056-202210120542"
             - name: RESTIC_HELPER_TAG
               value: "v1.7.0"
             - name: VELERO_PLUGINS
-              value: "velero-plugin-for-aws:v1.3.0,velero-plugin-for-csi:v0.2.0-jibu-b1c547a-202209050731,velero-plugin:main-latest"
-          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20220916165417-main-1adfb185-wip"
+              value: "jibutech/velero-plugin-for-aws:v1.3.0,jibutech/velero-plugin-for-csi:v0.2.0-jibu-b1c547a-202209050731,jibutech/velero-plugin:release-2.9.0-latest"
+          image: "registry.cn-shanghai.aliyuncs.com/jibutech/tenant-operator:release-2.9.0-latest"
           imagePullPolicy: Always
           name: manager
           resources:

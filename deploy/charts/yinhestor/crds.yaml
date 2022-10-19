@@ -14,7 +14,23 @@ spec:
     singular: backupjob
   scope: Namespaced
   versions:
-  - name: v1alpha1
+  - additionalPrinterColumns:
+    - jsonPath: .spec.backupContext.sourceClusterName
+      name: Cluster
+      type: string
+    - jsonPath: .status.startTimestamp
+      name: Start Time
+      type: date
+    - jsonPath: .status.phase
+      name: Phase
+      type: string
+    - jsonPath: .status.completionTimestamp
+      name: Completion Time
+      type: date
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
     schema:
       openAPIV3Schema:
         description: BackupJob is the Schema for the backupjobs API
@@ -555,6 +571,8 @@ spec:
                                       properties:
                                         group:
                                           type: string
+                                        kind:
+                                          type: string
                                         names:
                                           items:
                                             type: string
@@ -569,6 +587,8 @@ spec:
                                     items:
                                       properties:
                                         group:
+                                          type: string
+                                        kind:
                                           type: string
                                         names:
                                           items:
@@ -585,6 +605,8 @@ spec:
                                       properties:
                                         group:
                                           type: string
+                                        kind:
+                                          type: string
                                         names:
                                           items:
                                             type: string
@@ -599,6 +621,8 @@ spec:
                                     items:
                                       properties:
                                         group:
+                                          type: string
+                                        kind:
                                           type: string
                                         names:
                                           items:
@@ -1055,6 +1079,15 @@ spec:
                       type: string
                     namespace:
                       type: string
+                    progress:
+                      properties:
+                        bytesDone:
+                          format: int64
+                          type: integer
+                        totalBytes:
+                          format: int64
+                          type: integer
+                      type: object
                     type:
                       type: string
                   type: object
@@ -1080,6 +1113,7 @@ spec:
         type: object
     served: true
     storage: true
+    subresources: {}
 status:
   acceptedNames:
     kind: ""
@@ -1156,6 +1190,8 @@ spec:
                           properties:
                             group:
                               type: string
+                            kind:
+                              type: string
                             names:
                               items:
                                 type: string
@@ -1170,6 +1206,8 @@ spec:
                         items:
                           properties:
                             group:
+                              type: string
+                            kind:
                               type: string
                             names:
                               items:
@@ -1186,6 +1224,8 @@ spec:
                           properties:
                             group:
                               type: string
+                            kind:
+                              type: string
                             names:
                               items:
                                 type: string
@@ -1200,6 +1240,8 @@ spec:
                         items:
                           properties:
                             group:
+                              type: string
+                            kind:
                               type: string
                             names:
                               items:
@@ -1617,6 +1659,15 @@ spec:
                           type: string
                         namespace:
                           type: string
+                        progress:
+                          properties:
+                            bytesDone:
+                              format: int64
+                              type: integer
+                            totalBytes:
+                              format: int64
+                              type: integer
+                          type: object
                         type:
                           type: string
                       type: object
@@ -1694,6 +1745,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -1708,6 +1761,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -1724,6 +1779,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -1738,6 +1795,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -2206,7 +2265,27 @@ spec:
     singular: backup
   scope: Namespaced
   versions:
-  - name: v1alpha1
+  - additionalPrinterColumns:
+    - description: cluster of the plan
+      jsonPath: .spec.cluster
+      name: CLUSTER
+      type: string
+    - description: storage of the plan
+      jsonPath: .spec.storage
+      name: STORAGE
+      type: string
+    - description: policy of the plan
+      jsonPath: .spec.policyName
+      name: POLICY
+      type: string
+    - description: templates of the plan
+      jsonPath: .spec.templates
+      name: TEMPLATES
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
     schema:
       openAPIV3Schema:
         description: Backup is the Schema for the backups API
@@ -2227,6 +2306,7 @@ spec:
             description: BackupSpec defines the desired state of Backup
             properties:
               closed:
+                description: Deprecated
                 type: boolean
               cluster:
                 type: string
@@ -2336,6 +2416,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -2350,6 +2432,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -2366,6 +2450,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -2380,6 +2466,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -2937,12 +3025,31 @@ spec:
               fullBackups:
                 description: Keep track of the full backupjobs
                 properties:
+                  jobStateMap:
+                    additionalProperties:
+                      items:
+                        properties:
+                          backupStartTime:
+                            format: date-time
+                            type: string
+                          dataBackupCompleted:
+                            type: boolean
+                          dataBackupStarted:
+                            type: boolean
+                          deleted:
+                            type: boolean
+                          name:
+                            type: string
+                        type: object
+                      type: array
+                    description: Map of prefix and JobStates slice
+                    type: object
                   jobsMap:
                     additionalProperties:
                       items:
                         type: string
                       type: array
-                    description: Map of prefix and job names
+                    description: Map of prefix and job names, will be deprecated
                     type: object
                 type: object
               incompatibleNamespaces:
@@ -2977,6 +3084,8 @@ spec:
               locationInfo:
                 description: Keep track the backup prefix and num of jobs
                 properties:
+                  cycle:
+                    type: string
                   periodEnd:
                     format: date-time
                     type: string
@@ -3446,6 +3555,8 @@ spec:
                                   properties:
                                     group:
                                       type: string
+                                    kind:
+                                      type: string
                                     names:
                                       items:
                                         type: string
@@ -3460,6 +3571,8 @@ spec:
                                 items:
                                   properties:
                                     group:
+                                      type: string
+                                    kind:
                                       type: string
                                     names:
                                       items:
@@ -3476,6 +3589,8 @@ spec:
                                   properties:
                                     group:
                                       type: string
+                                    kind:
+                                      type: string
                                     names:
                                       items:
                                         type: string
@@ -3490,6 +3605,8 @@ spec:
                                 items:
                                   properties:
                                     group:
+                                      type: string
+                                    kind:
                                       type: string
                                     names:
                                       items:
@@ -3629,6 +3746,7 @@ spec:
         type: object
     served: true
     storage: true
+    subresources: {}
 status:
   acceptedNames:
     kind: ""
@@ -3686,10 +3804,16 @@ spec:
                   provider:
                     type: string
                 type: object
+              clusters:
+                items:
+                  type: string
+                type: array
               excludeClusterResources:
                 items:
                   properties:
                     group:
+                      type: string
+                    kind:
                       type: string
                     names:
                       items:
@@ -3706,6 +3830,8 @@ spec:
                   properties:
                     group:
                       type: string
+                    kind:
+                      type: string
                     names:
                       items:
                         type: string
@@ -3721,6 +3847,8 @@ spec:
                   properties:
                     group:
                       type: string
+                    kind:
+                      type: string
                     names:
                       items:
                         type: string
@@ -3735,6 +3863,8 @@ spec:
                 items:
                   properties:
                     group:
+                      type: string
+                    kind:
                       type: string
                     names:
                       items:
@@ -4015,6 +4145,8 @@ spec:
               kubeconfig:
                 description: KubeConfig provides the access information of the cluster
                 type: string
+              maintenanceMode:
+                type: boolean
               provider:
                 description: Provider
                 type: string
@@ -4119,6 +4251,8 @@ spec:
               phase:
                 description: Phase describes the overall status of Cluster
                 type: string
+              underMaintenance:
+                type: boolean
               version:
                 description: Version reflects the k8s version of cluster
                 type: string
@@ -4533,7 +4667,16 @@ spec:
                   - type
                   type: object
                 type: object
+              errors:
+                items:
+                  type: string
+                type: array
+              itinerary:
+                type: string
               phase:
+                type: string
+              phaseAt:
+                format: date-time
                 type: string
               progress:
                 additionalProperties:
@@ -4541,6 +4684,8 @@ spec:
                     bytesDone:
                       format: int64
                       type: integer
+                    phase:
+                      type: string
                     totalBytes:
                       format: int64
                       type: integer
@@ -4549,7 +4694,66 @@ spec:
               startTimestamp:
                 format: date-time
                 type: string
+              state:
+                type: string
+              steps:
+                description: StepProgress records history of a group steps' execution
+                properties:
+                  errorStep:
+                    description: StepInfo includes details of a step's execution
+                    properties:
+                      completionTimestamp:
+                        format: date-time
+                        type: string
+                      errorCount:
+                        additionalProperties:
+                          type: integer
+                        type: object
+                      firstFailureTimeStamp:
+                        format: date-time
+                        type: string
+                      name:
+                        type: string
+                      retryTimes:
+                        type: integer
+                      startTimestamp:
+                        format: date-time
+                        type: string
+                    type: object
+                  history:
+                    items:
+                      description: StepInfo includes details of a step's execution
+                      properties:
+                        completionTimestamp:
+                          format: date-time
+                          type: string
+                        errorCount:
+                          additionalProperties:
+                            type: integer
+                          type: object
+                        firstFailureTimeStamp:
+                          format: date-time
+                          type: string
+                        name:
+                          type: string
+                        retryTimes:
+                          type: integer
+                        startTimestamp:
+                          format: date-time
+                          type: string
+                      type: object
+                    type: array
+                  maxRetryCount:
+                    type: integer
+                  stepFailureTimeoutSeconds:
+                    type: integer
+                  totalRetryCount:
+                    type: integer
+                type: object
               stopTimestamp:
+                format: date-time
+                type: string
+              submitTimestamp:
                 format: date-time
                 type: string
               veleroExportRef:
@@ -5173,7 +5377,16 @@ spec:
                       type: string
                   type: object
                 type: array
+              errors:
+                items:
+                  type: string
+                type: array
+              itinerary:
+                type: string
               phase:
+                type: string
+              phaseAt:
+                format: date-time
                 type: string
               progress:
                 additionalProperties:
@@ -5181,12 +5394,73 @@ spec:
                     bytesDone:
                       format: int64
                       type: integer
+                    phase:
+                      type: string
                     totalBytes:
                       format: int64
                       type: integer
                   type: object
                 type: object
               startTimestamp:
+                format: date-time
+                type: string
+              state:
+                type: string
+              steps:
+                description: StepProgress records history of a group steps' execution
+                properties:
+                  errorStep:
+                    description: StepInfo includes details of a step's execution
+                    properties:
+                      completionTimestamp:
+                        format: date-time
+                        type: string
+                      errorCount:
+                        additionalProperties:
+                          type: integer
+                        type: object
+                      firstFailureTimeStamp:
+                        format: date-time
+                        type: string
+                      name:
+                        type: string
+                      retryTimes:
+                        type: integer
+                      startTimestamp:
+                        format: date-time
+                        type: string
+                    type: object
+                  history:
+                    items:
+                      description: StepInfo includes details of a step's execution
+                      properties:
+                        completionTimestamp:
+                          format: date-time
+                          type: string
+                        errorCount:
+                          additionalProperties:
+                            type: integer
+                          type: object
+                        firstFailureTimeStamp:
+                          format: date-time
+                          type: string
+                        name:
+                          type: string
+                        retryTimes:
+                          type: integer
+                        startTimestamp:
+                          format: date-time
+                          type: string
+                      type: object
+                    type: array
+                  maxRetryCount:
+                    type: integer
+                  stepFailureTimeoutSeconds:
+                    type: integer
+                  totalRetryCount:
+                    type: integer
+                type: object
+              submitTimestamp:
                 format: date-time
                 type: string
               veleroImportRef:
@@ -5264,6 +5538,162 @@ spec:
                       type: string
                   type: object
                 type: array
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+status:
+  acceptedNames:
+    kind: ""
+    plural: ""
+  conditions: []
+  storedVersions: []
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.8.0
+  creationTimestamp: null
+  name: datalayouts.ys.jibudata.com
+spec:
+  group: ys.jibudata.com
+  names:
+    kind: DataLayout
+    listKind: DataLayoutList
+    plural: datalayouts
+    singular: datalayout
+  scope: Namespaced
+  versions:
+  - name: v1beta1
+    schema:
+      openAPIV3Schema:
+        description: DataLayout is the Schema for the DataLayout API
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object. Servers should convert recognized schemas to the latest
+              internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents. Servers may infer this from the endpoint the client
+              submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: DataLayoutSpec defines the desired state of DataLayout
+            properties:
+              readonlyClusters:
+                items:
+                  type: string
+                type: array
+              storageName:
+                type: string
+              targetCluster:
+                type: string
+              version:
+                type: string
+            required:
+            - storageName
+            - targetCluster
+            type: object
+          status:
+            properties:
+              clusterPrefixResult:
+                properties:
+                  prefixList:
+                    additionalProperties:
+                      items:
+                        type: string
+                      type: array
+                    description: Cluster name to prefix map
+                    type: object
+                type: object
+              lastSyncTime:
+                format: date-time
+                type: string
+              locationSyncState:
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+status:
+  acceptedNames:
+    kind: ""
+    plural: ""
+  conditions: []
+  storedVersions: []
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.8.0
+  creationTimestamp: null
+  name: datarepomaintenances.ys.jibudata.com
+spec:
+  group: ys.jibudata.com
+  names:
+    kind: DataRepoMaintenance
+    listKind: DataRepoMaintenanceList
+    plural: datarepomaintenances
+    singular: datarepomaintenance
+  scope: Namespaced
+  versions:
+  - name: v1beta1
+    schema:
+      openAPIV3Schema:
+        description: DataRepoMaintenance is the Schema for the DataRepoMaintenance
+          API
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object. Servers should convert recognized schemas to the latest
+              internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents. Servers may infer this from the endpoint the client
+              submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: DataRepoMaintenanceSpec defines the desired state of DataRepoMaintenance
+            properties:
+              backupLocation:
+                type: string
+              clusterName:
+                type: string
+              durationBeforePrune:
+                type: string
+              namespaces:
+                items:
+                  type: string
+                type: array
+              prefix:
+                type: string
+            required:
+            - backupLocation
+            - clusterName
+            - namespaces
+            - prefix
+            type: object
+          status:
+            properties:
+              result:
+                properties:
+                  maintenanceTime:
+                    format: date-time
+                    type: string
+                type: object
             type: object
         type: object
     served: true
@@ -6484,6 +6914,8 @@ spec:
                 - isOnPublicCloud
                 - provider
                 type: object
+              maintenanceMode:
+                type: boolean
               qos:
                 description: Qos define for cluster
                 properties:
@@ -6687,32 +7119,10 @@ spec:
                 type: string
               isInService:
                 type: boolean
-              lastRefreshTime:
-                format: date-time
-                type: string
               qosEnabled:
                 type: boolean
-              resourceList:
-                description: APIResourceList includes all resoure groups and resources
-                  from the cluster
-                items:
-                  properties:
-                    groupVersion:
-                      type: string
-                    resourceKinds:
-                      items:
-                        properties:
-                          kind:
-                            type: string
-                          resource:
-                            type: string
-                        required:
-                        - kind
-                        - resource
-                        type: object
-                      type: array
-                  type: object
-                type: array
+              underMaintenance:
+                type: boolean
               warnings:
                 items:
                   properties:
@@ -7210,6 +7620,20 @@ spec:
                     type: boolean
                   snapshotDisabled:
                     type: boolean
+                type: object
+              stub:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
                 type: object
               velero:
                 properties:
@@ -10143,6 +10567,8 @@ spec:
                                       properties:
                                         group:
                                           type: string
+                                        kind:
+                                          type: string
                                         names:
                                           items:
                                             type: string
@@ -10157,6 +10583,8 @@ spec:
                                     items:
                                       properties:
                                         group:
+                                          type: string
+                                        kind:
                                           type: string
                                         names:
                                           items:
@@ -10173,6 +10601,8 @@ spec:
                                       properties:
                                         group:
                                           type: string
+                                        kind:
+                                          type: string
                                         names:
                                           items:
                                             type: string
@@ -10187,6 +10617,8 @@ spec:
                                     items:
                                       properties:
                                         group:
+                                          type: string
+                                        kind:
                                           type: string
                                         names:
                                           items:
@@ -10744,6 +11176,8 @@ spec:
                               properties:
                                 group:
                                   type: string
+                                kind:
+                                  type: string
                                 names:
                                   items:
                                     type: string
@@ -10758,6 +11192,8 @@ spec:
                             items:
                               properties:
                                 group:
+                                  type: string
+                                kind:
                                   type: string
                                 names:
                                   items:
@@ -10774,6 +11210,8 @@ spec:
                               properties:
                                 group:
                                   type: string
+                                kind:
+                                  type: string
                                 names:
                                   items:
                                     type: string
@@ -10788,6 +11226,8 @@ spec:
                             items:
                               properties:
                                 group:
+                                  type: string
+                                kind:
                                   type: string
                                 names:
                                   items:
@@ -11087,6 +11527,8 @@ spec:
                               properties:
                                 group:
                                   type: string
+                                kind:
+                                  type: string
                                 names:
                                   items:
                                     type: string
@@ -11101,6 +11543,8 @@ spec:
                             items:
                               properties:
                                 group:
+                                  type: string
+                                kind:
                                   type: string
                                 names:
                                   items:
@@ -11117,6 +11561,8 @@ spec:
                               properties:
                                 group:
                                   type: string
+                                kind:
+                                  type: string
                                 names:
                                   items:
                                     type: string
@@ -11131,6 +11577,8 @@ spec:
                             items:
                               properties:
                                 group:
+                                  type: string
+                                kind:
                                   type: string
                                 names:
                                   items:
@@ -11386,6 +11834,8 @@ spec:
                           properties:
                             group:
                               type: string
+                            kind:
+                              type: string
                             names:
                               items:
                                 type: string
@@ -11400,6 +11850,8 @@ spec:
                         items:
                           properties:
                             group:
+                              type: string
+                            kind:
                               type: string
                             names:
                               items:
@@ -11416,6 +11868,8 @@ spec:
                           properties:
                             group:
                               type: string
+                            kind:
+                              type: string
                             names:
                               items:
                                 type: string
@@ -11430,6 +11884,8 @@ spec:
                         items:
                           properties:
                             group:
+                              type: string
+                            kind:
                               type: string
                             names:
                               items:
@@ -11881,6 +12337,8 @@ spec:
                           properties:
                             group:
                               type: string
+                            kind:
+                              type: string
                             names:
                               items:
                                 type: string
@@ -11895,6 +12353,8 @@ spec:
                         items:
                           properties:
                             group:
+                              type: string
+                            kind:
                               type: string
                             names:
                               items:
@@ -11911,6 +12371,8 @@ spec:
                           properties:
                             group:
                               type: string
+                            kind:
+                              type: string
                             names:
                               items:
                                 type: string
@@ -11925,6 +12387,8 @@ spec:
                         items:
                           properties:
                             group:
+                              type: string
+                            kind:
                               type: string
                             names:
                               items:
@@ -12180,6 +12644,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -12194,6 +12660,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -12210,6 +12678,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -12224,6 +12694,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -12878,6 +13350,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -12892,6 +13366,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -12908,6 +13384,8 @@ spec:
                       properties:
                         group:
                           type: string
+                        kind:
+                          type: string
                         names:
                           items:
                             type: string
@@ -12922,6 +13400,8 @@ spec:
                     items:
                       properties:
                         group:
+                          type: string
+                        kind:
                           type: string
                         names:
                           items:
@@ -13667,6 +14147,8 @@ spec:
                                   properties:
                                     group:
                                       type: string
+                                    kind:
+                                      type: string
                                     names:
                                       items:
                                         type: string
@@ -13681,6 +14163,8 @@ spec:
                                 items:
                                   properties:
                                     group:
+                                      type: string
+                                    kind:
                                       type: string
                                     names:
                                       items:
@@ -13697,6 +14181,8 @@ spec:
                                   properties:
                                     group:
                                       type: string
+                                    kind:
+                                      type: string
                                     names:
                                       items:
                                         type: string
@@ -13711,6 +14197,8 @@ spec:
                                 items:
                                   properties:
                                     group:
+                                      type: string
+                                    kind:
                                       type: string
                                     names:
                                       items:
@@ -16124,6 +16612,20 @@ spec:
                     type: boolean
                   snapshotDisabled:
                     type: boolean
+                type: object
+              stub:
+                properties:
+                  image:
+                    properties:
+                      pullPolicy:
+                        type: string
+                      registry:
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        type: string
+                    type: object
                 type: object
               tenantLimit:
                 description: TenantLimit caps the maximal tenant instances to be served
