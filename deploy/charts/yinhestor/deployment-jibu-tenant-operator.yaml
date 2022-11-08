@@ -25,26 +25,26 @@ spec:
             - name: QIMING_OPERATOR_REGISTRY
               value: "registry.cn-shanghai.aliyuncs.com/jibudata"
             - name: DEFAULT_TAG
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: QIMING_OPERATOR_VERSION
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: QIMING_CONTROLLER_VERSION
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: TENANT_PROCESSOR_VERSION
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: CRON_VERSION
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: WEBSERVER_VERSION
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: DATA_MOVER_VERSION
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: VELERO_VERSION
               value: "v1.7.0-jibu-fcabaacb-202210161435"
             - name: VELERO_INSTALLER_VERSION
-              value: "20221026125714-release-285-07725528"
+              value: "20221108030838-release-285-b81a0025"
             - name: VELERO_PLUGINS
               value: "registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu-2801dcd,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin:v2.8.2"
-          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20221026125714-release-285-07725528"
+          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20221108030838-release-285-b81a0025"
           imagePullPolicy: Always
           name: manager
           resources:

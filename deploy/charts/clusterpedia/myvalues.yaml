@@ -12,6 +12,7 @@ apiserver:
   image:
     registry: registry.cn-shanghai.aliyuncs.com
     repository: jibudata/clusterpedia-apiserver
+    tag: v0.3.0
   resources:
     limits:
       cpu: "2"
@@ -19,12 +20,12 @@ apiserver:
     requests:
       cpu: "1"
       memory: 2Gi
-    tag: v0.3.0
 
 clustersynchroManager:
   image:
     registry: registry.cn-shanghai.aliyuncs.com
     repository: jibudata/clustersynchro-manager
+    tag: v0.3.0
   resources:
      limits:
        cpu: "2"
@@ -32,7 +33,6 @@ clustersynchroManager:
      requests:
        cpu: "1"
        memory: 2Gi
-    tag: v0.3.0
 
 postgresql:
   enabled: false
