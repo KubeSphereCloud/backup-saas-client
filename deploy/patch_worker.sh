@@ -4,7 +4,7 @@ kubectl get tenantworkers.ys.jibudata.com -A -o go-template='{{range $tw := .ite
 
 WORKERS=12
 TAG="20221108030838-release-285-b81a0025"
-PATCH_DATA="{\"spec\":{\"image\":{\"registry\":\"registry.cn-shanghai.aliyuncs.com/jibudata\",\"pullPolicy\":\"Always\",\"tag\":\"${TAG}\"}, \"webServer\":{\"image\":{\"repository\":\"webserver\"}}, \"backendControllerImage\":\"mig-controller:${TAG}\", \"backendOperatorImage\":\"qiming-operator:${TAG}\", \"discoveryControllerImage\":\"mig-discovery:${TAG}\", \"cronImage\":\"cron:${TAG}\", \"tenantProcessorImage\":\"tenant-processor:${TAG}\", \"veleroInstallerImage\":\"velero-installer:${TAG}\", \"veleroImage\":\"velero:v1.7.0-jibu-fcabaacb-202210161435\", \"dataMoverImage\":\"data-mover:${TAG}\"}}"
+PATCH_DATA="{\"spec\":{\"image\":{\"registry\":\"registry.cn-shanghai.aliyuncs.com/jibudata\",\"pullPolicy\":\"Always\",\"tag\":\"${TAG}\"}, \"webServer\":{\"image\":{\"repository\":\"webserver\"}}, \"backendControllerImage\":\"mig-controller:${TAG}\", \"backendOperatorImage\":\"qiming-operator:${TAG}\", \"discoveryControllerImage\":\"mig-discovery:${TAG}\", \"cronImage\":\"cron:${TAG}\", \"tenantProcessorImage\":\"tenant-processor:${TAG}\", \"veleroInstallerImage\":\"velero-installer:${TAG}\", \"veleroImage\":\"velero:v1.7.0-jibu-dev-529eb463-20221109131403\", \"dataMoverImage\":\"data-mover:${TAG}\"}}"
 PATCH_VELERO_PLUGINS="{\"spec\":{\"veleroPlugins\":\"registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu-2801dcd,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin:v2.8.2\"}}"
 
 for ((i=1;i<=WORKERS;i++)); do
