@@ -17,7 +17,7 @@ spec:
         app.kubernetes.io/part-of: jibudata-backup-rest-server
     spec:
       containers:
-        - image: "registry.cn-shanghai.aliyuncs.com/jibudata/rest-server:20221108030838-release-285-b81a0025"
+        - image: "registry.cn-shanghai.aliyuncs.com/jibutech/rest-server:main-latest"
           imagePullPolicy: Always
           name: manager
           resources:
@@ -29,5 +29,4 @@ spec:
               memory: 200Mi
           securityContext:
             allowPrivilegeEscalation: false
-      serviceAccountName: jibu-baas-backup-admin
-      terminationGracePeriodSeconds: 10
+      serviceAccountName: ys-saas-admin

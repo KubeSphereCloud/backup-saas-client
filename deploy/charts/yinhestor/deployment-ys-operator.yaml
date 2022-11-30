@@ -1,0 +1,72 @@
+# Source: yinhestor/templates/ys-operator.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    helm.sh/chart: yinhestor-3.0.0
+    app.kubernetes.io/name: yinhestor
+    app.kubernetes.io/instance: yinhestor
+    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/managed-by: Helm
+  name: ys-operator
+  namespace: backup-saas-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ys-operator
+      app.kubernetes.io/name: yinhestor
+      app.kubernetes.io/instance: yinhestor
+  template:
+    metadata:
+      labels:
+        app: ys-operator
+        app.kubernetes.io/name: yinhestor
+        app.kubernetes.io/instance: yinhestor
+    spec:
+      containers:
+      - name: operator
+        args:
+        - --health-probe-bind-address=:8081
+        - --metrics-bind-address=127.0.0.1:8080
+        - --leader-elect
+        env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: WATCH_NAMESPACES
+          value: "*"
+        - name: POD_VOLUME_OPERATION_TIMEOUT
+          value: "720m"
+        image: "registry.cn-shanghai.aliyuncs.com/jibutech/qiming-operator:main-latest"
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: "1"
+            memory: 2Gi
+          requests:
+            cpu: 300m
+            memory: 256Mi
+      serviceAccountName: ys-saas-admin

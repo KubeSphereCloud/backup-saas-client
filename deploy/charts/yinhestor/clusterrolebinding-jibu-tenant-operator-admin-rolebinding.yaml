@@ -9,5 +9,5 @@ roleRef:
   name: cluster-admin
 subjects:
   - kind: ServiceAccount
-    name: jibu-tenant-operator
+    name: ys-saas-admin
     namespace: backup-saas-system

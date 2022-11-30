@@ -1,32 +1,28 @@
-
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.7.0
+    controller-gen.kubebuilder.io/version: v0.9.0
   creationTimestamp: null
-  name: pediaclusters.cluster.clusterpedia.io
+  name: pediaclusterlifecycles.policy.clusterpedia.io
 spec:
-  group: cluster.clusterpedia.io
+  group: policy.clusterpedia.io
   names:
-    kind: PediaCluster
-    listKind: PediaClusterList
-    plural: pediaclusters
-    singular: pediacluster
+    kind: PediaClusterLifecycle
+    listKind: PediaClusterLifecycleList
+    plural: pediaclusterlifecycles
+    singular: pediaclusterlifecycle
   scope: Cluster
   versions:
   - additionalPrinterColumns:
-    - jsonPath: .spec.apiserver
-      name: APIServer
+    - jsonPath: .status.conditions[?(@.type == 'Created')].reason
+      name: Created
       type: string
-    - jsonPath: .status.version
-      name: Version
+    - jsonPath: .status.conditions[?(@.type == 'Updating')].reason
+      name: Updating
       type: string
-    - jsonPath: .status.conditions[?(@.type == 'Ready')].reason
-      name: Status
-      type: string
-    name: v1alpha2
+    name: v1alpha1
     schema:
       openAPIV3Schema:
         properties:
@@ -44,46 +40,58 @@ spec:
             type: object
           spec:
             properties:
-              apiserver:
+              creationCondition:
                 type: string
-              caData:
-                format: byte
-                type: string
-              certData:
-                format: byte
-                type: string
-              keyData:
-                format: byte
-                type: string
-              kubeconfig:
-                format: byte
-                type: string
-              syncAllCustomResources:
-                type: boolean
-              syncResources:
+              references:
                 items:
                   properties:
                     group:
                       type: string
-                    resources:
-                      items:
-                        type: string
-                      minItems: 1
-                      type: array
-                    versions:
-                      items:
-                        type: string
-                      type: array
+                    key:
+                      type: string
+                    nameTemplate:
+                      type: string
+                    namespaceTemplate:
+                      type: string
+                    resource:
+                      type: string
+                    version:
+                      type: string
                   required:
                   - group
-                  - resources
+                  - key
+                  - nameTemplate
+                  - resource
+                  - version
                   type: object
                 type: array
-              tokenData:
-                format: byte
+                x-kubernetes-list-map-keys:
+                - key
+                x-kubernetes-list-type: map
+              source:
+                properties:
+                  group:
+                    type: string
+                  name:
+                    type: string
+                  namespace:
+                    type: string
+                  resource:
+                    type: string
+                  version:
+                    type: string
+                required:
+                - group
+                - name
+                - resource
+                - version
+                type: object
+              template:
                 type: string
             required:
-            - syncResources
+            - creationCondition
+            - source
+            - template
             type: object
           status:
             properties:
@@ -92,13 +100,12 @@ spec:
                   description: "Condition contains details for one aspect of the current
                     state of this API Resource. --- This struct is intended for direct
                     use as an array at the field path .status.conditions.  For example,
-                    type FooStatus struct{     // Represents the observations of a
-                    foo's current state.     // Known .status.conditions.type are:
-                    \"Available\", \"Progressing\", and \"Degraded\"     // +patchMergeKey=type
-                    \    // +patchStrategy=merge     // +listType=map     // +listMapKey=type
-                    \    Conditions []metav1.Condition `json:\"conditions,omitempty\"
-                    patchStrategy:\"merge\" patchMergeKey:\"type\" protobuf:\"bytes,1,rep,name=conditions\"`
-                    \n     // other fields }"
+                    type FooStatus struct{ // Represents the observations of a foo's
+                    current state. // Known .status.conditions.type are: \"Available\",
+                    \"Progressing\", and \"Degraded\" // +patchMergeKey=type // +patchStrategy=merge
+                    // +listType=map // +listMapKey=type Conditions []metav1.Condition
+                    `json:\"conditions,omitempty\" patchStrategy:\"merge\" patchMergeKey:\"type\"
+                    protobuf:\"bytes,1,rep,name=conditions\"` \n // other fields }"
                   properties:
                     lastTransitionTime:
                       description: lastTransitionTime is the last time the condition
@@ -156,77 +163,29 @@ spec:
                   - type
                   type: object
                 type: array
-              syncResources:
+              references:
                 items:
                   properties:
                     group:
                       type: string
-                    resources:
-                      items:
-                        properties:
-                          kind:
-                            type: string
-                          name:
-                            type: string
-                          namespaced:
-                            type: boolean
-                          syncConditions:
-                            items:
-                              properties:
-                                lastTransitionTime:
-                                  format: date-time
-                                  type: string
-                                message:
-                                  description: optional
-                                  type: string
-                                reason:
-                                  description: optional
-                                  type: string
-                                status:
-                                  type: string
-                                storageResource:
-                                  description: optional
-                                  type: string
-                                storageVersion:
-                                  description: optional
-                                  type: string
-                                syncResource:
-                                  description: optional
-                                  type: string
-                                syncVersion:
-                                  description: optional
-                                  type: string
-                                version:
-                                  type: string
-                              required:
-                              - lastTransitionTime
-                              - status
-                              - version
-                              type: object
-                            type: array
-                        required:
-                        - kind
-                        - name
-                        - namespaced
-                        - syncConditions
-                        type: object
-                      type: array
+                    name:
+                      type: string
+                    namespace:
+                      type: string
+                    resource:
+                      type: string
+                    version:
+                      type: string
                   required:
                   - group
-                  - resources
+                  - name
+                  - resource
+                  - version
                   type: object
                 type: array
-              version:
-                type: string
             type: object
         type: object
     served: true
     storage: true
     subresources:
       status: {}
-status:
-  acceptedNames:
-    kind: ""
-    plural: ""
-  conditions: []
-  storedVersions: []

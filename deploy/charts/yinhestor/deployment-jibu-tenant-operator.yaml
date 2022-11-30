@@ -20,31 +20,23 @@ spec:
         - args:
             - --leader-elect
           env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
             - name: AGENT_NAMESPACE
               value: "kubesphere-cloud-system"
-            - name: QIMING_OPERATOR_REGISTRY
-              value: "registry.cn-shanghai.aliyuncs.com/jibudata"
-            - name: DEFAULT_TAG
-              value: "20221108030838-release-285-b81a0025"
-            - name: QIMING_OPERATOR_VERSION
-              value: "20221108030838-release-285-b81a0025"
-            - name: QIMING_CONTROLLER_VERSION
-              value: "20221108030838-release-285-b81a0025"
-            - name: TENANT_PROCESSOR_VERSION
-              value: "20221108030838-release-285-b81a0025"
-            - name: CRON_VERSION
-              value: "20221108030838-release-285-b81a0025"
-            - name: WEBSERVER_VERSION
-              value: "20221108030838-release-285-b81a0025"
-            - name: DATA_MOVER_VERSION
-              value: "20221108030838-release-285-b81a0025"
-            - name: VELERO_VERSION
-              value: "v1.7.0-jibu-dev-529eb463-20221109131403"
-            - name: VELERO_INSTALLER_VERSION
-              value: "20221108030838-release-285-b81a0025"
+            - name: IMAGE_REGISTRY
+              value: "registry.cn-shanghai.aliyuncs.com"
+            - name: IMAGE_TAG
+              value: "main-latest"
+            - name: VELERO_TAG
+              value: "v1.7.0-jibu-dev-146eb2ff-20221122233612"
+            - name: RESTIC_HELPER_TAG
+              value: "v1.7.0"
             - name: VELERO_PLUGINS
-              value: "registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-aws:v1.3.0,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin-for-csi:v0.2.0-jibu-2801dcd,registry.cn-shanghai.aliyuncs.com/jibudata/velero-plugin:v2.8.2"
-          image: "registry.cn-shanghai.aliyuncs.com/jibudata/tenant-operator:20221108030838-release-285-b81a0025"
+              value: "jibutech/velero-plugin-for-aws:v1.3.0,jibutech/velero-plugin-for-csi:v0.2.0-jibu-b99d08e-20221122124825,jibutech/velero-plugin:main-latest"
+          image: "registry.cn-shanghai.aliyuncs.com/jibutech/tenant-operator:main-latest"
           imagePullPolicy: Always
           name: manager
           resources:
@@ -56,5 +48,4 @@ spec:
               memory: 200Mi
           securityContext:
             allowPrivilegeEscalation: false
-      serviceAccountName: jibu-tenant-operator
-      terminationGracePeriodSeconds: 10
+      serviceAccountName: ys-saas-admin
