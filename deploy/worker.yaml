@@ -1,7 +1,7 @@
 spec:
   image:
     registry: registry.cn-shanghai.aliyuncs.com
-    tag: main-latest
+    tag: release-3.0.0-latest
   velero:
     image:
       tag: v1.7.0-jibu-dev-146eb2ff-20221122233612
@@ -10,7 +10,7 @@ spec:
     plugins:
     - jibutech/velero-plugin-for-aws:v1.3.0
     - jibutech/velero-plugin-for-csi:v0.2.0-jibu-b99d08e-20221122124825
-    - jibutech/velero-plugin:release-2.9.0-latest
+    - jibutech/velero-plugin:release-3.0.0-latest
     resticPodMemLimit: 8Gi
     resticPodMemRequest: 1Gi
     useRestic: true
