@@ -15,5 +15,6 @@ type V1alpha1ClusterStatus struct {
 	// errors
 	Errors []V1alpha1Error `json:"errors,omitempty"`
 	Phase string `json:"phase,omitempty"`
+	UnderMaintenance bool `json:"underMaintenance,omitempty"`
 	Version string `json:"version,omitempty"`
 }

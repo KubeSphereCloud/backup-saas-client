@@ -1,9 +1,10 @@
-# ResourceInfDecAmount
+# V1alpha1VolumeTransferProgress
 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Dec** | [***InfDec**](inf.Dec.md) |  | [default to null]
+**BytesDone** | **int64** |  | [optional] [default to null]
+**TotalBytes** | **int64** |  | [optional] [default to null]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

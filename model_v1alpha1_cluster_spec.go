@@ -17,6 +17,7 @@ type V1alpha1ClusterSpec struct {
 	ExcludedNamespaces []string `json:"excludedNamespaces,omitempty"`
 	ExtraParams map[string]string `json:"extraParams,omitempty"`
 	Kubeconfig string `json:"kubeconfig"`
+	MaintenanceMode bool `json:"maintenanceMode,omitempty"`
 	Provider string `json:"provider,omitempty"`
 	Region string `json:"region,omitempty"`
 	Role string `json:"role,omitempty"`

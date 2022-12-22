@@ -12,6 +12,7 @@ package swagger
 
 type V1alpha1RestorePlanSpec struct {
 	Actions *V1alpha1RestoreActions `json:"actions,omitempty"`
+	Application string `json:"application,omitempty"`
 	BackupName string `json:"backupName"`
 	BackupPlanRef *V1alpha1BackupPlanSpec `json:"backupPlanRef,omitempty"`
 	DataOnly bool `json:"dataOnly,omitempty"`
@@ -19,6 +20,7 @@ type V1alpha1RestorePlanSpec struct {
 	DestClusterName string `json:"destClusterName"`
 	DisplayName string `json:"displayName,omitempty"`
 	Filters *V1beta1ResourceFilters `json:"filters,omitempty"`
+	Hooks []V1alpha1HookRef `json:"hooks,omitempty"`
 	NamespaceMapping map[string]string `json:"namespaceMapping,omitempty"`
 	NamespaceMappings []string `json:"namespaceMappings,omitempty"`
 	Namespaces []string `json:"namespaces,omitempty"`

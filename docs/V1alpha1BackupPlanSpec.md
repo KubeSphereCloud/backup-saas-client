@@ -3,12 +3,14 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Application** | **string** |  | [optional] [default to null]
 **ClusterName** | **string** |  | [default to null]
 **CopyMethod** | **string** |  | [optional] [default to null]
 **Desc** | **string** |  | [optional] [default to null]
 **DisplayName** | **string** |  | [optional] [default to null]
 **ExcludePV** | **bool** |  | [optional] [default to null]
 **Filters** | [***V1beta1ResourceFilters**](v1beta1.ResourceFilters.md) |  | [optional] [default to null]
+**Hooks** | [**[]V1alpha1HookRef**](v1alpha1.HookRef.md) |  | [optional] [default to null]
 **Namespaces** | **[]string** |  | [optional] [default to null]
 **Policy** | [***V1alpha1Policy**](v1alpha1.Policy.md) |  | [optional] [default to null]
 **StorageName** | **string** |  | [default to null]

@@ -12,6 +12,7 @@ package swagger
 
 type V1Issue struct {
 	Code string `json:"code,omitempty"`
+	Durable bool `json:"durable,omitempty"`
 	Message string `json:"message,omitempty"`
 	Params map[string]string `json:"params,omitempty"`
 	Reason string `json:"reason,omitempty"`

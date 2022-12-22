@@ -12,4 +12,7 @@ package swagger
 
 type V1beta1VolumeBackupOption struct {
 	Excluded bool `json:"excluded,omitempty"`
+	Excludes []V1beta1PodVolume `json:"excludes,omitempty"`
+	Includes []V1beta1PodVolume `json:"includes,omitempty"`
+	Option string `json:"option,omitempty"`
 }

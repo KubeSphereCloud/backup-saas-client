@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Application** | **string** |  | [optional] [default to null]
 **Namespaces** | **[]string** |  | [optional] [default to null]
 **Templates** | [**[]V1beta1ResourceFilterRulesTemplates**](v1beta1.ResourceFilterRules.templates.md) |  | [optional] [default to null]
 **Volume** | [***V1beta1VolumeBackupOption**](v1beta1.VolumeBackupOption.md) |  | [optional] [default to null]

@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Actions** | [***V1alpha1RestoreActions**](v1alpha1.RestoreActions.md) |  | [optional] [default to null]
+**Application** | **string** |  | [optional] [default to null]
 **BackupName** | **string** |  | [default to null]
 **BackupPlanRef** | [***V1alpha1BackupPlanSpec**](v1alpha1.BackupPlanSpec.md) |  | [optional] [default to null]
 **DataOnly** | **bool** |  | [optional] [default to null]
@@ -11,6 +12,7 @@ Name | Type | Description | Notes
 **DestClusterName** | **string** |  | [default to null]
 **DisplayName** | **string** |  | [optional] [default to null]
 **Filters** | [***V1beta1ResourceFilters**](v1beta1.ResourceFilters.md) |  | [optional] [default to null]
+**Hooks** | [**[]V1alpha1HookRef**](v1alpha1.HookRef.md) |  | [optional] [default to null]
 **NamespaceMapping** | **map[string]string** |  | [optional] [default to null]
 **NamespaceMappings** | **[]string** |  | [optional] [default to null]
 **Namespaces** | **[]string** |  | [optional] [default to null]

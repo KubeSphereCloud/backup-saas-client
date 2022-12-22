@@ -11,6 +11,8 @@
 package swagger
 
 type V1beta1BackupTemplateSpec struct {
+	Application *V1beta1ApplicationSource `json:"application,omitempty"`
+	Clusters []string `json:"clusters,omitempty"`
 	ExcludeClusterResources []V1beta1NameGroupVersionResource `json:"excludeClusterResources,omitempty"`
 	ExcludeResources []V1beta1NameGroupVersionResource `json:"excludeResources,omitempty"`
 	IncludeClusterResources []V1beta1NameGroupVersionResource `json:"includeClusterResources,omitempty"`

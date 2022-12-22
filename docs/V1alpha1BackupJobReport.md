@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **StartTime** | **string** |  | [optional] [default to null]
 **SubmitTime** | **string** |  | [optional] [default to null]
 **TotalItems** | **int32** |  | [optional] [default to null]
-**Volumes** | [**[]V1Volume**](v1.Volume.md) |  | [optional] [default to null]
+**Volumes** | [**[]V1alpha1VolumeInfo**](v1alpha1.VolumeInfo.md) |  | [optional] [default to null]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

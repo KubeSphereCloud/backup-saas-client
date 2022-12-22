@@ -3,6 +3,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Application** | [***V1beta1ApplicationSource**](v1beta1.ApplicationSource.md) |  | [optional] [default to null]
+**Clusters** | **[]string** |  | [optional] [default to null]
 **ExcludeClusterResources** | [**[]V1beta1NameGroupVersionResource**](v1beta1.NameGroupVersionResource.md) |  | [optional] [default to null]
 **ExcludeResources** | [**[]V1beta1NameGroupVersionResource**](v1beta1.NameGroupVersionResource.md) |  | [optional] [default to null]
 **IncludeClusterResources** | [**[]V1beta1NameGroupVersionResource**](v1beta1.NameGroupVersionResource.md) |  | [optional] [default to null]

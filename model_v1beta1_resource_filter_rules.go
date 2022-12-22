@@ -11,6 +11,7 @@
 package swagger
 
 type V1beta1ResourceFilterRules struct {
+	Application string `json:"application,omitempty"`
 	Namespaces []string `json:"namespaces,omitempty"`
 	Templates []V1beta1ResourceFilterRulesTemplates `json:"templates,omitempty"`
 	Volume *V1beta1VolumeBackupOption `json:"volume,omitempty"`

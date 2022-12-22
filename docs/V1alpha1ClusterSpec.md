@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **ExcludedNamespaces** | **[]string** |  | [optional] [default to null]
 **ExtraParams** | **map[string]string** |  | [optional] [default to null]
 **Kubeconfig** | **string** |  | [default to null]
+**MaintenanceMode** | **bool** |  | [optional] [default to null]
 **Provider** | **string** |  | [optional] [default to null]
 **Region** | **string** |  | [optional] [default to null]
 **Role** | **string** |  | [optional] [default to null]

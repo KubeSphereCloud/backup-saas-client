@@ -1,9 +1,11 @@
-# V1DownwardApiProjection
+# V1alpha1HookRef
 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Items** | [**[]V1DownwardApiVolumeFile**](v1.DownwardAPIVolumeFile.md) | Items is a list of DownwardAPIVolume file | [optional] [default to null]
+**Name** | **string** |  | [optional] [default to null]
+**Phase** | **string** |  | [optional] [default to null]
+**Weight** | **int32** |  | [optional] [default to null]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
