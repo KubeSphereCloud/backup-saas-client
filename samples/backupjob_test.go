@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/antihax/optional"
+
 	yscli "github.com/jibutech/backup-saas-client"
 )
 
@@ -120,7 +121,6 @@ func TestFilterBackupjob(t *testing.T) {
 		t.Logf("\tstart time: %s\n", bj.Status.Report.StartTime)
 		t.Logf("\tend time: %s\n", bj.Status.Report.EndTime)
 		t.Logf("\texpired time: %s\n", bj.Status.Report.ExpiredTime)
-		t.Logf("\ttotal pvs: %d\n", bj.Status.Report.TotalPVC)
 		t.Logf("\tprogress %d/%d\n", bj.Status.Progress.StepsCompleted, bj.Status.Progress.TotalSteps)
 
 		n := fmt.Sprintf("%s-%d", backupJobNameFilter, i+(page-1)*limit)
@@ -195,7 +195,6 @@ func listBackupJobs(cli *yscli.APIClient, t *testing.T) {
 		fmt.Printf("\tstart time: %s\n", t.Status.Report.StartTime)
 		fmt.Printf("\tend time: %s\n", t.Status.Report.EndTime)
 		fmt.Printf("\texpired time: %s\n", t.Status.Report.ExpiredTime)
-		fmt.Printf("\ttotal pvs: %d\n", t.Status.Report.TotalPVC)
 	}
 }
 func waitForBackupJobReady(cli *yscli.APIClient, t *testing.T, name string) {

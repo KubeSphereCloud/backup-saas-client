@@ -1,7 +1,7 @@
 spec:
   image:
     registry: registry.cn-shanghai.aliyuncs.com
-    tag: release-3.0.0-latest
+    tag: release-3.0.1-latest
   velero:
     image:
       tag: v1.7.0-jibu-dev-146eb2ff-20221122233612
@@ -14,6 +14,8 @@ spec:
     resticPodMemLimit: 8Gi
     resticPodMemRequest: 1Gi
     useRestic: true
+#  portal:
+#    disabled: true
   tenantLimit: 10
   backendControllerImage: null
   backendOperatorImage: null

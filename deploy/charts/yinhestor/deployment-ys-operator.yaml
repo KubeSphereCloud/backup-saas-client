@@ -3,10 +3,10 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    helm.sh/chart: yinhestor-3.0.0
+    helm.sh/chart: yinhestor-3.0.1
     app.kubernetes.io/name: yinhestor
     app.kubernetes.io/instance: yinhestor
-    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/version: "3.0.1"
     app.kubernetes.io/managed-by: Helm
   name: ys-operator
   namespace: backup-saas-system
@@ -40,7 +40,7 @@ spec:
           value: "*"
         - name: POD_VOLUME_OPERATION_TIMEOUT
           value: "720m"
-        image: "registry.cn-shanghai.aliyuncs.com/jibutech/qiming-operator:release-3.0.0-latest"
+        image: "registry.cn-shanghai.aliyuncs.com/jibutech/qiming-operator:release-3.0.1-latest"
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 3
