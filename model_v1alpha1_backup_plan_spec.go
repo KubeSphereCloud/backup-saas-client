@@ -11,19 +11,19 @@
 package swagger
 
 type V1alpha1BackupPlanSpec struct {
-	Application string `json:"application,omitempty"`
-	ClusterName string `json:"clusterName"`
-	CopyMethod string `json:"copyMethod,omitempty"`
-	Desc string `json:"desc,omitempty"`
-	DisplayName string `json:"displayName,omitempty"`
-	ExcludePV bool `json:"excludePV,omitempty"`
-	Filters *V1beta1ResourceFilters `json:"filters,omitempty"`
-	Hooks []V1alpha1HookRef `json:"hooks,omitempty"`
-	Namespaces []string `json:"namespaces,omitempty"`
-	Policy *V1alpha1Policy `json:"policy,omitempty"`
-	StorageName string `json:"storageName"`
-	StorageRef *V1alpha1StorageSpec `json:"storageRef,omitempty"`
-	Templates []V1beta1ResourceFilterRulesTemplates `json:"templates,omitempty"`
-	Tenant string `json:"tenant"`
-	Volume *V1beta1VolumeBackupOption `json:"volume,omitempty"`
+	Application string                     `json:"application,omitempty"`
+	ClusterName string                     `json:"clusterName"`
+	CopyMethod  string                     `json:"copyMethod,omitempty"`
+	Desc        string                     `json:"desc,omitempty"`
+	DisplayName string                     `json:"displayName,omitempty"`
+	ExcludePV   bool                       `json:"excludePV,omitempty"`
+	Filters     *V1beta1ResourceFilters    `json:"filters,omitempty"`
+	Hooks       []V1alpha1HookRef          `json:"hooks,omitempty"`
+	Namespaces  []string                   `json:"namespaces,omitempty"`
+	Policy      *V1alpha1Policy            `json:"policy,omitempty"`
+	StorageName string                     `json:"storageName"`
+	StorageRef  *V1alpha1StorageSpec       `json:"storageRef,omitempty"`
+	Templates   [][]string                 `json:"templates,omitempty"`
+	Tenant      string                     `json:"tenant"`
+	Volume      *V1beta1VolumeBackupOption `json:"volume,omitempty"`
 }
