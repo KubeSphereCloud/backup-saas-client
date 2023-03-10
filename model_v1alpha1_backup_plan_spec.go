@@ -11,6 +11,7 @@
 package swagger
 
 type V1alpha1BackupPlanSpec struct {
+	Amberapp    *V1alpha1AmberappConfig    `json:"amberapp,omitempty"`
 	Application string                     `json:"application,omitempty"`
 	ClusterName string                     `json:"clusterName"`
 	CopyMethod  string                     `json:"copyMethod,omitempty"`

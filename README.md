@@ -94,6 +94,7 @@ Class | Method | HTTP request | Description
  - [V1Secret](docs/V1Secret.md)
  - [V1StatusBase](docs/V1StatusBase.md)
  - [V1TypeMeta](docs/V1TypeMeta.md)
+ - [V1alpha1AmberappConfig](docs/V1alpha1AmberappConfig.md)
  - [V1alpha1BackupJob](docs/V1alpha1BackupJob.md)
  - [V1alpha1BackupJobList](docs/V1alpha1BackupJobList.md)
  - [V1alpha1BackupJobProgress](docs/V1alpha1BackupJobProgress.md)

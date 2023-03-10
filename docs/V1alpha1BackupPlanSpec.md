@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Amberapp** | [***V1alpha1AmberappConfig**](v1alpha1.AmberappConfig.md) |  | [optional] [default to null]
 **Application** | **string** |  | [optional] [default to null]
 **ClusterName** | **string** |  | [default to null]
 **CopyMethod** | **string** |  | [optional] [default to null]

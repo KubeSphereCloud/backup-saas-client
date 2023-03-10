@@ -1926,7 +1926,7 @@ definitions:
       \ including lists and various status objects. A resource may have only one of\
       \ {ObjectMeta, ListMeta}."
     example:
-      remainingItemCount: 7
+      remainingItemCount: 1
       continue: "continue"
       resourceVersion: "resourceVersion"
       selfLink: "selfLink"
@@ -2105,7 +2105,7 @@ definitions:
     description: "NamespaceList is a list of Namespaces."
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -2623,6 +2623,40 @@ definitions:
     description: "TypeMeta describes an individual object in an API response or request\
       \ with strings representing the type of the object and its API schema version.\
       \ Structures that are versioned or persisted should inline TypeMeta."
+  v1alpha1.AmberappConfig:
+    properties:
+      databases:
+        type: "string"
+      disabled:
+        type: "boolean"
+      endpoint:
+        type: "string"
+      hookName:
+        type: "string"
+      params:
+        type: "object"
+        additionalProperties:
+          type: "string"
+      password:
+        type: "string"
+      provider:
+        type: "string"
+      timeoutSeconds:
+        type: "integer"
+        format: "int32"
+      username:
+        type: "string"
+    example:
+      databases: "databases"
+      endpoint: "endpoint"
+      password: "password"
+      provider: "provider"
+      timeoutSeconds: 1
+      disabled: true
+      params:
+        key: "params"
+      hookName: "hookName"
+      username: "username"
   v1alpha1.BackupJob:
     properties:
       apiVersion:
@@ -2693,6 +2727,17 @@ definitions:
         backupPlanRef:
           excludePV: true
           copyMethod: "copyMethod"
+          amberapp:
+            databases: "databases"
+            endpoint: "endpoint"
+            password: "password"
+            provider: "provider"
+            timeoutSeconds: 1
+            disabled: true
+            params:
+              key: "params"
+            hookName: "hookName"
+            username: "username"
           displayName: "displayName"
           templates:
           - ""
@@ -2817,10 +2862,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -2835,7 +2880,7 @@ definitions:
             retention: 5
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 5
+            snapshotLimit: 2
         displayName: "displayName"
         action: "action"
         backupName: "backupName"
@@ -2855,16 +2900,16 @@ definitions:
             namespace: "namespace"
           ExportStatus: "ExportStatus"
         report:
-          totalItems: 3
-          backedUpItems: 9
+          totalItems: 2
+          backedUpItems: 3
           submitTime: "submitTime"
           volumes:
           - PodName: "PodName"
             name: "name"
             namespace: "namespace"
             progress:
-              totalBytes: 4
-              bytesDone: 2
+              totalBytes: 7
+              bytesDone: 4
             attributes:
               key: "attributes"
             type: "type"
@@ -2872,8 +2917,8 @@ definitions:
             name: "name"
             namespace: "namespace"
             progress:
-              totalBytes: 4
-              bytesDone: 2
+              totalBytes: 7
+              bytesDone: 4
             attributes:
               key: "attributes"
             type: "type"
@@ -2885,8 +2930,8 @@ definitions:
           endTime: "endTime"
           expiredTime: "expiredTime"
         progress:
-          stepsCompleted: 2
-          totalSteps: 7
+          stepsCompleted: 7
+          totalSteps: 9
         conditions:
         - reason: "reason"
           lastHeartbeatTime: "lastHeartbeatTime"
@@ -2938,7 +2983,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -2997,6 +3042,17 @@ definitions:
           backupPlanRef:
             excludePV: true
             copyMethod: "copyMethod"
+            amberapp:
+              databases: "databases"
+              endpoint: "endpoint"
+              password: "password"
+              provider: "provider"
+              timeoutSeconds: 1
+              disabled: true
+              params:
+                key: "params"
+              hookName: "hookName"
+              username: "username"
             displayName: "displayName"
             templates:
             - ""
@@ -3121,10 +3177,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -3139,7 +3195,7 @@ definitions:
               retention: 5
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 5
+              snapshotLimit: 2
           displayName: "displayName"
           action: "action"
           backupName: "backupName"
@@ -3159,16 +3215,16 @@ definitions:
               namespace: "namespace"
             ExportStatus: "ExportStatus"
           report:
-            totalItems: 3
-            backedUpItems: 9
+            totalItems: 2
+            backedUpItems: 3
             submitTime: "submitTime"
             volumes:
             - PodName: "PodName"
               name: "name"
               namespace: "namespace"
               progress:
-                totalBytes: 4
-                bytesDone: 2
+                totalBytes: 7
+                bytesDone: 4
               attributes:
                 key: "attributes"
               type: "type"
@@ -3176,8 +3232,8 @@ definitions:
               name: "name"
               namespace: "namespace"
               progress:
-                totalBytes: 4
-                bytesDone: 2
+                totalBytes: 7
+                bytesDone: 4
               attributes:
                 key: "attributes"
               type: "type"
@@ -3189,8 +3245,8 @@ definitions:
             endTime: "endTime"
             expiredTime: "expiredTime"
           progress:
-            stepsCompleted: 2
-            totalSteps: 7
+            stepsCompleted: 7
+            totalSteps: 9
           conditions:
           - reason: "reason"
             lastHeartbeatTime: "lastHeartbeatTime"
@@ -3268,6 +3324,17 @@ definitions:
           backupPlanRef:
             excludePV: true
             copyMethod: "copyMethod"
+            amberapp:
+              databases: "databases"
+              endpoint: "endpoint"
+              password: "password"
+              provider: "provider"
+              timeoutSeconds: 1
+              disabled: true
+              params:
+                key: "params"
+              hookName: "hookName"
+              username: "username"
             displayName: "displayName"
             templates:
             - ""
@@ -3392,10 +3459,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -3410,7 +3477,7 @@ definitions:
               retention: 5
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 5
+              snapshotLimit: 2
           displayName: "displayName"
           action: "action"
           backupName: "backupName"
@@ -3430,16 +3497,16 @@ definitions:
               namespace: "namespace"
             ExportStatus: "ExportStatus"
           report:
-            totalItems: 3
-            backedUpItems: 9
+            totalItems: 2
+            backedUpItems: 3
             submitTime: "submitTime"
             volumes:
             - PodName: "PodName"
               name: "name"
               namespace: "namespace"
               progress:
-                totalBytes: 4
-                bytesDone: 2
+                totalBytes: 7
+                bytesDone: 4
               attributes:
                 key: "attributes"
               type: "type"
@@ -3447,8 +3514,8 @@ definitions:
               name: "name"
               namespace: "namespace"
               progress:
-                totalBytes: 4
-                bytesDone: 2
+                totalBytes: 7
+                bytesDone: 4
               attributes:
                 key: "attributes"
               type: "type"
@@ -3460,8 +3527,8 @@ definitions:
             endTime: "endTime"
             expiredTime: "expiredTime"
           progress:
-            stepsCompleted: 2
-            totalSteps: 7
+            stepsCompleted: 7
+            totalSteps: 9
           conditions:
           - reason: "reason"
             lastHeartbeatTime: "lastHeartbeatTime"
@@ -3497,8 +3564,8 @@ definitions:
         type: "integer"
         format: "integer"
     example:
-      stepsCompleted: 2
-      totalSteps: 7
+      stepsCompleted: 7
+      totalSteps: 9
   v1alpha1.BackupJobReport:
     properties:
       backedUpItems:
@@ -3526,16 +3593,16 @@ definitions:
         items:
           $ref: "#/definitions/v1alpha1.VolumeInfo"
     example:
-      totalItems: 3
-      backedUpItems: 9
+      totalItems: 2
+      backedUpItems: 3
       submitTime: "submitTime"
       volumes:
       - PodName: "PodName"
         name: "name"
         namespace: "namespace"
         progress:
-          totalBytes: 4
-          bytesDone: 2
+          totalBytes: 7
+          bytesDone: 4
         attributes:
           key: "attributes"
         type: "type"
@@ -3543,8 +3610,8 @@ definitions:
         name: "name"
         namespace: "namespace"
         progress:
-          totalBytes: 4
-          bytesDone: 2
+          totalBytes: 7
+          bytesDone: 4
         attributes:
           key: "attributes"
         type: "type"
@@ -3578,6 +3645,17 @@ definitions:
       backupPlanRef:
         excludePV: true
         copyMethod: "copyMethod"
+        amberapp:
+          databases: "databases"
+          endpoint: "endpoint"
+          password: "password"
+          provider: "provider"
+          timeoutSeconds: 1
+          disabled: true
+          params:
+            key: "params"
+          hookName: "hookName"
+          username: "username"
         displayName: "displayName"
         templates:
         - ""
@@ -3702,10 +3780,10 @@ definitions:
         hooks:
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -3720,7 +3798,7 @@ definitions:
           retention: 5
           desc: "desc"
           frequency: "frequency"
-          snapshotLimit: 5
+          snapshotLimit: 2
       displayName: "displayName"
       action: "action"
       backupName: "backupName"
@@ -3759,16 +3837,16 @@ definitions:
           namespace: "namespace"
         ExportStatus: "ExportStatus"
       report:
-        totalItems: 3
-        backedUpItems: 9
+        totalItems: 2
+        backedUpItems: 3
         submitTime: "submitTime"
         volumes:
         - PodName: "PodName"
           name: "name"
           namespace: "namespace"
           progress:
-            totalBytes: 4
-            bytesDone: 2
+            totalBytes: 7
+            bytesDone: 4
           attributes:
             key: "attributes"
           type: "type"
@@ -3776,8 +3854,8 @@ definitions:
           name: "name"
           namespace: "namespace"
           progress:
-            totalBytes: 4
-            bytesDone: 2
+            totalBytes: 7
+            bytesDone: 4
           attributes:
             key: "attributes"
           type: "type"
@@ -3789,8 +3867,8 @@ definitions:
         endTime: "endTime"
         expiredTime: "expiredTime"
       progress:
-        stepsCompleted: 2
-        totalSteps: 7
+        stepsCompleted: 7
+        totalSteps: 9
       conditions:
       - reason: "reason"
         lastHeartbeatTime: "lastHeartbeatTime"
@@ -3886,6 +3964,17 @@ definitions:
       spec:
         excludePV: true
         copyMethod: "copyMethod"
+        amberapp:
+          databases: "databases"
+          endpoint: "endpoint"
+          password: "password"
+          provider: "provider"
+          timeoutSeconds: 1
+          disabled: true
+          params:
+            key: "params"
+          hookName: "hookName"
+          username: "username"
         displayName: "displayName"
         templates:
         - ""
@@ -4010,10 +4099,10 @@ definitions:
         hooks:
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -4028,7 +4117,7 @@ definitions:
           retention: 5
           desc: "desc"
           frequency: "frequency"
-          snapshotLimit: 5
+          snapshotLimit: 2
       status:
         phase: "phase"
         currentJobPhase: "currentJobPhase"
@@ -4086,7 +4175,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -4144,6 +4233,17 @@ definitions:
         spec:
           excludePV: true
           copyMethod: "copyMethod"
+          amberapp:
+            databases: "databases"
+            endpoint: "endpoint"
+            password: "password"
+            provider: "provider"
+            timeoutSeconds: 1
+            disabled: true
+            params:
+              key: "params"
+            hookName: "hookName"
+            username: "username"
           displayName: "displayName"
           templates:
           - ""
@@ -4268,10 +4368,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -4286,7 +4386,7 @@ definitions:
             retention: 5
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 5
+            snapshotLimit: 2
         status:
           phase: "phase"
           currentJobPhase: "currentJobPhase"
@@ -4369,6 +4469,17 @@ definitions:
         spec:
           excludePV: true
           copyMethod: "copyMethod"
+          amberapp:
+            databases: "databases"
+            endpoint: "endpoint"
+            password: "password"
+            provider: "provider"
+            timeoutSeconds: 1
+            disabled: true
+            params:
+              key: "params"
+            hookName: "hookName"
+            username: "username"
           displayName: "displayName"
           templates:
           - ""
@@ -4493,10 +4604,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -4511,7 +4622,7 @@ definitions:
             retention: 5
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 5
+            snapshotLimit: 2
         status:
           phase: "phase"
           currentJobPhase: "currentJobPhase"
@@ -4550,6 +4661,8 @@ definitions:
     - "storageName"
     - "tenant"
     properties:
+      amberapp:
+        $ref: "#/definitions/v1alpha1.AmberappConfig"
       application:
         type: "string"
       clusterName:
@@ -4589,6 +4702,17 @@ definitions:
     example:
       excludePV: true
       copyMethod: "copyMethod"
+      amberapp:
+        databases: "databases"
+        endpoint: "endpoint"
+        password: "password"
+        provider: "provider"
+        timeoutSeconds: 1
+        disabled: true
+        params:
+          key: "params"
+        hookName: "hookName"
+        username: "username"
       displayName: "displayName"
       templates:
       - ""
@@ -4713,10 +4837,10 @@ definitions:
       hooks:
       - phase: "phase"
         name: "name"
-        weight: 1
+        weight: 5
       - phase: "phase"
         name: "name"
-        weight: 1
+        weight: 5
       tenant: "tenant"
       desc: "desc"
       namespaces:
@@ -4731,7 +4855,7 @@ definitions:
         retention: 5
         desc: "desc"
         frequency: "frequency"
-        snapshotLimit: 5
+        snapshotLimit: 2
   v1alpha1.BackupPlanStatus:
     properties:
       conditions:
@@ -4972,7 +5096,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -5425,7 +5549,7 @@ definitions:
     example:
       phase: "phase"
       name: "name"
-      weight: 1
+      weight: 5
   v1alpha1.ImportResult:
     properties:
       dataImportRef:
@@ -5473,7 +5597,7 @@ definitions:
       retention: 5
       desc: "desc"
       frequency: "frequency"
-      snapshotLimit: 5
+      snapshotLimit: 2
   v1alpha1.ResourceSelector:
     properties:
       excludedNamespaces:
@@ -5589,6 +5713,17 @@ definitions:
           backupPlanRef:
             excludePV: true
             copyMethod: "copyMethod"
+            amberapp:
+              databases: "databases"
+              endpoint: "endpoint"
+              password: "password"
+              provider: "provider"
+              timeoutSeconds: 1
+              disabled: true
+              params:
+                key: "params"
+              hookName: "hookName"
+              username: "username"
             displayName: "displayName"
             templates:
             - ""
@@ -5713,10 +5848,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -5731,7 +5866,7 @@ definitions:
               retention: 5
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 5
+              snapshotLimit: 2
           displayName: "displayName"
           action: "action"
           backupName: "backupName"
@@ -5752,6 +5887,17 @@ definitions:
           backupPlanRef:
             excludePV: true
             copyMethod: "copyMethod"
+            amberapp:
+              databases: "databases"
+              endpoint: "endpoint"
+              password: "password"
+              provider: "provider"
+              timeoutSeconds: 1
+              disabled: true
+              params:
+                key: "params"
+              hookName: "hookName"
+              username: "username"
             displayName: "displayName"
             templates:
             - ""
@@ -5876,10 +6022,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -5894,7 +6040,7 @@ definitions:
               retention: 5
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 5
+              snapshotLimit: 2
           displayName: "displayName"
           templates:
           - ""
@@ -6019,10 +6165,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -6117,7 +6263,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -6178,6 +6324,17 @@ definitions:
             backupPlanRef:
               excludePV: true
               copyMethod: "copyMethod"
+              amberapp:
+                databases: "databases"
+                endpoint: "endpoint"
+                password: "password"
+                provider: "provider"
+                timeoutSeconds: 1
+                disabled: true
+                params:
+                  key: "params"
+                hookName: "hookName"
+                username: "username"
               displayName: "displayName"
               templates:
               - ""
@@ -6302,10 +6459,10 @@ definitions:
               hooks:
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -6320,7 +6477,7 @@ definitions:
                 retention: 5
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 5
+                snapshotLimit: 2
             displayName: "displayName"
             action: "action"
             backupName: "backupName"
@@ -6341,6 +6498,17 @@ definitions:
             backupPlanRef:
               excludePV: true
               copyMethod: "copyMethod"
+              amberapp:
+                databases: "databases"
+                endpoint: "endpoint"
+                password: "password"
+                provider: "provider"
+                timeoutSeconds: 1
+                disabled: true
+                params:
+                  key: "params"
+                hookName: "hookName"
+                username: "username"
               displayName: "displayName"
               templates:
               - ""
@@ -6465,10 +6633,10 @@ definitions:
               hooks:
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -6483,7 +6651,7 @@ definitions:
                 retention: 5
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 5
+                snapshotLimit: 2
             displayName: "displayName"
             templates:
             - ""
@@ -6608,10 +6776,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -6734,6 +6902,17 @@ definitions:
             backupPlanRef:
               excludePV: true
               copyMethod: "copyMethod"
+              amberapp:
+                databases: "databases"
+                endpoint: "endpoint"
+                password: "password"
+                provider: "provider"
+                timeoutSeconds: 1
+                disabled: true
+                params:
+                  key: "params"
+                hookName: "hookName"
+                username: "username"
               displayName: "displayName"
               templates:
               - ""
@@ -6858,10 +7037,10 @@ definitions:
               hooks:
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -6876,7 +7055,7 @@ definitions:
                 retention: 5
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 5
+                snapshotLimit: 2
             displayName: "displayName"
             action: "action"
             backupName: "backupName"
@@ -6897,6 +7076,17 @@ definitions:
             backupPlanRef:
               excludePV: true
               copyMethod: "copyMethod"
+              amberapp:
+                databases: "databases"
+                endpoint: "endpoint"
+                password: "password"
+                provider: "provider"
+                timeoutSeconds: 1
+                disabled: true
+                params:
+                  key: "params"
+                hookName: "hookName"
+                username: "username"
               displayName: "displayName"
               templates:
               - ""
@@ -7021,10 +7211,10 @@ definitions:
               hooks:
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               - phase: "phase"
                 name: "name"
-                weight: 1
+                weight: 5
               tenant: "tenant"
               desc: "desc"
               namespaces:
@@ -7039,7 +7229,7 @@ definitions:
                 retention: 5
                 desc: "desc"
                 frequency: "frequency"
-                snapshotLimit: 5
+                snapshotLimit: 2
             displayName: "displayName"
             templates:
             - ""
@@ -7164,10 +7354,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -7327,6 +7517,17 @@ definitions:
         backupPlanRef:
           excludePV: true
           copyMethod: "copyMethod"
+          amberapp:
+            databases: "databases"
+            endpoint: "endpoint"
+            password: "password"
+            provider: "provider"
+            timeoutSeconds: 1
+            disabled: true
+            params:
+              key: "params"
+            hookName: "hookName"
+            username: "username"
           displayName: "displayName"
           templates:
           - ""
@@ -7451,10 +7652,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -7469,7 +7670,7 @@ definitions:
             retention: 5
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 5
+            snapshotLimit: 2
         displayName: "displayName"
         action: "action"
         backupName: "backupName"
@@ -7490,6 +7691,17 @@ definitions:
         backupPlanRef:
           excludePV: true
           copyMethod: "copyMethod"
+          amberapp:
+            databases: "databases"
+            endpoint: "endpoint"
+            password: "password"
+            provider: "provider"
+            timeoutSeconds: 1
+            disabled: true
+            params:
+              key: "params"
+            hookName: "hookName"
+            username: "username"
           displayName: "displayName"
           templates:
           - ""
@@ -7614,10 +7826,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -7632,7 +7844,7 @@ definitions:
             retention: 5
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 5
+            snapshotLimit: 2
         displayName: "displayName"
         templates:
         - ""
@@ -7757,10 +7969,10 @@ definitions:
         hooks:
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -7924,6 +8136,17 @@ definitions:
         backupPlanRef:
           excludePV: true
           copyMethod: "copyMethod"
+          amberapp:
+            databases: "databases"
+            endpoint: "endpoint"
+            password: "password"
+            provider: "provider"
+            timeoutSeconds: 1
+            disabled: true
+            params:
+              key: "params"
+            hookName: "hookName"
+            username: "username"
           displayName: "displayName"
           templates:
           - ""
@@ -8048,10 +8271,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -8066,7 +8289,7 @@ definitions:
             retention: 5
             desc: "desc"
             frequency: "frequency"
-            snapshotLimit: 5
+            snapshotLimit: 2
         displayName: "displayName"
         templates:
         - ""
@@ -8191,10 +8414,10 @@ definitions:
         hooks:
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -8257,7 +8480,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -8321,6 +8544,17 @@ definitions:
           backupPlanRef:
             excludePV: true
             copyMethod: "copyMethod"
+            amberapp:
+              databases: "databases"
+              endpoint: "endpoint"
+              password: "password"
+              provider: "provider"
+              timeoutSeconds: 1
+              disabled: true
+              params:
+                key: "params"
+              hookName: "hookName"
+              username: "username"
             displayName: "displayName"
             templates:
             - ""
@@ -8445,10 +8679,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -8463,7 +8697,7 @@ definitions:
               retention: 5
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 5
+              snapshotLimit: 2
           displayName: "displayName"
           templates:
           - ""
@@ -8588,10 +8822,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -8685,6 +8919,17 @@ definitions:
           backupPlanRef:
             excludePV: true
             copyMethod: "copyMethod"
+            amberapp:
+              databases: "databases"
+              endpoint: "endpoint"
+              password: "password"
+              provider: "provider"
+              timeoutSeconds: 1
+              disabled: true
+              params:
+                key: "params"
+              hookName: "hookName"
+              username: "username"
             displayName: "displayName"
             templates:
             - ""
@@ -8809,10 +9054,10 @@ definitions:
             hooks:
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             - phase: "phase"
               name: "name"
-              weight: 1
+              weight: 5
             tenant: "tenant"
             desc: "desc"
             namespaces:
@@ -8827,7 +9072,7 @@ definitions:
               retention: 5
               desc: "desc"
               frequency: "frequency"
-              snapshotLimit: 5
+              snapshotLimit: 2
           displayName: "displayName"
           templates:
           - ""
@@ -8952,10 +9197,10 @@ definitions:
           hooks:
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           - phase: "phase"
             name: "name"
-            weight: 1
+            weight: 5
           tenant: "tenant"
           desc: "desc"
           namespaces:
@@ -9052,6 +9297,17 @@ definitions:
       backupPlanRef:
         excludePV: true
         copyMethod: "copyMethod"
+        amberapp:
+          databases: "databases"
+          endpoint: "endpoint"
+          password: "password"
+          provider: "provider"
+          timeoutSeconds: 1
+          disabled: true
+          params:
+            key: "params"
+          hookName: "hookName"
+          username: "username"
         displayName: "displayName"
         templates:
         - ""
@@ -9176,10 +9432,10 @@ definitions:
         hooks:
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         - phase: "phase"
           name: "name"
-          weight: 1
+          weight: 5
         tenant: "tenant"
         desc: "desc"
         namespaces:
@@ -9194,7 +9450,7 @@ definitions:
           retention: 5
           desc: "desc"
           frequency: "frequency"
-          snapshotLimit: 5
+          snapshotLimit: 2
       displayName: "displayName"
       templates:
       - ""
@@ -9319,10 +9575,10 @@ definitions:
       hooks:
       - phase: "phase"
         name: "name"
-        weight: 1
+        weight: 5
       - phase: "phase"
         name: "name"
-        weight: 1
+        weight: 5
       tenant: "tenant"
       desc: "desc"
       namespaces:
@@ -9568,7 +9824,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -9983,7 +10239,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"
@@ -10247,8 +10503,8 @@ definitions:
       name: "name"
       namespace: "namespace"
       progress:
-        totalBytes: 4
-        bytesDone: 2
+        totalBytes: 7
+        bytesDone: 4
       attributes:
         key: "attributes"
       type: "type"
@@ -10286,8 +10542,8 @@ definitions:
         type: "integer"
         format: "int64"
     example:
-      totalBytes: 4
-      bytesDone: 2
+      totalBytes: 7
+      bytesDone: 4
   v1beta1.ApplicationSource:
     properties:
       config:
@@ -10560,7 +10816,7 @@ definitions:
         format: "int32"
     example:
       metadata:
-        remainingItemCount: 7
+        remainingItemCount: 1
         continue: "continue"
         resourceVersion: "resourceVersion"
         selfLink: "selfLink"

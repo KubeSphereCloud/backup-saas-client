@@ -1724,6 +1724,30 @@ spec:
                 description: BackupPlanRef is Backup Plan spec pointer. Created at
                   plan creation, and readonly
                 properties:
+                  amberapp:
+                    properties:
+                      databases:
+                        type: string
+                      disabled:
+                        type: boolean
+                      endpoint:
+                        type: string
+                      hookName:
+                        type: string
+                      params:
+                        additionalProperties:
+                          type: string
+                        type: object
+                      password:
+                        type: string
+                      provider:
+                        type: string
+                      timeoutSeconds:
+                        format: int32
+                        type: integer
+                      username:
+                        type: string
+                    type: object
                   application:
                     type: string
                   clusterName:
@@ -2281,6 +2305,30 @@ spec:
           spec:
             description: BackupPlanSpec defines the desired state of BackupPlan
             properties:
+              amberapp:
+                properties:
+                  databases:
+                    type: string
+                  disabled:
+                    type: boolean
+                  endpoint:
+                    type: string
+                  hookName:
+                    type: string
+                  params:
+                    additionalProperties:
+                      type: string
+                    type: object
+                  password:
+                    type: string
+                  provider:
+                    type: string
+                  timeoutSeconds:
+                    format: int32
+                    type: integer
+                  username:
+                    type: string
+                type: object
               application:
                 type: string
               clusterName:
@@ -14224,6 +14272,30 @@ spec:
                     description: BackupPlanRef is Backup Plan spec pointer. Created
                       at plan creation, and readonly
                     properties:
+                      amberapp:
+                        properties:
+                          databases:
+                            type: string
+                          disabled:
+                            type: boolean
+                          endpoint:
+                            type: string
+                          hookName:
+                            type: string
+                          params:
+                            additionalProperties:
+                              type: string
+                            type: object
+                          password:
+                            type: string
+                          provider:
+                            type: string
+                          timeoutSeconds:
+                            format: int32
+                            type: integer
+                          username:
+                            type: string
+                        type: object
                       application:
                         type: string
                       clusterName:
@@ -14579,6 +14651,30 @@ spec:
                   backupPlanRef:
                     description: BackupPlanRef is Backup plan reference
                     properties:
+                      amberapp:
+                        properties:
+                          databases:
+                            type: string
+                          disabled:
+                            type: boolean
+                          endpoint:
+                            type: string
+                          hookName:
+                            type: string
+                          params:
+                            additionalProperties:
+                              type: string
+                            type: object
+                          password:
+                            type: string
+                          provider:
+                            type: string
+                          timeoutSeconds:
+                            format: int32
+                            type: integer
+                          username:
+                            type: string
+                        type: object
                       application:
                         type: string
                       clusterName:
@@ -15393,6 +15489,30 @@ spec:
               backupPlanRef:
                 description: BackupPlanRef is Backup plan reference
                 properties:
+                  amberapp:
+                    properties:
+                      databases:
+                        type: string
+                      disabled:
+                        type: boolean
+                      endpoint:
+                        type: string
+                      hookName:
+                        type: string
+                      params:
+                        additionalProperties:
+                          type: string
+                        type: object
+                      password:
+                        type: string
+                      provider:
+                        type: string
+                      timeoutSeconds:
+                        format: int32
+                        type: integer
+                      username:
+                        type: string
+                    type: object
                   application:
                     type: string
                   clusterName:
