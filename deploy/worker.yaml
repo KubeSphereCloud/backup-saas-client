@@ -1,7 +1,7 @@
 spec:
   image:
     registry: registry.cn-shanghai.aliyuncs.com
-    tag: saas-3.0.1-9d561cca-20230310061924
+    tag: saas-3.0.1-3b54b9d9-20230316072654
   amberApp:
     image:
       registry: registry.cn-shanghai.aliyuncs.com
@@ -9,13 +9,13 @@ spec:
       tag: "0.1.1"
   velero:
     image:
-      tag: v1.7.0-jibu-dev-00442275-20230104040914
+      tag: v1.7.0-jibu-dev-951cfd6f-20230316094418
     imageResticHelper:
       tag: v1.7.0
     plugins:
     - jibutech/velero-plugin-for-aws:v1.3.0
     - jibutech/velero-plugin-for-csi:v0.2.0-jibu-b99d08e-20221122124825
-    - jibutech/velero-plugin:saas-3.0.1-9d561cca-20230310061924
+    - jibutech/velero-plugin:saas-3.0.1-3b54b9d9-20230316072654
     resticPodMemLimit: 8Gi
     resticPodMemRequest: 1Gi
     useRestic: true

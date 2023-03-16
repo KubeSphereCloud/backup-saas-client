@@ -6532,11 +6532,6 @@ spec:
                 type: array
               prefix:
                 type: string
-            required:
-            - backupLocation
-            - clusterName
-            - namespaces
-            - prefix
             type: object
           status:
             properties:
