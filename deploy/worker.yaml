@@ -1,7 +1,7 @@
 spec:
   image:
     registry: registry.cn-shanghai.aliyuncs.com
-    tag: saas-3.0.1-3b54b9d9-20230316072654
+    tag: tmp-increase-timeout-51b6aa4f-20230321123159
   amberApp:
     image:
       registry: registry.cn-shanghai.aliyuncs.com
@@ -9,7 +9,7 @@ spec:
       tag: "0.1.1"
   velero:
     image:
-      tag: v1.7.0-jibu-dev-951cfd6f-20230316094418
+      tag: v1.7.0-jibu-dev-31377ffc-20230321140130
     imageResticHelper:
       tag: v1.7.0
     plugins:
