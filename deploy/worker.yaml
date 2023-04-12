@@ -15,6 +15,7 @@ spec:
     plugins:
     - jibutech/velero-plugin-for-aws:v1.3.0
     - jibutech/velero-plugin-for-csi:v0.2.0-jibu-b99d08e-20221122124825
+    - jibutech/velero-plugin-alibabacloud:v1.2.1-master-eaf8d8c-20230324023216
     - jibutech/velero-plugin:saas-3.0.1-e7265c44-20230406020941
     resticPodMemLimit: 8Gi
     resticPodMemRequest: 1Gi
