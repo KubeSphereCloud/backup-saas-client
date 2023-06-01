@@ -407,6 +407,7 @@ TemplateApiService List all templates of a tenant.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param tenant tenant id
  * @param optional nil or *TemplateApiListTemplatesOpts - Optional Parameters:
+     * @param "Watch" (optional.String) -  watch
      * @param "Page" (optional.String) -  page
      * @param "Limit" (optional.String) -  limit
      * @param "Ascending" (optional.String) -  sort parameters, e.g. reverse&#x3D;true
@@ -416,6 +417,7 @@ TemplateApiService List all templates of a tenant.
 */
 
 type TemplateApiListTemplatesOpts struct { 
+	Watch optional.String
 	Page optional.String
 	Limit optional.String
 	Ascending optional.String
@@ -439,6 +441,9 @@ func (a *TemplateApiService) ListTemplates(ctx context.Context, tenant string, l
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if localVarOptionals != nil && localVarOptionals.Watch.IsSet() {
+		localVarQueryParams.Add("watch", parameterToString(localVarOptionals.Watch.Value(), ""))
+	}
 	if localVarOptionals != nil && localVarOptionals.Page.IsSet() {
 		localVarQueryParams.Add("page", parameterToString(localVarOptionals.Page.Value(), ""))
 	}

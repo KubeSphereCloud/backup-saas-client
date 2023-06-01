@@ -41,7 +41,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **DeleteCluster**
-> YsapiError DeleteCluster(ctx, tenant, cluster)
+> YsapiError DeleteCluster(ctx, tenant, cluster, optional)
 Delete a cluster.
 
 ### Required Parameters
@@ -51,6 +51,16 @@ Name | Type | Description  | Notes
  **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
   **tenant** | **string**| tenant id | 
   **cluster** | **string**| cluster name | 
+ **optional** | ***ClusterApiDeleteClusterOpts** | optional parameters | nil if no parameters
+
+### Optional Parameters
+Optional parameters are passed through a pointer to a ClusterApiDeleteClusterOpts struct
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **force** | **optional.String**| force | 
 
 ### Return type
 

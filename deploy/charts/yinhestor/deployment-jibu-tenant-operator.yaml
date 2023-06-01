@@ -29,7 +29,7 @@ spec:
             - name: IMAGE_REGISTRY
               value: "registry.cn-shanghai.aliyuncs.com"
             - name: IMAGE_TAG
-              value: "saas-3.0.1-e7265c44-20230406020941"
+              value: "saas-3.0.1-with-large-timeout-7a2eb0e9-20230601083910"
             - name: VELERO_TAG
               value: "v1.7.0-jibu-dev-af7a4239-20230406052235"
             - name: RESTIC_HELPER_TAG
@@ -37,8 +37,8 @@ spec:
             - name: AMBERAPP_TAG
               value: "0.1.1"
             - name: VELERO_PLUGINS
-              value: "jibutech/velero-plugin-for-aws:v1.3.0,jibutech/velero-plugin-for-csi:v0.2.0-jibu-b99d08e-20221122124825,jibutech/velero-plugin:saas-3.0.1-e7265c44-20230406020941"
-          image: "registry.cn-shanghai.aliyuncs.com/jibutech/tenant-operator:saas-3.0.1-e7265c44-20230406020941"
+              value: "jibutech/velero-plugin-for-aws:v1.3.0,jibutech/velero-plugin-for-csi:v0.2.0-jibu-b99d08e-20221122124825,jibutech/velero-plugin-alibabacloud:v1.2.1-master-eaf8d8c-20230324023216,jibutech/velero-plugin:saas-3.0.1-with-large-timeout-7a2eb0e9-20230601083910"
+          image: "registry.cn-shanghai.aliyuncs.com/jibutech/tenant-operator:saas-3.0.1-with-large-timeout-7a2eb0e9-20230601083910"
           imagePullPolicy: Always
           name: manager
           resources:

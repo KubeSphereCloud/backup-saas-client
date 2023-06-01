@@ -122,10 +122,17 @@ ClusterApiService Delete a cluster.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param tenant tenant id
  * @param cluster cluster name
+ * @param optional nil or *ClusterApiDeleteClusterOpts - Optional Parameters:
+     * @param "Force" (optional.String) -  force
 
 @return YsapiError
 */
-func (a *ClusterApiService) DeleteCluster(ctx context.Context, tenant string, cluster string) (YsapiError, *http.Response, error) {
+
+type ClusterApiDeleteClusterOpts struct { 
+	Force optional.String
+}
+
+func (a *ClusterApiService) DeleteCluster(ctx context.Context, tenant string, cluster string, localVarOptionals *ClusterApiDeleteClusterOpts) (YsapiError, *http.Response, error) {
 	var (
 		localVarHttpMethod = strings.ToUpper("Delete")
 		localVarPostBody   interface{}
@@ -143,6 +150,9 @@ func (a *ClusterApiService) DeleteCluster(ctx context.Context, tenant string, cl
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if localVarOptionals != nil && localVarOptionals.Force.IsSet() {
+		localVarQueryParams.Add("force", parameterToString(localVarOptionals.Force.Value(), ""))
+	}
 	// to determine the Content-Type header
 	localVarHttpContentTypes := []string{}
 
