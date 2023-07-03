@@ -297,6 +297,7 @@ func (a *TemplateApiService) GetTemplate(ctx context.Context, tenant string, tem
 TemplateApiService List all templates.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param optional nil or *TemplateApiListAllTemplatesOpts - Optional Parameters:
+     * @param "Watch" (optional.String) -  watch
      * @param "Page" (optional.String) -  page
      * @param "Limit" (optional.String) -  limit
      * @param "Ascending" (optional.String) -  sort parameters, e.g. reverse&#x3D;true
@@ -306,6 +307,7 @@ TemplateApiService List all templates.
 */
 
 type TemplateApiListAllTemplatesOpts struct { 
+	Watch optional.String
 	Page optional.String
 	Limit optional.String
 	Ascending optional.String
@@ -328,6 +330,9 @@ func (a *TemplateApiService) ListAllTemplates(ctx context.Context, localVarOptio
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if localVarOptionals != nil && localVarOptionals.Watch.IsSet() {
+		localVarQueryParams.Add("watch", parameterToString(localVarOptionals.Watch.Value(), ""))
+	}
 	if localVarOptionals != nil && localVarOptionals.Page.IsSet() {
 		localVarQueryParams.Add("page", parameterToString(localVarOptionals.Page.Value(), ""))
 	}

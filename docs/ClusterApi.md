@@ -61,6 +61,7 @@ Name | Type | Description  | Notes
 
 
  **force** | **optional.String**| force | 
+ **deleteDependencies** | **optional.String**| delete dependencies | 
 
 ### Return type
 

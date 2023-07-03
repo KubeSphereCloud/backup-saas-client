@@ -124,12 +124,14 @@ ClusterApiService Delete a cluster.
  * @param cluster cluster name
  * @param optional nil or *ClusterApiDeleteClusterOpts - Optional Parameters:
      * @param "Force" (optional.String) -  force
+     * @param "DeleteDependencies" (optional.String) -  delete dependencies
 
 @return YsapiError
 */
 
 type ClusterApiDeleteClusterOpts struct { 
 	Force optional.String
+	DeleteDependencies optional.String
 }
 
 func (a *ClusterApiService) DeleteCluster(ctx context.Context, tenant string, cluster string, localVarOptionals *ClusterApiDeleteClusterOpts) (YsapiError, *http.Response, error) {
@@ -152,6 +154,9 @@ func (a *ClusterApiService) DeleteCluster(ctx context.Context, tenant string, cl
 
 	if localVarOptionals != nil && localVarOptionals.Force.IsSet() {
 		localVarQueryParams.Add("force", parameterToString(localVarOptionals.Force.Value(), ""))
+	}
+	if localVarOptionals != nil && localVarOptionals.DeleteDependencies.IsSet() {
+		localVarQueryParams.Add("delete_dependencies", parameterToString(localVarOptionals.DeleteDependencies.Value(), ""))
 	}
 	// to determine the Content-Type header
 	localVarHttpContentTypes := []string{}

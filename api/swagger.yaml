@@ -970,6 +970,13 @@ paths:
         type: "string"
         x-exportParamName: "Force"
         x-optionalDataType: "String"
+      - name: "delete_dependencies"
+        in: "query"
+        description: "delete dependencies"
+        required: false
+        type: "string"
+        x-exportParamName: "DeleteDependencies"
+        x-optionalDataType: "String"
       responses:
         "200":
           description: "ok"
@@ -1572,6 +1579,13 @@ paths:
       produces:
       - "application/json"
       parameters:
+      - name: "watch"
+        in: "query"
+        description: "watch"
+        required: false
+        type: "string"
+        x-exportParamName: "Watch"
+        x-optionalDataType: "String"
       - name: "page"
         in: "query"
         description: "page"
