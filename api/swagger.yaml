@@ -21,6 +21,13 @@ paths:
       produces:
       - "application/json"
       parameters:
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
+        x-optionalDataType: "String"
       - name: "watch"
         in: "query"
         description: "watch"
@@ -73,6 +80,13 @@ paths:
       produces:
       - "application/json"
       parameters:
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
+        x-optionalDataType: "String"
       - name: "page"
         in: "query"
         description: "page"
@@ -170,6 +184,13 @@ paths:
       produces:
       - "application/json"
       parameters:
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
+        x-optionalDataType: "String"
       - name: "watch"
         in: "query"
         description: "watch"
@@ -222,6 +243,13 @@ paths:
       produces:
       - "application/json"
       parameters:
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
+        x-optionalDataType: "String"
       - name: "page"
         in: "query"
         description: "page"
@@ -474,6 +502,13 @@ paths:
         type: "string"
         x-exportParamName: "Name"
         x-optionalDataType: "String"
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
+        x-optionalDataType: "String"
       - name: "watch"
         in: "query"
         description: "watch"
@@ -645,6 +680,13 @@ paths:
         required: false
         type: "string"
         x-exportParamName: "Name"
+        x-optionalDataType: "String"
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
         x-optionalDataType: "String"
       - name: "watch"
         in: "query"
@@ -1044,6 +1086,13 @@ paths:
         type: "string"
         x-exportParamName: "Name"
         x-optionalDataType: "String"
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
+        x-optionalDataType: "String"
       - name: "watch"
         in: "query"
         description: "watch"
@@ -1215,6 +1264,13 @@ paths:
         required: false
         type: "string"
         x-exportParamName: "Name"
+        x-optionalDataType: "String"
+      - name: "deletionTimestamp"
+        in: "query"
+        description: "deletion timestamp"
+        required: false
+        type: "string"
+        x-exportParamName: "DeletionTimestamp"
         x-optionalDataType: "String"
       - name: "watch"
         in: "query"

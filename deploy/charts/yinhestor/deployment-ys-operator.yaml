@@ -40,7 +40,7 @@ spec:
           value: "*"
         - name: POD_VOLUME_OPERATION_TIMEOUT
           value: "720m"
-        image: "registry.cn-shanghai.aliyuncs.com/jibutech/qiming-operator:saas-3.0.1-with-large-timeout-a3dd87b8-20230703020348"
+        image: "registry.cn-shanghai.aliyuncs.com/jibutech/qiming-operator:saas-3.0.1-with-large-timeout-4df759f6-20230714063915"
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 3

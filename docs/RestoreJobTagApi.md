@@ -109,6 +109,7 @@ Optional parameters are passed through a pointer to a RestoreJobTagApiListAllRes
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **deletionTimestamp** | **optional.String**| deletion timestamp | 
  **watch** | **optional.String**| watch | 
  **page** | **optional.String**| page | [default to page&#x3D;1]
  **limit** | **optional.String**| limit | 
@@ -151,6 +152,7 @@ Name | Type | Description  | Notes
  **planName** | **optional.String**| restore plan name | 
  **specRestoreName** | **optional.String**| restore plan name | 
  **name** | **optional.String**| restore job name | 
+ **deletionTimestamp** | **optional.String**| deletion timestamp | 
  **watch** | **optional.String**| watch | 
  **page** | **optional.String**| page | [default to page&#x3D;1]
  **limit** | **optional.String**| limit | 

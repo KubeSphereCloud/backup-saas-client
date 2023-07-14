@@ -109,6 +109,7 @@ Optional parameters are passed through a pointer to a BackupJobTagApiListAllBack
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **deletionTimestamp** | **optional.String**| deletion timestamp | 
  **watch** | **optional.String**| watch | 
  **page** | **optional.String**| page | [default to page&#x3D;1]
  **limit** | **optional.String**| limit | 
@@ -151,6 +152,7 @@ Name | Type | Description  | Notes
  **planName** | **optional.String**| backup plan name | 
  **specBackupName** | **optional.String**| backup plan name | 
  **name** | **optional.String**| backup job name | 
+ **deletionTimestamp** | **optional.String**| deletion timestamp | 
  **watch** | **optional.String**| watch | 
  **page** | **optional.String**| page | [default to page&#x3D;1]
  **limit** | **optional.String**| limit | 

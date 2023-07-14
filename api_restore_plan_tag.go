@@ -297,6 +297,7 @@ func (a *RestorePlanTagApiService) GetRestorePlan(ctx context.Context, tenant st
 RestorePlanTagApiService List all restoreplans.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param optional nil or *RestorePlanTagApiListAllRestorePlansOpts - Optional Parameters:
+     * @param "DeletionTimestamp" (optional.String) -  deletion timestamp
      * @param "Page" (optional.String) -  page
      * @param "Limit" (optional.String) -  limit
      * @param "Ascending" (optional.String) -  sort parameters, e.g. reverse&#x3D;true
@@ -306,6 +307,7 @@ RestorePlanTagApiService List all restoreplans.
 */
 
 type RestorePlanTagApiListAllRestorePlansOpts struct { 
+	DeletionTimestamp optional.String
 	Page optional.String
 	Limit optional.String
 	Ascending optional.String
@@ -328,6 +330,9 @@ func (a *RestorePlanTagApiService) ListAllRestorePlans(ctx context.Context, loca
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if localVarOptionals != nil && localVarOptionals.DeletionTimestamp.IsSet() {
+		localVarQueryParams.Add("deletionTimestamp", parameterToString(localVarOptionals.DeletionTimestamp.Value(), ""))
+	}
 	if localVarOptionals != nil && localVarOptionals.Page.IsSet() {
 		localVarQueryParams.Add("page", parameterToString(localVarOptionals.Page.Value(), ""))
 	}
@@ -408,6 +413,7 @@ RestorePlanTagApiService List all restoreplans of a tenant
  * @param tenant tenant id
  * @param optional nil or *RestorePlanTagApiListRestorePlansOpts - Optional Parameters:
      * @param "Name" (optional.String) -  restore plan name
+     * @param "DeletionTimestamp" (optional.String) -  deletion timestamp
      * @param "Watch" (optional.String) -  watch
      * @param "Page" (optional.String) -  page
      * @param "Limit" (optional.String) -  limit
@@ -419,6 +425,7 @@ RestorePlanTagApiService List all restoreplans of a tenant
 
 type RestorePlanTagApiListRestorePlansOpts struct { 
 	Name optional.String
+	DeletionTimestamp optional.String
 	Watch optional.String
 	Page optional.String
 	Limit optional.String
@@ -445,6 +452,9 @@ func (a *RestorePlanTagApiService) ListRestorePlans(ctx context.Context, tenant 
 
 	if localVarOptionals != nil && localVarOptionals.Name.IsSet() {
 		localVarQueryParams.Add("name", parameterToString(localVarOptionals.Name.Value(), ""))
+	}
+	if localVarOptionals != nil && localVarOptionals.DeletionTimestamp.IsSet() {
+		localVarQueryParams.Add("deletionTimestamp", parameterToString(localVarOptionals.DeletionTimestamp.Value(), ""))
 	}
 	if localVarOptionals != nil && localVarOptionals.Watch.IsSet() {
 		localVarQueryParams.Add("watch", parameterToString(localVarOptionals.Watch.Value(), ""))

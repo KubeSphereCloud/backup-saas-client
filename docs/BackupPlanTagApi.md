@@ -109,6 +109,7 @@ Optional parameters are passed through a pointer to a BackupPlanTagApiListAllBac
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **deletionTimestamp** | **optional.String**| deletion timestamp | 
  **page** | **optional.String**| page | [default to page&#x3D;1]
  **limit** | **optional.String**| limit | 
  **ascending** | **optional.String**| sort parameters, e.g. reverse&#x3D;true | [default to ascending&#x3D;false]
@@ -148,6 +149,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **name** | **optional.String**| backup plan name | 
+ **deletionTimestamp** | **optional.String**| deletion timestamp | 
  **watch** | **optional.String**| watch | 
  **page** | **optional.String**| page | [default to page&#x3D;1]
  **limit** | **optional.String**| limit | 

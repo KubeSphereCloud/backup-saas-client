@@ -297,6 +297,7 @@ func (a *BackupJobTagApiService) GetBackupJob(ctx context.Context, tenant string
 BackupJobTagApiService List all backupjobs.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param optional nil or *BackupJobTagApiListAllBackupJobsOpts - Optional Parameters:
+     * @param "DeletionTimestamp" (optional.String) -  deletion timestamp
      * @param "Watch" (optional.String) -  watch
      * @param "Page" (optional.String) -  page
      * @param "Limit" (optional.String) -  limit
@@ -307,6 +308,7 @@ BackupJobTagApiService List all backupjobs.
 */
 
 type BackupJobTagApiListAllBackupJobsOpts struct { 
+	DeletionTimestamp optional.String
 	Watch optional.String
 	Page optional.String
 	Limit optional.String
@@ -330,6 +332,9 @@ func (a *BackupJobTagApiService) ListAllBackupJobs(ctx context.Context, localVar
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if localVarOptionals != nil && localVarOptionals.DeletionTimestamp.IsSet() {
+		localVarQueryParams.Add("deletionTimestamp", parameterToString(localVarOptionals.DeletionTimestamp.Value(), ""))
+	}
 	if localVarOptionals != nil && localVarOptionals.Watch.IsSet() {
 		localVarQueryParams.Add("watch", parameterToString(localVarOptionals.Watch.Value(), ""))
 	}
@@ -415,6 +420,7 @@ BackupJobTagApiService List backupjobs of a tenant, or under a backup plan
      * @param "PlanName" (optional.String) -  backup plan name
      * @param "SpecBackupName" (optional.String) -  backup plan name
      * @param "Name" (optional.String) -  backup job name
+     * @param "DeletionTimestamp" (optional.String) -  deletion timestamp
      * @param "Watch" (optional.String) -  watch
      * @param "Page" (optional.String) -  page
      * @param "Limit" (optional.String) -  limit
@@ -428,6 +434,7 @@ type BackupJobTagApiListBackupJobsOpts struct {
 	PlanName optional.String
 	SpecBackupName optional.String
 	Name optional.String
+	DeletionTimestamp optional.String
 	Watch optional.String
 	Page optional.String
 	Limit optional.String
@@ -460,6 +467,9 @@ func (a *BackupJobTagApiService) ListBackupJobs(ctx context.Context, tenant stri
 	}
 	if localVarOptionals != nil && localVarOptionals.Name.IsSet() {
 		localVarQueryParams.Add("name", parameterToString(localVarOptionals.Name.Value(), ""))
+	}
+	if localVarOptionals != nil && localVarOptionals.DeletionTimestamp.IsSet() {
+		localVarQueryParams.Add("deletionTimestamp", parameterToString(localVarOptionals.DeletionTimestamp.Value(), ""))
 	}
 	if localVarOptionals != nil && localVarOptionals.Watch.IsSet() {
 		localVarQueryParams.Add("watch", parameterToString(localVarOptionals.Watch.Value(), ""))
