@@ -1,7 +1,7 @@
 spec:
   image:
     registry: registry.cn-shanghai.aliyuncs.com
-    tag: saas-3.0.1-with-large-timeout-4df759f6-20230714063915
+    tag: saas-3.0.1-with-large-timeout-fb800cf7-20230811013559
   amberApp:
     image:
       registry: registry.cn-shanghai.aliyuncs.com
